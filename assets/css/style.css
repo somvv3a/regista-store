@@ -65,8 +65,8 @@ button{font-family:inherit}
 /* ===== هيرو ===== */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero-media{position:absolute;inset:0}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(1.02) brightness(.92)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.96) 4%,rgba(8,8,10,.8) 55%,rgba(8,8,10,.55) 100%),linear-gradient(0deg,var(--bg) 1%,rgba(8,8,10,.15) 55%)}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 32%;filter:saturate(1.02) brightness(.9)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.97) 4%,rgba(8,8,10,.86) 58%,rgba(8,8,10,.6) 100%),linear-gradient(0deg,var(--bg) 1%,rgba(8,8,10,.4) 60%)}
 .hero-inner{position:relative;z-index:2;padding:54px 16px 46px;max-width:var(--wrap);margin:0 auto}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(225,29,46,.16);border:1px solid rgba(225,29,46,.4);color:#ffc7cc;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;margin-bottom:16px}
 .hero h1{font-size:clamp(30px,8.4vw,54px);line-height:1.16;margin:0 0 14px;font-weight:800;letter-spacing:-.5px}
@@ -117,6 +117,10 @@ button{font-family:inherit}
 .card-price s{font-size:12.5px;color:#7e7e88}
 .card-add{margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(225,29,46,.5);background:var(--red-soft);color:#ffbcc1;border-radius:10px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;width:100%}
 .card-add:hover{background:rgba(225,29,46,.26);color:#fff}
+.ph-tile{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:7px;padding:16px;text-align:center;background:radial-gradient(circle at 32% 18%,#1d1f27,#0b0c0f 72%)}
+.ph-tile span{font-size:13.4px;font-weight:700;color:#e7e7ea;line-height:1.45}
+.ph-tile small{font-size:11px;color:#8b8b95;border:1px dashed rgba(255,255,255,.22);border-radius:999px;padding:2px 9px}
+.card-price .ask,.pd-price .ask{font-size:14px;font-weight:800;color:#ffb3b9}
 .ph-tag{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(10,10,12,.8);border:1px dashed rgba(255,255,255,.3);color:#cfcfd6;font-size:10.5px;padding:3px 7px;border-radius:6px;z-index:2}
 
 /* ===== بانر عرض ===== */
