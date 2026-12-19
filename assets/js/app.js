@@ -69,23 +69,31 @@
   function catName(id) { var c = CFG.categories.filter(function (x) { return x.id === id; })[0]; return c ? c.name : ""; }
 
   /* ---------- كروت ---------- */
+  function phTile(name, small) {
+    return '<div class="ph-tile"><span>' + esc(name) + '</span><small>' + (small || "صورة قريباً") + '</small></div>';
+  }
+  function waLink(text) { return "https://wa.me/" + CFG.store.whatsapp + "?text=" + encodeURIComponent(text); }
   function cardHTML(p) {
-    var off = p.old && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
-    return '' +
-      '<article class="card">' +
-        '<a class="card-media" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
-          (p.badge ? '<span class="card-badge">' + esc(p.badge) + '</span>' : '') +
-          (off ? '<span class="card-off">-' + off + '٪</span>' : '') +
-          '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" loading="lazy" width="420" height="520">' +
-          (p.placeholder ? '<span class="ph-tag">صورة مبدئية</span>' : '') +
-        '</a>' +
+    var off = p.old && p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
+    var hasImg = p.images && p.images.length;
+    var href = "product.html?id=" + encodeURIComponent(p.id);
+    var media = '<a class="card-media' + (hasImg ? "" : " ph") + '" href="' + href + '">' +
+        (p.badge ? '<span class="card-badge">' + esc(p.badge) + '</span>' : '') +
+        (off ? '<span class="card-off">-' + off + '%</span>' : '') +
+        (hasImg ? '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" loading="lazy" width="420" height="520">' : phTile(p.name)) +
+      '</a>';
+    var priceHtml = p.price
+      ? '<div class="card-price"><b>' + money(p.price) + '</b>' + (p.old ? '<s>' + money(p.old) + '</s>' : '') + '</div>'
+      : '<div class="card-price"><b class="ask">السعر على واتساب</b></div>';
+    var action = p.price
+      ? '<button class="card-add" data-add="' + esc(p.id) + '">أضف للسلة</button>'
+      : '<a class="card-add" href="' + waLink("استفسار عن: " + p.name) + '" target="_blank" rel="noopener">اسأل على واتساب</a>';
+    return '<article class="card">' + media +
         '<div class="card-body">' +
           '<span class="card-cat">' + esc(catName(p.cat)) + '</span>' +
-          '<h3 class="card-title"><a href="product.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.name) + '</a></h3>' +
-          '<div class="card-price"><b>' + money(p.price) + '</b>' + (p.old ? '<s>' + money(p.old) + '</s>' : '') + '</div>' +
-          '<button class="card-add" data-add="' + esc(p.id) + '">أضف للسلة</button>' +
-        '</div>' +
-      '</article>';
+          '<h3 class="card-title"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
+          priceHtml + action +
+        '</div></article>';
   }
   function paintGrid(host, list) {
     if (!host) return;
@@ -187,8 +195,10 @@
     document.title = p.name + " | " + (CFG.store.name || "ريجستا ستور");
     var main = el("#pd-main"), thumbs = el("#pd-thumbs");
     function setImg(src) { if (main) main.src = src; }
-    if (main) main.src = p.images[0];
-    if (main) main.alt = p.name;
+    var hasImg = p.images && p.images.length;
+    if (main && hasImg) { main.src = p.images[0]; main.alt = p.name; }
+    if (main && !hasImg) { main.remove(); el(".gallery-main").innerHTML = phTile(p.name, "صورة المنتج قريباً"); }
+    if (thumbs && !hasImg) { thumbs.style.display = "none"; }
     if (thumbs) {
       thumbs.innerHTML = p.images.map(function (src, i) {
         return '<button class="' + (i === 0 ? "active" : "") + '" data-src="' + esc(src) + '"><img src="' + esc(src) + '" alt="' + esc(p.name) + ' — صورة ' + (i + 1) + '"></button>';
@@ -201,11 +211,23 @@
     }
     el("#pd-cat").textContent = catName(p.cat);
     el("#pd-title").textContent = p.name;
-    el("#pd-price").innerHTML = '<b>' + money(p.price) + "</b>" + (p.old ? '<s>' + money(p.old) + "</s>" : "") + (p.old ? '<span class="save">وفّر ' + money(p.old - p.price) + "</span>" : "");
+    el("#pd-price").innerHTML = p.price
+      ? '<b>' + money(p.price) + "</b>" + (p.old ? '<s>' + money(p.old) + "</s>" : "") + (p.old ? '<span class="save">وفّر ' + money(p.old - p.price) + "</span>" : "")
+      : '<b class="ask">السعر على واتساب</b>';
     el("#pd-desc").textContent = p.desc || "";
-    el("#pd-ph").style.display = p.placeholder ? "block" : "none";
+    el("#pd-ph").style.display = hasImg ? "none" : "block";
+    el("#pd-details").textContent = p.details ? p.details : "—";
+    if (!p.details) { var dr = el("#pd-details-row"); if (dr) dr.style.display = "none"; }
+    el("#pd-date").textContent = p.date ? p.date : "—";
+    if (!p.price) {
+      var qg = el("#pd-qty-group"), ab = el("#pd-add");
+      if (qg) qg.style.display = "none";
+      if (ab) ab.style.display = "none";
+    }
     var sizeHost = el("#pd-sizes"), colorHost = el("#pd-colors");
     var chosen = { size: (p.sizes || [])[0] || "", color: (p.colors || [])[0] || "", qty: 1 };
+    if (sizeHost && !(p.sizes || []).length) { sizeHost.parentNode.style.display = "none"; }
+    if (colorHost && !(p.colors || []).length) { colorHost.parentNode.style.display = "none"; }
     if (sizeHost) {
       sizeHost.innerHTML = (p.sizes || []).map(function (s, i) { return '<button class="opt' + (i === 0 ? " active" : "") + '" data-size="' + esc(s) + '">' + esc(s) + "</button>"; }).join("");
       sizeHost.addEventListener("click", function (e) {
