@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم | ريجستا ستور</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<div class="wrap">
+  <div class="adm-head">
+    <a class="brand" href="index.html"><span class="brand-mark">R</span><span class="brand-txt"><b>ريجستا ستور</b><small>لوحة التحكم</small></span></a>
+    <span class="sp"></span>
+    <a class="mini" href="index.html" target="_blank">فتح المتجر ↗</a>
+    <button class="mini" id="logout" style="display:none">خروج</button>
+  </div>
+</div>
+
+<div class="wrap" id="lock-screen">
+  <div class="lock">
+    <h2>لوحة تحكم ريجستا ستور</h2>
+    <p>اكتب الرقم السري للدخول.</p>
+    <input id="pin" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off">
+    <button class="btn btn-primary btn-block" id="pin-go">دخول</button>
+    <p class="hint" style="margin-top:12px">الرقم الافتراضي 1234 — غيّره من تبويب «إعدادات».</p>
+  </div>
+</div>
+
+<div class="wrap" id="admin-app" style="display:none">
+  <div class="adm-note" id="mode-note">جاري تحميل البيانات…</div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="products">المنتجات</button>
+    <button class="tab" data-tab="orders">الطلبات</button>
+    <button class="tab" data-tab="settings">إعدادات المتجر</button>
+    <button class="tab" data-tab="backup">نسخة احتياطية</button>
+  </div>
+
+  <!-- المنتجات -->
+  <section class="panel active" id="panel-products">
+    <div class="adm-card">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+        <h3 style="margin:0">المنتجات (<span id="prod-count">0</span>)</h3>
+        <span style="flex:1"></span>
+        <button class="btn btn-primary" id="add-product" style="padding:10px 16px;font-size:14px">+ منتج جديد</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="table">
+          <thead><tr><th>الصورة</th><th>الاسم</th><th>القسم</th><th>السعر</th><th>قبل الخصم</th><th>مميز</th><th></th></tr></thead>
+          <tbody id="prod-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- الطلبات -->
+  <section class="panel" id="panel-orders">
+    <div class="adm-card">
+      <h3>الطلبات (<span id="order-count">0</span>)</h3>
+      <p class="hint" id="orders-note"></p>
+      <div style="overflow-x:auto">
+        <table class="table">
+          <thead><tr><th>رقم</th><th>التاريخ</th><th>العميل</th><th>الموبايل</th><th>الإجمالي</th><th>الحالة</th><th></th></tr></thead>
+          <tbody id="order-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- الإعدادات -->
+  <section class="panel" id="panel-settings">
+    <div class="adm-card">
+      <h3>بيانات المتجر</h3>
+      <div class="two">
+        <div class="field"><label>اسم المتجر</label><input id="s-name"></div>
+        <div class="field"><label>الاسم بالإنجليزي</label><input id="s-nameEn"></div>
+        <div class="field"><label>الموبايل</label><input id="s-phone"></div>
+        <div class="field"><label>رقم واتساب (بصيغة دولية بدون +)</label><input id="s-whatsapp" placeholder="201025534429"></div>
+        <div class="field"><label>الإيميل</label><input id="s-email"></div>
+        <div class="field"><label>مواعيد العمل</label><input id="s-hours"></div>
+        <div class="field"><label>العنوان</label><input id="s-address"></div>
+        <div class="field"><label>رابط فيسبوك</label><input id="s-facebook"></div>
+        <div class="field"><label>الرقم السري للوحة</label><input id="s-adminPin"></div>
+      </div>
+      <div class="editor-actions"><button class="btn btn-primary" id="save-settings">حفظ الإعدادات</button></div>
+    </div>
+  </section>
+
+  <!-- نسخة احتياطية -->
+  <section class="panel" id="panel-backup">
+    <div class="adm-card">
+      <h3>تصدير واستيراد</h3>
+      <p class="hint">التصدير بينزّل ملف products.json بالمنتجات الحالية. ارفعه مكان assets/data/products.json على الاستضافة عشان التعديلات تثبت لكل الزوار.</p>
+      <div class="editor-actions" style="flex-wrap:wrap">
+        <button class="btn btn-ghost" id="export-json">تنزيل products.json</button>
+        <label class="btn btn-ghost" style="cursor:pointer">استيراد ملف<input id="import-json" type="file" accept="application/json" hidden></label>
+        <button class="btn btn-ghost" id="reset-local">إلغاء التعديلات المحلية</button>
+      </div>
+    </div>
+    <div class="adm-card">
+      <h3>حالة الموقع</h3>
+      <div class="grid2" id="status-cards"></div>
+    </div>
+  </section>
+</div>
+
+<!-- محرر المنتج -->
+<div class="editor" id="editor">
+  <div class="editor-box">
+    <h3 id="editor-title">منتج جديد</h3>
+    <div class="form-grid">
+      <div class="field"><label>اسم المنتج</label><input id="p-name" placeholder="مثال: طقم ترنج هودي أصفر"></div>
+      <div class="two">
+        <div class="field"><label>القسم</label><select id="p-cat"></select></div>
+        <div class="field"><label>السعر (ج.م)</label><input id="p-price" inputmode="numeric"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label>السعر قبل الخصم (اختياري)</label><input id="p-old" inputmode="numeric"></div>
+        <div class="field"><label>شعار على المنتج (اختياري)</label><input id="p-badge" placeholder="جديد / عرض / الأكثر طلباً"></div>
+      </div>
+      <div class="field"><label>رابط الصورة</label><input id="p-img" placeholder="assets/img/products/xxx.jpg"></div>
+      <div class="field"><label>المقاسات (بفاصلة)</label><input id="p-sizes" placeholder="S, M, L, XL"></div>
+      <div class="field"><label>الألوان (بفاصلة)</label><input id="p-colors" placeholder="أبيض, أسود"></div>
+      <div class="field"><label>الوصف</label><textarea id="p-desc" style="min-height:90px"></textarea></div>
+      <div class="two">
+        <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input id="p-featured" type="checkbox"> منتج مميز (يظهر في الرئيسية)</label>
+        <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input id="p-placeholder" type="checkbox"> الصورة مبدئية</label>
+      </div>
+    </div>
+    <div class="editor-actions">
+      <button class="btn btn-primary" id="save-product">حفظ المنتج</button>
+      <button class="btn btn-ghost" id="cancel-product">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

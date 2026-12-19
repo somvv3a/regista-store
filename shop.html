@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المتجر | ريجستا ستور</title>
+<meta name="description" content="كل منتجات ريجستا ستور: ترنجات، جاكيتات، سويت شيرتات، أطقم أندية، جزم وأدوات رياضية.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="shop">
+<div class="demo-bar" id="demo-bar">
+  <div class="wrap">
+    <span><b>نسخة تجريبية للمعاينة</b> — المنتجات والأسعار والصور دي مبدئية وبتتغير من لوحة التحكم.</span>
+    <button aria-label="إغلاق التنبيه">×</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>شحن لكل المحافظات</span>
+    <span>دفع عند الاستلام</span>
+    <span>واتساب: <a href="tel:01025534429" data-store="phone">01025534429</a></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">R</span>
+      <span class="brand-txt"><b>ريجستا ستور</b><small>REGISTA STORE</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a class="active" href="shop.html">المتجر</a>
+      <a href="about.html">عن المتجر</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <div class="head-actions">
+      <a class="cart-btn" href="cart.html" aria-label="السلة">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6L5 3H2"/></svg>
+        <span class="cart-count" data-cart-count>0</span>
+      </a>
+      <button class="menu-toggle" aria-label="القائمة">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-bg" data-close-drawer></div>
+  <div class="drawer-panel">
+    <button class="drawer-close" data-close-drawer>إغلاق</button>
+    <a href="index.html">الرئيسية</a>
+    <a href="shop.html">المتجر</a>
+    <a href="shop.html?cat=sets">أطقم وترنجات</a>
+    <a href="shop.html?cat=jackets">جاكيتات</a>
+    <a href="shop.html?cat=clubs">أطقم أندية</a>
+    <a href="shop.html?cat=gear">جزم وأدوات</a>
+    <a href="about.html">عن المتجر</a>
+    <a href="contact.html">تواصل معنا</a>
+    <a href="admin.html">لوحة التحكم</a>
+  </div>
+</div>
+
+
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">الرئيسية</a> / المتجر</div>
+  <div class="page-head">
+    <h1>المتجر</h1>
+    <p>كل منتجات ريجستا ستور — اختار القسم أو دوّر على اللي محتاجه.</p>
+  </div>
+  <div class="shop-tools">
+    <div class="search">
+      <input id="shop-search" type="search" placeholder="دوّر على منتج… (ترنج، جاكيت، بوت)" aria-label="بحث">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </div>
+    <select id="shop-sort" aria-label="ترتيب">
+      <option value="featured">الأكثر طلباً</option>
+      <option value="price-asc">الأرخص أولاً</option>
+      <option value="price-desc">الأغلى أولاً</option>
+      <option value="new">الأحدث</option>
+    </select>
+  </div>
+  <div class="chips" id="shop-chips"></div>
+  <div class="sort-row" style="padding:12px 0"><span id="shop-count">—</span><span>الأسعار بالجنيه المصري</span></div>
+  <div class="grid" id="shop-grid"></div>
+  <div style="padding:28px 0 10px;text-align:center">
+    <p style="color:var(--muted);font-size:14px;margin-bottom:12px">مش لاقي اللي بتدور عليه؟ ابعتلنا على واتساب وإحنا نجيبهولك.</p>
+    <a class="btn btn-wa" href="https://wa.me/201025534429" data-store="wa" target="_blank" rel="noopener">اسأل على واتساب</a>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="brand-mark">R</span><span class="brand-txt"><b>ريجستا ستور</b><small>REGISTA STORE</small></span></a>
+        <p>ملابس وأدوات رياضية في بنها. أكتر من كورة.</p>
+      </div>
+      <div class="foot-col">
+        <h4>روابط</h4>
+        <a href="shop.html">المتجر</a>
+        <a href="about.html">عن المتجر</a>
+        <a href="contact.html">تواصل معنا</a>
+        <a href="cart.html">السلة</a>
+      </div>
+      <div class="foot-col">
+        <h4>تواصل</h4>
+        <a href="tel:01025534429" data-store="phone">01025534429</a>
+        <a href="#" data-store="fb" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
+        <span data-store="address">بنها — القليوبية</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> ريجستا ستور — كل الحقوق محفوظة</span>
+      <span><a href="admin.html">لوحة التحكم</a></span>
+    </div>
+  </div>
+</footer>
+
+
+<div class="mobile-bar">
+  <a class="btn btn-primary" href="shop.html">اتفرج على المتجر</a>
+  <a class="btn btn-wa" href="https://wa.me/201025534429" data-store="wa" target="_blank" rel="noopener">واتساب</a>
+</div>
+<script src="assets/js/app.js"></script>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
