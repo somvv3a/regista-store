@@ -256,6 +256,13 @@ window.I18N_DICT = {
 "وخاصة": "& plus"
 };
 
+/* small bits 4 */
+Object.assign(window.I18N_DICT, {
+ "ناقصة صورة":"Needs photo",
+ "صورة المنتج دي مبدئية":"This product photo is temporary",
+ "الأقسام":"Categories"
+});
+
 /* small bits 3 */
 Object.assign(window.I18N_DICT, {
  "اسأل على واتساب":"Ask on WhatsApp",
