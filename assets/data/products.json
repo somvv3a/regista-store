@@ -636,13 +636,15 @@
       "cat": "tarakat",
       "price": 650,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p07-1.jpg"
+      ],
       "details": "أحمر / أسود",
       "sizes": [],
       "badge": null,
       "date": "2025-10-07",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p44",
@@ -846,13 +848,15 @@
       "cat": "tarakat",
       "price": 279,
       "old": 350,
-      "images": [],
+      "images": [
+        "assets/img/products/p15-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": "عرض",
       "date": "2025-01-01",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p16",
