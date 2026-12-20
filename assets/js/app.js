@@ -373,6 +373,25 @@
       var txt = T("استفسار عن: ") + p.name + T("\nالسعر: ") + money(p.price) + (chosen.size ? T("\nالمقاس: ") + chosen.size : "") + (chosen.color ? T("\nاللون: ") + chosen.color : "") + T("\nالكمية: ") + chosen.qty + "\n\n" + location.href;
       window.open("https://wa.me/" + CFG.store.whatsapp + "?text=" + encodeURIComponent(txt), "_blank");
     });
+    try {
+      var ld = {
+        "@context": "https://schema.org", "@type": "Product",
+        name: (isEn() && p.name_en ? p.name_en : p.name),
+        image: (p.images || []).map(function (u) { return u.indexOf("http") === 0 || u.indexOf("data:") === 0 ? u : location.origin + "/" + u; }),
+        description: p.desc || p.name,
+        sku: p.id,
+        brand: { "@type": "Brand", name: "Regista Store" },
+        offers: p.price ? {
+          "@type": "Offer", price: String(p.price), priceCurrency: "EGP",
+          availability: p.in_stock === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+          url: location.origin + "/product?id=" + p.id,
+          seller: { "@type": "Organization", name: "Regista Store" }
+        } : undefined
+      };
+      var sc = document.getElementById("pd-ldjson");
+      if (!sc) { sc = document.createElement("script"); sc.type = "application/ld+json"; sc.id = "pd-ldjson"; document.head.appendChild(sc); }
+      sc.textContent = JSON.stringify(ld);
+    } catch (e) {}
     var rel = el("#pd-related");
     if (rel) paintGrid(rel, CFG.products.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).slice(0, 4));
   }
