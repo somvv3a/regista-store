@@ -287,3 +287,17 @@ select{background:var(--surface);border:1px solid var(--line);color:#fff;border-
 .lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:38px;padding:0 10px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:#fff;font-family:inherit;font-size:12.6px;font-weight:800;letter-spacing:.4px;cursor:pointer}
 .lang-btn:hover{border-color:var(--gold);color:var(--gold)}
 .lang-fixed{position:fixed;top:12px;inset-inline-end:12px;z-index:200}
+
+.ph-tile{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;padding:18px;text-align:center;background:radial-gradient(circle at 32% 18%,#23262f,#0b0c0f 72%)}
+.ph-tile .ph-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#e23744,#a81722);color:#fff;font-weight:800;font-size:17px;letter-spacing:.5px;box-shadow:0 6px 18px rgba(226,55,68,.28)}
+.ph-tile .ph-name{font-weight:800;font-size:13.4px;line-height:1.35;color:#f2f2f4;max-width:92%}
+.ph-tile .ph-price{font-weight:800;font-size:13px;color:var(--gold,#f5c451)}
+.ph-tile small{color:#9a9aa4;font-size:11px;letter-spacing:.2px}
+:focus-visible{outline:2px solid #f5c451;outline-offset:3px;border-radius:6px}
+
+.skel{pointer-events:none}
+.skel-media{aspect-ratio:420/520;background:linear-gradient(100deg,#15161b 30%,#1e2027 50%,#15161b 70%);background-size:220% 100%;animation:skel 1.1s linear infinite}
+.skel-line{height:12px;border-radius:7px;background:#1b1d23;margin:8px 0}
+.skel-line.short{width:55%}
+@keyframes skel{from{background-position:120% 0}to{background-position:-120% 0}}
+@media (prefers-reduced-motion: reduce){.skel-media{animation:none}}
