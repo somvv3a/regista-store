@@ -33,7 +33,7 @@
       CFG.apiBase = res[0].apiBase || "";
       CFG.categories = res[1].categories || [];
       CFG.localAll = res[1].products || [];
-      CFG.products = CFG.localAll.filter(function (x) { return !x.hidden; });
+      CFG.products = CFG.localAll.filter(function (x) { return !x.hidden && x.images && x.images.length; });
       // تعديلات محلية من لوحة التحكم (وضع المعاينة)
       try {
         var ov = JSON.parse(localStorage.getItem("regista_products_override"));
@@ -90,7 +90,7 @@
       if (l.placeholder) p.placeholder = true;
       if (l.hidden) p.hidden = true;
     });
-    CFG.products = products.filter(function (x) { return !x.hidden; });
+    CFG.products = products.filter(function (x) { return !x.hidden && x.images && x.images.length; });
   }
   function loadRemoteCatalog() {
     return fetch(SB.url + "/rest/v1/products?select=*&order=name.asc", { cache: "no-store", headers: sbHeaders() })
