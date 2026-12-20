@@ -6,9 +6,11 @@
   var CFG = { store: {}, categories: [], products: [] };
 
   /* ---------- أدوات ---------- */
+  function isEn() { return !!(window.I18N && window.I18N.isEn()); }
+  function T(x) { return window.I18N ? window.I18N.t(x) : x; }
   function money(n) {
     var v = Number(n) || 0;
-    return v.toLocaleString("en-US", { maximumFractionDigits: 0 }) + " " + (CFG.store.currency || "ج.م");
+    return v.toLocaleString("en-US", { maximumFractionDigits: 0 }) + " " + (isEn() ? "EGP" : (CFG.store.currency || "ج.م"));
   }
   function el(sel, root) { return (root || document).querySelector(sel); }
   function els(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -153,7 +155,7 @@
       : '<div class="card-price"><b class="ask">السعر على واتساب</b></div>';
     var action = p.price
       ? '<button class="card-add" data-add="' + esc(p.id) + '">أضف للسلة</button>'
-      : '<a class="card-add" href="' + waLink("استفسار عن: " + p.name) + '" target="_blank" rel="noopener">اسأل على واتساب</a>';
+      : '<a class="card-add" href="' + waLink(T("استفسار عن: ") + p.name) + '" target="_blank" rel="noopener">اسأل على واتساب</a>';
     return '<article class="card">' + media +
         '<div class="card-body">' +
           '<span class="card-cat">' + esc(catName(p.cat)) + '</span>' +
@@ -171,7 +173,7 @@
     var p = productById(b.getAttribute("data-add"));
     if (!p) return;
     addToCart(p.id, (p.sizes || [])[0] || "", (p.colors || [])[0] || "", 1);
-    toast("اتضاف للسلة — " + p.name);
+    toast(T("اتضاف للسلة — ") + p.name);
   });
 
   /* ---------- هيدر ---------- */
@@ -213,7 +215,7 @@
   /* ---------- الرئيسية ---------- */
   function initHome() {
     var sc = document.getElementById("stat-cats");
-    if (sc && CFG.categories && CFG.categories.length) sc.textContent = CFG.categories.length + " أقسام";
+    if (sc && CFG.categories && CFG.categories.length) sc.textContent = CFG.categories.length + " " + T("أقسام");
     var catHost = el("#home-cats");
     if (catHost) {
       var imgFor = {};
@@ -268,7 +270,7 @@
         return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
       });
       paintGrid(grid, list);
-      if (count) count.textContent = list.length + " منتج";
+      if (count) count.textContent = list.length + " " + T("منتج");
     }
     if (search) search.addEventListener("input", function () { state.q = search.value; render(); });
     if (sort) sort.addEventListener("change", function () { state.sort = sort.value; render(); });
@@ -283,10 +285,10 @@
       var box = el(".pd");
       if (box) box.outerHTML = '<div class="empty" style="padding:48px 0"><b>المنتج ده مش موجود</b>يمكن يكون اتشال أو اللينك قديم — <a href="shop.html" style="color:var(--gold)">شوف باقي المنتجات</a></div>';
       var cr = el("#pd-cat"); if (cr) cr.textContent = "مش موجود";
-      document.title = "المنتج مش موجود | " + (CFG.store.name || "ريجستا ستور");
+      document.title = T("المنتج مش موجود") + " | " + (CFG.store.nameEn || CFG.store.name || "ريجستا ستور");
       return;
     }
-    document.title = p.name + " | " + (CFG.store.name || "ريجستا ستور");
+    document.title = (isEn() && p.name_en ? p.name_en : p.name) + " | " + (CFG.store.nameEn || CFG.store.name || "ريجستا ستور");
     var main = el("#pd-main"), thumbs = el("#pd-thumbs");
     function setImg(src) { if (main) main.src = src; }
     var hasImg = p.images && p.images.length;
@@ -346,9 +348,9 @@
     var qtyInput = el("#pd-qty");
     el("#pd-minus").addEventListener("click", function () { chosen.qty = Math.max(1, chosen.qty - 1); qtyInput.value = chosen.qty; });
     el("#pd-plus").addEventListener("click", function () { chosen.qty = Math.min(20, chosen.qty + 1); qtyInput.value = chosen.qty; });
-    el("#pd-add").addEventListener("click", function () { addToCart(p.id, chosen.size, chosen.color, chosen.qty); toast("اتضاف للسلة — " + p.name); });
+    el("#pd-add").addEventListener("click", function () { addToCart(p.id, chosen.size, chosen.color, chosen.qty); toast(T("اتضاف للسلة — ") + p.name); });
     el("#pd-wa").addEventListener("click", function () {
-      var txt = "استفسار عن: " + p.name + "\nالسعر: " + money(p.price) + (chosen.size ? "\nالمقاس: " + chosen.size : "") + (chosen.color ? "\nاللون: " + chosen.color : "") + "\nالكمية: " + chosen.qty + "\n\n" + location.href;
+      var txt = T("استفسار عن: ") + p.name + T("\nالسعر: ") + money(p.price) + (chosen.size ? T("\nالمقاس: ") + chosen.size : "") + (chosen.color ? T("\nاللون: ") + chosen.color : "") + T("\nالكمية: ") + chosen.qty + "\n\n" + location.href;
       window.open("https://wa.me/" + CFG.store.whatsapp + "?text=" + encodeURIComponent(txt), "_blank");
     });
     var rel = el("#pd-related");
@@ -386,9 +388,9 @@
         "</div>";
       }).join("");
       var ship = 0;
-      el("#sum-sub").textContent = money(total) + (unpriced ? " + " + unpriced + " قطعة على واتساب" : "");
-      el("#sum-ship").textContent = ship ? money(ship) : "بيتحدد مع المندوب";
-      el("#sum-total").textContent = money(total + ship) + (unpriced ? " + سعر على واتساب" : "");
+      el("#sum-sub").textContent = money(total) + (unpriced ? " + " + unpriced + " " + T("قطعة على واتساب") : "");
+      el("#sum-ship").textContent = ship ? money(ship) : T("بيتحدد مع المندوب");
+      el("#sum-total").textContent = money(total + ship) + (unpriced ? " + " + T("سعر على واتساب") : "");
       window.__cartTotal = total;
     }
     host.addEventListener("click", function (e) {
@@ -406,18 +408,18 @@
     if (form) form.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = el("#co-name").value.trim(), phone = el("#co-phone").value.trim(), addr = el("#co-addr").value.trim(), notes = el("#co-notes").value.trim();
-      if (!name || !phone || !addr) { toast("اكتب الاسم والموبايل والعنوان"); return; }
-      if (!/^0?1[0-9]{9}$/.test(phone.replace(/\s|-/g, ""))) { toast("رقم الموبايل مش مظبوط"); return; }
+      if (!name || !phone || !addr) { toast(T("اكتب الاسم والموبايل والعنوان")); return; }
+      if (!/^0?1[0-9]{9}$/.test(phone.replace(/\s|-/g, ""))) { toast(T("رقم الموبايل مش مظبوط")); return; }
       var c = getCart();
-      if (!c.length) { toast("السلة فاضية"); return; }
+      if (!c.length) { toast(T("السلة فاضية")); return; }
       var lines = c.map(function (l, i) {
         var p = productById(l.id) || { name: l.id, price: 0 };
         var opts = [l.size, l.color].filter(Boolean).join(" / ");
         return (i + 1) + ") " + p.name + (opts ? " — " + opts : "") + " × " + l.qty + " = " + money(p.price * l.qty);
       });
       var total = c.reduce(function (n, l) { var p = productById(l.id) || { price: 0 }; return n + p.price * l.qty; }, 0);
-      var msg = "طلب جديد من موقع " + (CFG.store.name || "ريجستا ستور") + "\n\n" + lines.join("\n") + "\n\nالإجمالي: " + money(total) +
-        "\n\nالاسم: " + name + "\nالموبايل: " + phone + "\nالعنوان: " + addr + (notes ? "\nملاحظات: " + notes : "") + "\n\n" + location.origin + location.pathname;
+      var msg = T("طلب جديد من موقع ") + (CFG.store.nameEn || CFG.store.name || "ريجستا ستور") + "\n\n" + lines.join("\n") + T("\n\nالإجمالي: ") + money(total) +
+        T("\n\nالاسم: ") + name + T("\nالموبايل: ") + phone + T("\nالعنوان: ") + addr + (notes ? T("\nملاحظات: ") + notes : "") + "\n\n" + location.origin + location.pathname;
       var order = { id: "ORD-" + Date.now().toString().slice(-6), ts: new Date().toISOString(), items: c, total: total, customer: { name: name, phone: phone, address: addr, notes: notes }, status: "new" };
       try { var o = JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; o.unshift(order); localStorage.setItem(ORDERS_KEY, JSON.stringify(o)); } catch (err) {}
       // إرسال الطلب للباك-إند (Netlify Blobs) — لو وقع، الطلب بيكمل على واتساب عادي
@@ -462,7 +464,7 @@
       if (page === "product") initProduct();
       if (page === "cart") initCart();
       var q = new URLSearchParams(location.search).get("ordered");
-      if (q === "1") toast("تم إنشاء الطلب — كمّل على واتساب");
+      if (q === "1") toast(T("تم إنشاء الطلب — كمّل على واتساب"));
     }).catch(function (e) {
       console.error(e);
       toast("في مشكلة في تحميل بيانات المتجر");
