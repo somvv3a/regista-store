@@ -31,6 +31,7 @@
   /* الجلسة باظت أو خلصت: نمسح التوكن ونرجّع لشاشة الدخول على طول — من غير أي رسالة */
   function sessionLost() {
     clearSession();
+    note("");
     var c = $("#console"); if (c) c.hidden = true;
     var l = $("#login-screen"); if (l) l.hidden = false;
     loginNote("", false);
@@ -159,9 +160,12 @@
       if (err && err.status === 401) {
         return refreshSession().then(function () {
           return sbOnce(path, opts);
-        }).catch(function (e2) {
+        }).catch(function () {
+          /* التجديد فشل يعني الجلسة انتهت فعلًا */
           clearSession();
-          throw (e2 && e2.status ? e2 : err);
+          var dead = new Error("session-expired");
+          dead.status = 401;
+          throw dead;
         });
       }
       throw err;
