@@ -363,9 +363,11 @@
       if (empty) empty.style.display = "none";
       if (sum) sum.style.display = "block";
       if (form) form.style.display = "grid";
-      var total = 0;
+      var total = 0, unpriced = 0;
       host.innerHTML = c.map(function (l, i) {
         var p = productById(l.id) || { name: l.id, price: 0, images: [] };
+        var hasPrice = p.price !== null && p.price !== undefined && p.price !== "" && !isNaN(Number(p.price));
+        if (!hasPrice) unpriced += l.qty;
         var lineTotal = (Number(p.price) || 0) * l.qty;
         total += lineTotal;
         var opts = [l.size, l.color].filter(Boolean).join(" • ");
@@ -373,13 +375,13 @@
           (p.images && p.images.length ? '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '">' : '<div class="ph-tile line-ph"><small>صورة قريباً</small></div>') +
           '<div><h4>' + esc(p.name) + "</h4>" + (opts ? "<small>" + esc(opts) + "</small>" : "") +
             '<div class="qty"><button data-dec="' + i + '">−</button><input value="' + l.qty + '" data-qty="' + i + '" inputmode="numeric"><button data-inc="' + i + '">+</button></div></div>' +
-          '<div class="line-end"><b>' + money(lineTotal) + '</b><button class="line-remove" data-del="' + i + '">شيل</button></div>' +
+          '<div class="line-end"><b>' + (hasPrice ? money(lineTotal) : "على واتساب") + '</b><button class="line-remove" data-del="' + i + '">شيل</button></div>' +
         "</div>";
       }).join("");
       var ship = 0;
-      el("#sum-sub").textContent = money(total);
+      el("#sum-sub").textContent = money(total) + (unpriced ? " + " + unpriced + " قطعة على واتساب" : "");
       el("#sum-ship").textContent = ship ? money(ship) : "بيتحدد مع المندوب";
-      el("#sum-total").textContent = money(total + ship);
+      el("#sum-total").textContent = money(total + ship) + (unpriced ? " + سعر على واتساب" : "");
       window.__cartTotal = total;
     }
     host.addEventListener("click", function (e) {
