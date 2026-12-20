@@ -97,7 +97,7 @@ window.I18N_DICT = {
 "واتساب وموبايل": "WhatsApp and mobile",
 "الموبايل (واتساب)": "Mobile (WhatsApp)",
 "كل منتجات ريجستا ستور — اختار القسم أو دوّر على اللي محتاجه.": "All Regista Store products — pick a category or search for what you need.",
-"اختار القسم": "Category",
+"اختار القسم": "Shop by category",
 "ترتيب": "Sort",
 "الأرخص أولاً": "Cheapest first",
 "الأغلى أولاً": "Most expensive first",
