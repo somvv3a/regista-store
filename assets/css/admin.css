@@ -8,7 +8,9 @@ body.console{background:var(--bg);padding-bottom:30px}
 .login-card p{color:var(--muted);font-size:13.4px;margin:0 0 18px}
 #login-form{display:grid;gap:10px}
 #password{width:100%;background:var(--bg2);border:1px solid var(--line);color:#fff;border-radius:14px;padding:14px;font-family:inherit;font-size:16px;text-align:center}
-.login-err{color:#ff8a94;font-size:13px;min-height:18px;margin:10px 0 0}
+.login-err{display:none;margin:12px 0 0}
+.login-err:not(:empty){display:flex;align-items:flex-start;gap:9px;background:rgba(226,55,68,.15);border:1px solid rgba(226,55,68,.5);color:#ff9199;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:600;line-height:1.55;text-align:start}
+.login-err:not(:empty)::before{content:"⚠";flex:0 0 auto;font-size:15px;line-height:1.35}
 
 .c-top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(10,10,12,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .c-brand{display:flex;align-items:center;gap:9px}
@@ -19,7 +21,11 @@ body.console{background:var(--bg);padding-bottom:30px}
 .mini:hover{background:#262932}
 
 .c-wrap{max-width:760px;margin:0 auto;padding:14px}
-.c-note{background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.3);color:#f3dca4;border-radius:12px;padding:10px 12px;font-size:12.6px;margin-bottom:12px}
+.c-note{background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.3);color:#f3dca4;border-radius:12px;padding:10px 12px;font-size:13.4px;margin-bottom:12px}
+.c-note.err{display:flex;align-items:flex-start;gap:9px;background:rgba(226,55,68,.15);border-color:rgba(226,55,68,.5);color:#ff9199;font-weight:600;font-size:13.6px;line-height:1.5}
+.c-note.err::before{content:"⚠";flex:0 0 auto}
+.c-note.ok{display:flex;align-items:flex-start;gap:9px;background:rgba(52,199,123,.13);border-color:rgba(52,199,123,.45);color:#7fe3ab;font-weight:600;font-size:13.6px}
+.c-note.ok::before{content:"✓";flex:0 0 auto}
 
 .c-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
