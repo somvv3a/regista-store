@@ -512,7 +512,8 @@
       "price": null,
       "old": null,
       "images": [
-        "assets/img/products/p28-1.jpg"
+        "assets/img/products/p28-1.jpg",
+        "assets/img/products/p28-2.jpg"
       ],
       "details": "",
       "sizes": [],
@@ -701,7 +702,9 @@
       "price": 650,
       "old": null,
       "images": [
-        "assets/img/products/p07-1.jpg"
+        "assets/img/products/p07-1.jpg",
+        "assets/img/products/p07-2.jpg",
+        "assets/img/products/p07-3.jpg"
       ],
       "details": "أحمر / أسود",
       "sizes": [],
