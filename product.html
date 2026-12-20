@@ -9,15 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-page="product">
-<div class="demo-bar" id="demo-bar">
-  <div class="wrap">
-    <span><b>أسعار المحل</b> — الأسعار دي اللي المحل بيقولها فعلًا وممكن تتغير، والمنتجات اللي لسه من غير صورة مكتوب عليها «صورة قريباً».</span>
-    <button aria-label="إغلاق التنبيه">×</button>
-  </div>
 </div>
 
 <div class="topbar">
@@ -75,7 +70,7 @@
     <div>
       <div class="gallery-main"><img id="pd-main" src="assets/img/cover-900.jpg" alt=""></div>
       <div class="gallery-thumbs" id="pd-thumbs"></div>
-      <div class="note" id="pd-ph" style="display:none">صورة المنتج لسه مش موجودة — بنصوره وننزلها قريب. اسأل عنه على واتساب وابعتلك صورة.</div>
+      <div class="note" id="pd-ph" style="display:none">صورة المنتج دي مبدئية — هتتستبدل بصورة حقيقية من المحل.</div>
     </div>
     <div class="pd-info">
       <h1 id="pd-title">—</h1>
@@ -84,7 +79,7 @@
       <p class="pd-desc" id="pd-desc"></p>
       <div class="opt-group"><span>المقاس</span><div class="opts" id="pd-sizes"></div></div>
       <div class="opt-group"><span>اللون</span><div class="opts" id="pd-colors"></div></div>
-      <div class="opt-group" id="pd-qty-group"><span>الكمية</span>
+      <div class="opt-group"><span>الكمية</span>
         <div class="qty">
           <button id="pd-minus" aria-label="تقليل">−</button>
           <input id="pd-qty" value="1" inputmode="numeric" aria-label="الكمية">
@@ -96,8 +91,6 @@
         <button class="btn btn-wa btn-block" id="pd-wa">اسأل عنه على واتساب</button>
       </div>
       <div class="pd-meta">
-        <div id="pd-details-row"><b>الخامة / التفاصيل:</b> <span id="pd-details">—</span></div>
-        <div><b>آخر سعر معلن من المحل:</b> <span id="pd-date">—</span></div>
         <div><b>الدفع:</b> كاش عند الاستلام</div>
         <div><b>التوصيل:</b> بنها والقليوبية، وشحن لباقي المحافظات</div>
         <div><b>الاستبدال:</b> خلال 3 أيام لو المقاس مش مظبوط</div>
@@ -135,6 +128,7 @@
       <span><a href="admin.html">لوحة التحكم</a></span>
     </div>
   </div>
+  <a class="footer-admin" href="admin.html" rel="nofollow">لوحة التحكم</a>
 </footer>
 
 
@@ -142,7 +136,7 @@
   <a class="btn btn-primary" href="shop.html">اتفرج على المتجر</a>
   <a class="btn btn-wa" href="https://wa.me/201025534429" data-store="wa" target="_blank" rel="noopener">واتساب</a>
 </div>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/app.js?v=3"></script>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
