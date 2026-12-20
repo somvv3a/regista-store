@@ -550,3 +550,25 @@
 
   window.Regista = { money: money, getCart: getCart, products: function () { return CFG.products; }, cfg: function () { return CFG; } };
 })();
+
+/* روابط الأقسام في القائمة الجانبية — sets/gear أسماء قديمة */
+(function () {
+  var MAP = { sets: "tarngat", gear: "shoes" };
+  function fix() {
+    try {
+      var u = new URL(location.href);
+      var c = u.searchParams.get("cat");
+      if (c && MAP[c]) { u.searchParams.set("cat", MAP[c]); location.replace(u.pathname + u.search + u.hash); return; }
+    } catch (e) {}
+    try {
+      var links = document.querySelectorAll('.drawer-panel a[href*="cat="]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i], h = a.getAttribute("href") || "";
+        Object.keys(MAP).forEach(function (k) {
+          if (h.indexOf("cat=" + k) > -1) a.setAttribute("href", h.replace("cat=" + k, "cat=" + MAP[k]));
+        });
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix); else fix();
+})();
