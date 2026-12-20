@@ -327,13 +327,15 @@
       "cat": "sweats",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p33-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2026-01-13",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p47",
@@ -341,13 +343,15 @@
       "cat": "pants",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p47-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2026-01-13",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p48",
@@ -369,7 +373,9 @@
       "cat": "tarngat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p49-1.jpg"
+      ],
       "details": "",
       "sizes": [
         "خاصة",
@@ -378,7 +384,7 @@
       "badge": null,
       "date": "2026-01-13",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p34",
@@ -522,7 +528,9 @@
       "cat": "jackets",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p25-1.jpg"
+      ],
       "details": "مستورد بالكامل - ضد الماية",
       "sizes": [
         "M",
@@ -533,7 +541,7 @@
       "badge": null,
       "date": "2025-11-01",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p30",
