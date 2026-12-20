@@ -327,7 +327,7 @@
       : '<b class="ask">السعر على واتساب</b>';
     var pdDesc = el("#pd-desc");
     if (pdDesc) pdDesc.textContent = p.desc || "";
-    el("#pd-ph").style.display = hasImg ? "none" : "block";
+    var phNote = el("#pd-ph"); if (phNote) phNote.style.display = hasImg ? "none" : "block";
     var pdDetails = el("#pd-details");
     if (pdDetails) pdDetails.textContent = p.details ? p.details : "—";
     if (!p.details) { var dr = el("#pd-details-row"); if (dr) dr.style.display = "none"; }
