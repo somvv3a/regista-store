@@ -774,13 +774,16 @@
       "cat": "clubs",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p42-1.jpg",
+        "assets/img/products/p42-2.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-06-20",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p51",
