@@ -256,6 +256,19 @@ window.I18N_DICT = {
 "وخاصة": "& plus"
 };
 
+/* small bits 2 */
+Object.assign(window.I18N_DICT, {
+ "الصورة قريباً من المحل":"Photo coming from the shop",
+ "اكتب اسم المنتج الأول":"Enter the product name first",
+ "متأكد إنك عايز تشيل الطلب ده؟ مش هيرجع تاني في القايمة.":"Remove this order? It won't come back in the list.",
+ "الصفحة دي مش موجودة":"This page doesn't exist",
+ "الصفحة مش موجودة | ريجستا ستور":"Page not found | Regista Store",
+ "الصفحة اللي بتدور عليها مش موجودة — ارجع للمتجر من هنا.":"The page you're looking for doesn't exist — head back to the shop.",
+ "يمكن اللينك قديم أو الصفحة اتشالت. متقلقش — المتجر كله مستنيك.":"The link may be old or the page was removed. Don't worry — the whole shop is still here.",
+ "شوف المتجر":"Browse the shop",
+ "مفتوح على طول — زي ما مكتوب على صفحتنا":"Always open — as listed on our Facebook page"
+});
+
 /* small bits */
 Object.assign(window.I18N_DICT, {"المتجر ↗":"Shop ↗","المتجر ↗ ":"Shop ↗","الطلبات ":"Orders","كل المنتجات ←":"All products →","شوف الكل ←":"See all →"});
 
