@@ -16,7 +16,8 @@
     { id: "jackets", name: "جاكيتات" },
     { id: "pants", name: "بناطيل" },
     { id: "shoes", name: "أحذية" },
-    { id: "sweats", name: "سويت شيرتات" }
+    { id: "sweats", name: "سويت شيرتات" },
+    { id: "kids", name: "أطفال" }
   ];
 
   function $(s) { return document.querySelector(s); }
