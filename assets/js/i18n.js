@@ -315,7 +315,14 @@ Object.assign(window.I18N_DICT, {"جاكت الأهلي وتر بروف مبطن
     for (var c = node.firstChild; c; c = c.nextSibling) walk(c);
   }
 
-  function apply(root) { walk(root || document.body); }
+  function apply(root) {
+    walk(root || document.body);
+    var t = document.title;
+    if (t && hasAr(t)) {
+      if (!document.__arTitle) document.__arTitle = t;
+      document.title = lang === "en" ? tr(document.__arTitle) : document.__arTitle;
+    }
+  }
 
   var timer = null;
   function schedule() { if (timer) return; timer = setTimeout(function () { timer = null; apply(); }, 60); }
