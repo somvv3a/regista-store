@@ -107,7 +107,9 @@
       "cat": "tshirts",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p37-1.jpg"
+      ],
       "details": "",
       "sizes": [
         "3X",
@@ -117,7 +119,7 @@
       "badge": null,
       "date": "2026-06-24",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p03",
@@ -157,7 +159,10 @@
       "cat": "pants",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p18-1.jpg",
+        "assets/img/products/p18-2.jpg"
+      ],
       "details": "",
       "sizes": [
         "L",
@@ -168,7 +173,7 @@
       "badge": null,
       "date": "2026-05-04",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p19",
@@ -176,7 +181,10 @@
       "cat": "tarngat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p19-1.jpg",
+        "assets/img/products/p19-2.jpg"
+      ],
       "details": "",
       "sizes": [
         "L",
@@ -187,7 +195,7 @@
       "badge": null,
       "date": "2026-05-04",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p20",
@@ -195,7 +203,9 @@
       "cat": "tshirts",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p20-1.jpg"
+      ],
       "details": "ألوان متعددة",
       "sizes": [
         "L",
@@ -205,7 +215,7 @@
       "badge": null,
       "date": "2026-05-04",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p50",
@@ -213,13 +223,15 @@
       "cat": "tarngat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p50-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2026-04-28",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p39",
@@ -227,13 +239,15 @@
       "cat": "clubs",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p39-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2026-04-22",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p01",
