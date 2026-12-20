@@ -296,7 +296,6 @@
     var del = e.target.closest("[data-delete]");
     if (del) {
       var did = del.getAttribute("data-delete");
-      if (!confirm("تحذف الطلب ده من اللوحة؟")) return;
       sb("/rest/v1/orders?id=eq." + encodeURIComponent(did), {
         method: "PATCH",
         headers: { "Prefer": "return=minimal" },
