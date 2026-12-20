@@ -300,6 +300,7 @@
     var del = e.target.closest("[data-delete]");
     if (del) {
       var did = del.getAttribute("data-delete");
+      if (!window.confirm(T("متأكد إنك عايز تشيل الطلب ده؟ مش هيرجع تاني في القايمة."))) return;
       sb("/rest/v1/orders?id=eq." + encodeURIComponent(did), {
         method: "PATCH",
         headers: { "Prefer": "return=minimal" },
@@ -395,6 +396,7 @@
       images: images,
       in_stock: $("#f-instock").checked
     };
+    if (!product.name || !product.name.trim()) { note(T("اكتب اسم المنتج الأول")); return; }
     var row = productToRow(product);
     var isNew = !$("#f-id").value;
     var btn = $("#save-btn");
