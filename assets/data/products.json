@@ -606,13 +606,15 @@
       "cat": "shoes",
       "price": 1100,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p11-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-10-12",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p31",
@@ -828,13 +830,15 @@
       "cat": "tarngat",
       "price": 450,
       "old": 550,
-      "images": [],
+      "images": [
+        "assets/img/products/p14-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": "عرض",
       "date": "2025-01-01",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p15",
@@ -870,13 +874,16 @@
       "cat": "tarngat",
       "price": 500,
       "old": 550,
-      "images": [],
+      "images": [
+        "assets/img/products/p17-1.jpg",
+        "assets/img/products/p17-2.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": "عرض",
       "date": "2025-01-01",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     }
   ]
 }
