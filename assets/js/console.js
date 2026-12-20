@@ -23,7 +23,9 @@
   function $(s) { return document.querySelector(s); }
   function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
-  function money(n) { return n === null || n === undefined || n === "" ? "على واتساب" : Number(n).toLocaleString("en-US") + " ج.م"; }
+  function isEn() { return !!(window.I18N && window.I18N.isEn()); }
+  function T(x) { return window.I18N ? window.I18N.t(x) : x; }
+  function money(n) { return n === null || n === undefined || n === "" ? "على واتساب" : Number(n).toLocaleString("en-US") + (isEn() ? " EGP" : " ج.م"); }
   function note(msg) { var n = $("#c-note"); if (!n) return; if (!msg) { n.hidden = true; return; } n.hidden = false; n.textContent = msg; }
 
   /* ---------- الاتصال بـ Supabase ---------- */
@@ -189,7 +191,7 @@
     $("#st-today").textContent = todays.length;
     $("#st-new").textContent = waiting.length;
     $("#st-out").textContent = out.length;
-    $("#st-sales").textContent = sales.toLocaleString("en-US") + " ج.م";
+    $("#st-sales").textContent = sales.toLocaleString("en-US") + (isEn() ? " EGP" : " ج.م");
     $("#orders-dot").hidden = waiting.length === 0;
   }
 
