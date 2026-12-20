@@ -26,7 +26,7 @@
   function isEn() { return !!(window.I18N && window.I18N.isEn()); }
   function T(x) { return window.I18N ? window.I18N.t(x) : x; }
   function money(n) { return n === null || n === undefined || n === "" ? "على واتساب" : Number(n).toLocaleString("en-US") + (isEn() ? " EGP" : " ج.م"); }
-  function note(msg) { var n = $("#c-note"); if (!n) return; if (!msg) { n.hidden = true; return; } n.hidden = false; n.textContent = msg; }
+  function note(msg) { var n = $("#c-note"); if (!n) return; if (!msg) { n.hidden = true; return; } n.hidden = false; n.className = "c-note " + (/✓/.test(msg) ? "ok" : "err"); n.textContent = msg; }
 
   /* ---------- الاتصال بـ Supabase ---------- */
   function saveSession(s) {
