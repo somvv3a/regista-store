@@ -303,3 +303,12 @@ select{background:var(--surface);border:1px solid var(--line);color:#fff;border-
 .skel-line.short{width:55%}
 @keyframes skel{from{background-position:120% 0}to{background-position:-120% 0}}
 @media (prefers-reduced-motion: reduce){.skel-media{animation:none}}
+
+/* صفحة الاستبدال والتوصيل */
+.policy-list{display:grid;gap:12px;margin-top:18px}
+.policy-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.policy-item h2{font-size:16px;margin:0 0 8px;font-weight:800}
+.policy-item p{margin:0;color:#d8d8dd;font-size:14.5px;line-height:1.75;white-space:pre-line}
+.policy-item p.is-empty{color:var(--muted)}
+.policy-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.policy-note{color:var(--muted);font-size:12.5px;margin:12px 0 0}
