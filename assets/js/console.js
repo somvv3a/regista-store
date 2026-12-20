@@ -352,9 +352,11 @@
 
   function showPreview(src) {
     var box = $("#photo-preview");
-    if (!src) { box.hidden = true; return; }
+    if (!box) return;
+    var img = box.querySelector("img");
+    if (!src) { box.hidden = true; if (img) img.removeAttribute("src"); return; }
+    if (img) img.src = src;
     box.hidden = false;
-    $("img", box).src = src;
   }
 
   $("#photo-clear").addEventListener("click", function () { photoData = ""; showPreview(""); $("#f-photo").value = ""; });
