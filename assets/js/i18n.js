@@ -256,6 +256,17 @@ window.I18N_DICT = {
 "وخاصة": "& plus"
 };
 
+/* small bits 3 */
+Object.assign(window.I18N_DICT, {
+ "اسأل على واتساب":"Ask on WhatsApp",
+ "الأقسام":"Categories",
+ "منتج ":"products",
+ "المتجر":"Shop",
+ "السعر قبل الخصم":"Price before discount",
+ "الخامة / التفاصيل":"Fabric / details",
+ "قطعة على واتساب":"item priced on WhatsApp"
+});
+
 /* small bits 2 */
 Object.assign(window.I18N_DICT, {
  "الصورة قريباً من المحل":"Photo coming from the shop",
@@ -287,8 +298,10 @@ Object.assign(window.I18N_DICT, {"جاكت الأهلي وتر بروف مبطن
     if (lang !== "en") return t;
     var k = String(t).trim();
     if (!k || !hasAr(k)) return t;
-    var v = DICT[k];
-    return v == null ? t : t.replace(k, v);
+    if (DICT[k] != null) return t.replace(k, DICT[k]);
+    var core = k.replace(/^[^\u0600-\u06FF]+/, "").replace(/[^\u0600-\u06FF]+$/, "");
+    if (core && core !== k && DICT[core] != null) return t.replace(core, DICT[core]);
+    return t;
   }
   window.I18N = {
     get lang() { return lang; },
