@@ -137,8 +137,12 @@
   function catName(id) { var c = CFG.categories.filter(function (x) { return x.id === id; })[0]; return c ? c.name : ""; }
 
   /* ---------- كروت ---------- */
-  function phTile(name, small) {
-    return '<div class="ph-tile"><span>' + esc(name) + '</span><small>' + (small || "صورة قريباً") + '</small></div>';
+  function phTile(name, small, price) {
+    return '<div class="ph-tile">' +
+      '<span class="ph-mark">R</span>' +
+      '<span class="ph-name">' + esc(name) + '</span>' +
+      (price ? '<span class="ph-price">' + money(price) + '</span>' : '') +
+      '<small>' + (small || "الصورة قريباً من المحل") + '</small></div>';
   }
   function waLink(text) { return "https://wa.me/" + CFG.store.whatsapp + "?text=" + encodeURIComponent(text); }
   function cardHTML(p) {
@@ -148,7 +152,7 @@
     var media = '<a class="card-media' + (hasImg ? "" : " ph") + '" href="' + href + '">' +
         (p.badge ? '<span class="card-badge">' + esc(p.badge) + '</span>' : '') +
         (off ? '<span class="card-off">-' + off + '%</span>' : '') +
-        (hasImg ? '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" loading="lazy" width="420" height="520">' : phTile(p.name)) +
+        (hasImg ? '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="420" height="520">' : phTile(p.name, null, p.price)) +
       '</a>';
     var priceHtml = p.price
       ? '<div class="card-price"><b>' + money(p.price) + '</b>' + (p.old ? '<s>' + money(p.old) + '</s>' : '') + '</div>'
@@ -163,7 +167,14 @@
           priceHtml + action +
         '</div></article>';
   }
+  function skeleton(host, n) {
+    if (!host || host.getAttribute("data-ready") === "1") return;
+    var out = "";
+    for (var i = 0; i < (n || 4); i++) out += '<div class="card skel"><div class="skel-media"></div><div class="card-body"><div class="skel-line"></div><div class="skel-line short"></div></div></div>';
+    host.innerHTML = out;
+  }
   function paintGrid(host, list) {
+    if (host) host.setAttribute("data-ready", "1");
     if (!host) return;
     host.innerHTML = list.length ? list.map(cardHTML).join("") : '<div class="empty" style="grid-column:1/-1"><b>مفيش منتجات هنا</b>جرّب كلمة بحث تانية أو قسم مختلف.</div>';
   }
@@ -214,6 +225,7 @@
 
   /* ---------- الرئيسية ---------- */
   function initHome() {
+    skeleton(el("#home-featured"), 4);
     var sc = document.getElementById("stat-cats");
     if (sc && CFG.categories && CFG.categories.length) sc.textContent = CFG.categories.length + " " + T("أقسام");
     var catHost = el("#home-cats");
@@ -237,6 +249,7 @@
 
   /* ---------- المتجر ---------- */
   function initShop() {
+    skeleton(el("#shop-grid"), 8);
     var grid = el("#shop-grid"), search = el("#shop-search"), sort = el("#shop-sort"), count = el("#shop-count");
     var params = new URLSearchParams(location.search);
     var state = { cat: params.get("cat") || "all", q: params.get("q") || "", sort: "featured" };
@@ -293,7 +306,7 @@
     function setImg(src) { if (main) main.src = src; }
     var hasImg = p.images && p.images.length;
     if (main && hasImg) { main.src = p.images[0]; main.alt = p.name; }
-    if (main && !hasImg) { main.remove(); el(".gallery-main").innerHTML = phTile(p.name, "صورة المنتج قريباً"); }
+    if (main && !hasImg) { main.remove(); el(".gallery-main").innerHTML = phTile(p.name, "الصورة قريباً من المحل", p.price); }
     if (thumbs && !hasImg) { thumbs.style.display = "none"; }
     if (thumbs) {
       thumbs.innerHTML = p.images.map(function (src, i) {
