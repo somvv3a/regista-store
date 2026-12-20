@@ -275,7 +275,8 @@
     if (!STATE.orders.length) { host.innerHTML = '<div class="empty">مفيش طلبات لسه</div>'; return; }
     host.innerHTML = STATE.orders.map(function (o) {
       var items = (o.items || []).map(function (it) {
-        return '<div><span>' + esc(it.name) + (it.size ? " — " + esc(it.size) : "") + " × " + esc(it.qty) + "</span><span>" + money(it.price * it.qty) + "</span></div>";
+        var linePrice = it.price ? money(it.price * it.qty) : "على واتساب";
+        return '<div><span>' + esc(it.name) + (it.size ? " — " + esc(it.size) : "") + " × " + esc(it.qty) + "</span><span>" + linePrice + "</span></div>";
       }).join("");
       var d = new Date(o.created_at);
       var wa = "https://wa.me/" + String(o.phone || "").replace(/^0/, "20").replace(/\D/g, "");
