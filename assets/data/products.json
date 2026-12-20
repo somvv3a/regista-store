@@ -410,13 +410,16 @@
       "cat": "tarngat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p34-1.jpg",
+        "assets/img/products/p34-2.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-12-21",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p35",
@@ -424,7 +427,10 @@
       "cat": "pants",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p35-1.jpg",
+        "assets/img/products/p35-2.jpg"
+      ],
       "details": "",
       "sizes": [
         "عادية",
@@ -433,7 +439,7 @@
       "badge": null,
       "date": "2025-12-07",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p36",
@@ -455,7 +461,10 @@
       "cat": "pants",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p24-1.jpg",
+        "assets/img/products/p24-2.jpg"
+      ],
       "details": "قطن 100%",
       "sizes": [
         "3X",
@@ -466,7 +475,7 @@
       "badge": null,
       "date": "2025-12-06",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p27",
@@ -474,13 +483,15 @@
       "cat": "tarakat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p27-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-11-13",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p28",
@@ -504,13 +515,15 @@
       "cat": "tarakat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p29-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-11-13",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p26",
@@ -518,13 +531,16 @@
       "cat": "tarngat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p26-1.jpg",
+        "assets/img/products/p26-2.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-11-06",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p05",
@@ -567,13 +583,15 @@
       "cat": "tarakat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p30-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-10-30",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p08",
@@ -648,13 +666,15 @@
       "cat": "tarakat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p31-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-10-09",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p07",
@@ -732,7 +752,10 @@
       "cat": "clubs",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p41-1.jpg",
+        "assets/img/products/p41-2.jpg"
+      ],
       "details": "",
       "sizes": [
         "M",
@@ -743,7 +766,7 @@
       "badge": null,
       "date": "2025-06-20",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p42",
