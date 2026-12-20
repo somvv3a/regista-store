@@ -28,19 +28,92 @@
   function money(n) { return n === null || n === undefined || n === "" ? "على واتساب" : Number(n).toLocaleString("en-US") + (isEn() ? " EGP" : " ج.م"); }
   function note(msg) { var n = $("#c-note"); if (!n) return; if (!msg) { n.hidden = true; return; } n.hidden = false; n.className = "c-note " + (/✓/.test(msg) ? "ok" : "err"); n.textContent = msg; }
 
-  /* ---------- الاتصال بـ Supabase ---------- */
-  function saveSession(s) {
-    STATE.token = s.access_token;
-    try { localStorage.setItem(SESSION_KEY, JSON.stringify({ access_token: s.access_token, refresh_token: s.refresh_token, at: Date.now() })); } catch (e) {}
+  /* الجلسة باظت أو خلصت: نمسح التوكن ونرجّع لشاشة الدخول على طول — من غير أي رسالة */
+  function sessionLost() {
+    clearSession();
+    var c = $("#console"); if (c) c.hidden = true;
+    var l = $("#login-screen"); if (l) l.hidden = false;
+    loginNote("", false);
+    var b = $("#login-btn"); if (b) { b.disabled = false; b.textContent = "دخول"; }
+    var pw = $("#password"); if (pw) { pw.value = ""; try { pw.focus(); } catch (e) {} }
   }
-  function loadSession() {
+
+  /* ---------- الاتصال بـ Supabase ---------- */
+  /* الجلسة بتتحفظ في المتصفح (access + refresh) وبتتجدد لوحدها قبل ما تنتهي،
+     فالدخول بيفضل شغال أسابيع، ولو الجلسة باظت بنرجّع لشاشة الدخول على طول من غير رسائل. */
+  var EXPIRY_MARGIN_MS = 120000; /* نجدّد قبل الانتهاء بدقيقتين */
+
+  function readSession() {
     try {
       var s = JSON.parse(localStorage.getItem(SESSION_KEY));
-      if (s && s.access_token) { STATE.token = s.access_token; return true; }
+      return (s && s.access_token) ? s : null;
+    } catch (e) { return null; }
+  }
+  function saveSession(s) {
+    if (!s || !s.access_token) return;
+    var prev = readSession();
+    STATE.token = s.access_token;
+    var ttl = (Number(s.expires_in) || 3600) * 1000;
+    try {
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        access_token: s.access_token,
+        refresh_token: s.refresh_token || (prev && prev.refresh_token) || null,
+        expires_at: Date.now() + ttl,
+        at: Date.now()
+      }));
     } catch (e) {}
-    return false;
+  }
+  function loadSession() {
+    var s = readSession();
+    if (!s) return false;
+    STATE.token = s.access_token;
+    return true;
   }
   function clearSession() { STATE.token = null; try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+
+  var refreshInFlight = null;
+  function refreshSession() {
+    if (refreshInFlight) return refreshInFlight;
+    var s = readSession();
+    if (!s || !s.refresh_token) return Promise.reject(new Error("no-refresh-token"));
+    var mine = s.refresh_token;
+    refreshInFlight = fetch(SB_URL + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: mine })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok || !d.access_token) { var e = new Error("refresh-" + r.status); e.status = r.status; throw e; }
+        saveSession(d);
+        return d.access_token;
+      });
+    }).then(function (t) {
+      refreshInFlight = null;
+      return t;
+    }, function (err) {
+      refreshInFlight = null;
+      /* ممكن تاب تاني في نفس المتصفح يكون جدّد قبلي وحفظ جلسة جديدة */
+      var now = readSession();
+      if (now && now.access_token && now.access_token !== s.access_token && now.expires_at && now.expires_at - Date.now() > EXPIRY_MARGIN_MS) {
+        STATE.token = now.access_token;
+        return now.access_token;
+      }
+      throw err;
+    });
+    return refreshInFlight;
+  }
+
+  /* توكن صالح للاستخدام — بيجدّد تلقائيًا لو قرب يخلص */
+  function ensureToken() {
+    var s = readSession();
+    if (s) STATE.token = s.access_token;
+    if (s && s.expires_at && (s.expires_at - Date.now()) > EXPIRY_MARGIN_MS) return Promise.resolve(STATE.token);
+    if (!s || !s.refresh_token) {
+      if (STATE.token) return Promise.resolve(STATE.token);
+      return Promise.reject(new Error("no-session"));
+    }
+    return refreshSession();
+  }
 
   function signIn(password) {
     return fetch(SB_URL + "/auth/v1/token?grant_type=password", {
@@ -59,7 +132,7 @@
     });
   }
 
-  function sb(path, opts) {
+  function sbOnce(path, opts) {
     opts = opts || {};
     var h = { "apikey": SB_KEY, "Authorization": "Bearer " + (STATE.token || SB_KEY) };
     if (opts.headers) for (var k in opts.headers) h[k] = opts.headers[k];
@@ -75,6 +148,23 @@
         if (!r.ok) { var e = new Error((d && (d.message || d.error_description || d.error)) || "http-" + r.status); e.status = r.status; throw e; }
         return d;
       });
+    });
+  }
+
+  /* كل طلب: يضمن توكن صالح، ولو رجع 401 يجدّد مرة ويكرر الطلب */
+  function sb(path, opts) {
+    return ensureToken().catch(function () { return null; }).then(function () {
+      return sbOnce(path, opts);
+    }).catch(function (err) {
+      if (err && err.status === 401) {
+        return refreshSession().then(function () {
+          return sbOnce(path, opts);
+        }).catch(function (e2) {
+          clearSession();
+          throw (e2 && e2.status ? e2 : err);
+        });
+      }
+      throw err;
     });
   }
 
@@ -151,7 +241,8 @@
     sb("/rest/v1/settings", { method: "POST", headers: { "Prefer": "resolution=merge-duplicates,return=representation" }, body: payload })
       .then(function () { note("اتحفظت الشروط ✓"); setTimeout(function () { note(""); }, 2500); btn.disabled = false; })
       .catch(function (err) {
-        note(err && err.status === 401 ? "الجلسة خلصت — اعمل خروج وادخل تاني." : "الشروط ماتحفظتش — جرّب تاني.");
+        if (err && err.status === 401) { btn.disabled = false; return sessionLost(); }
+        note("الشروط ماتحفظتش — جرّب تاني.");
         btn.disabled = false;
       });
   });
@@ -205,7 +296,8 @@
       renderStats();
       note("");
     }).catch(function (err) {
-      note(err.status === 401 ? "الجلسة خلصت — اعمل خروج وادخل تاني." : "مش قادر أجيب المنتجات دلوقتي — جرّب تحديث الصفحة.");
+      if (err && err.status === 401) return sessionLost();
+      note("مش قادر أجيب المنتجات دلوقتي — جرّب تحديث الصفحة.");
     });
     loadOrders();
   }
@@ -216,7 +308,8 @@
       renderOrders();
       renderStats();
     }).catch(function (err) {
-      note(err.status === 401 ? "الجلسة خلصت — اعمل خروج وادخل تاني." : "الطلبات مش جاية دلوقتي — جرّب تحديث الصفحة.");
+      if (err && err.status === 401) return sessionLost();
+      note("الطلبات مش جاية دلوقتي — جرّب تحديث الصفحة.");
     });
   }
 
@@ -282,7 +375,7 @@
         if (p2) p2.price = price;
         renderProducts(); renderStats(); note("السعر اتحدّث ✓");
         setTimeout(function () { note(""); }, 2000);
-      }).catch(function (err) { note(err.status === 401 ? "الجلسة خلصت — اعمل خروج وادخل تاني." : "السعر ماتحفظش — جرّب تاني."); renderProducts(); });
+      }).catch(function (err) { if (err && err.status === 401) { sessionLost(); return; } note("السعر ماتحفظش — جرّب تاني."); renderProducts(); });
       return;
     }
     if (stockBtn) {
@@ -488,15 +581,22 @@
       setTimeout(function () { note(""); }, 2500);
       btn.disabled = false;
     }).catch(function (err) {
-      note(err.status === 401 ? "الجلسة خلصت — اعمل خروج وادخل تاني." : "المنتج ماتحفظش — جرّب تاني.");
+      if (err && err.status === 401) return sessionLost();
+      note("المنتج ماتحفظش — جرّب تاني.");
       btn.disabled = false;
     });
   });
 
   /* ---------- تشغيل ---------- */
-  if (loadSession()) {
+  function openConsole() {
     $("#login-screen").hidden = true;
     $("#console").hidden = false;
     boot();
+  }
+  if (loadSession()) {
+    /* جلسة محفوظة: نجدّدها قبل ما نفتح اللوحة، ولو فشل التجديد نرجع لشاشة الدخول على طول */
+    ensureToken().then(openConsole).catch(function () {
+      sessionLost();
+    });
   }
 })();
