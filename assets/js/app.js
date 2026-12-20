@@ -260,6 +260,8 @@
     var grid = el("#shop-grid"), search = el("#shop-search"), sort = el("#shop-sort"), count = el("#shop-count");
     var params = new URLSearchParams(location.search);
     var state = { cat: params.get("cat") || "all", q: params.get("q") || "", sort: "featured" };
+    var knownCats = ["all"].concat(liveCats().map(function (c) { return c.id; }));
+    if (knownCats.indexOf(state.cat) < 0) state.cat = "all";
     if (search) search.value = state.q;
     var chips = el("#shop-chips");
     if (chips) {
@@ -498,7 +500,7 @@
   function initPolicy() {
     var nodes = els("[data-policy]");
     if (!nodes.length) return;
-    var FALLBACK = "لسه المحل مكتبش الشرط دا هنا — كلمنا على واتساب " + CFG.store.phone + " وإحنا نقولك بالظبط.";
+    var FALLBACK = "لسه المحل مكتبش الشرط دا هنا — كلمنا على واتساب 01025534429 وإحنا نقولك بالظبط.";
     function paint(fields, updated) {
       nodes.forEach(function (n) {
         var v = fields && fields[n.getAttribute("data-policy")];
