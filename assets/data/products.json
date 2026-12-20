@@ -31,6 +31,10 @@
     {
       "id": "sweats",
       "name": "سويت شيرتات"
+    },
+    {
+      "id": "kids",
+      "name": "أطفال"
     }
   ],
   "products": [
@@ -802,7 +806,7 @@
     {
       "id": "p13",
       "name": "ترنج أطفالي مستورد",
-      "cat": "tarngat",
+      "cat": "kids",
       "price": 700,
       "old": 750,
       "images": [],
