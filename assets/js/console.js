@@ -79,21 +79,29 @@
   }
 
   /* ---------- الدخول ---------- */
+  function loginNote(msg, ok) {
+    var el = $("#login-err");
+    el.textContent = msg;
+    el.className = "login-err" + (msg ? (ok ? " ok" : " err") : "");
+  }
+
   $("#login-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var pw = $("#password").value;
     var btn = $("#login-btn");
     btn.disabled = true; btn.textContent = "بيدخل…";
     signIn(pw).then(function () {
-      $("#login-err").textContent = "";
+      loginNote("", false);
       $("#login-screen").hidden = true;
       $("#console").hidden = false;
       boot();
     }).catch(function (err) {
       clearSession();
-      $("#login-err").textContent = (err.status === 400 || err.status === 401 || /invalid/i.test(err.message))
+      loginNote((err.status === 400 || err.status === 401 || /invalid/i.test(err.message))
         ? "الباسورد غلط — جرّب تاني"
-        : "مش قادر أدخل دلوقتي، جرّب تاني بعد شوية";
+        : err.status === 429
+          ? "محاولات كتير — استنى دقيقة وجرّب تاني"
+          : "مش قادر أدخل دلوقتي، جرّب تاني بعد شوية", false);
       btn.disabled = false; btn.textContent = "دخول";
     });
   });
@@ -108,10 +116,10 @@
       body: JSON.stringify({ email: ADMIN_EMAIL })
     }).then(function (r) {
       if (!r.ok) throw new Error("recover-" + r.status);
-      $("#login-err").textContent = "بعتنالك إيميل فيه رابط تغيير الباسورد على " + ADMIN_EMAIL + " — افتحه من الموبايل وغيّر الباسورد.";
+      loginNote("بعتنالك إيميل فيه رابط تغيير الباسورد على " + ADMIN_EMAIL + " — افتحه من الموبايل وغيّر الباسورد.", true);
       btn.textContent = "اتبعت ✓";
     }).catch(function () {
-      $("#login-err").textContent = "مش قادر أبعت الإيميل دلوقتي — جرّب تاني بعد شوية.";
+      loginNote("مش قادر أبعت الإيميل دلوقتي — جرّب تاني بعد شوية.", false);
       btn.disabled = false; btn.textContent = "نسيت الباسورد؟";
     });
   }
