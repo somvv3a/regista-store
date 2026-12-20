@@ -255,7 +255,11 @@
       "cat": "tarakat",
       "price": 299,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p01-1.jpg",
+        "assets/img/products/p01-2.jpg",
+        "assets/img/products/p01-3.jpg"
+      ],
       "details": "ألوان أندية متعددة",
       "sizes": [
         "M",
@@ -266,7 +270,7 @@
       "badge": null,
       "date": "2026-04-15",
       "featured": true,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p06",
@@ -919,13 +923,16 @@
       "cat": "jackets",
       "price": 520,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p16-1.jpg",
+        "assets/img/products/p16-2.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-01-01",
       "featured": true,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p17",
