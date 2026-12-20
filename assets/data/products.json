@@ -327,7 +327,8 @@
    "date": "2026-03-14",
    "featured": false,
    "placeholder": true,
-   "name_en": "Eid Tracksuit — 3 Pieces (Imported Cotton + Cotton Shirt)"
+   "name_en": "Eid Tracksuit — 3 Pieces (Imported Cotton + Cotton Shirt)",
+   "hidden": true
   },
   {
    "id": "p38",
@@ -346,7 +347,8 @@
    "date": "2026-03-14",
    "featured": true,
    "placeholder": true,
-   "name_en": "Eid Soft Autumn Tracksuit — Mesh Lining"
+   "name_en": "Eid Soft Autumn Tracksuit — Mesh Lining",
+   "hidden": true
   },
   {
    "id": "p32",
@@ -946,7 +948,8 @@
    "date": "2025-02-17",
    "featured": false,
    "placeholder": true,
-   "name_en": "Imported Kids Tracksuit"
+   "name_en": "Imported Kids Tracksuit",
+   "hidden": true
   },
   {
    "id": "p12",
