@@ -207,8 +207,9 @@
         ? '<img src="' + esc(p.images[0]) + '" alt="" loading="lazy">'
         : '<div class="thumb-ph">📦</div>';
       var stock = p.in_stock === false ? '<span class="stock-pill out">خلص</span>' : '<span class="stock-pill">متوفر</span>';
+      var photo = (!p.images || !p.images.length) ? '<span class="stock-pill out" title="' + T("صورة المنتج دي مبدئية") + '">' + T("ناقصة صورة") + '</span>' : '';
       return '<div class="p-row" data-id="' + esc(p.id) + '">' + thumb +
-        '<div><h4>' + esc(p.name) + '</h4><small>' + esc(catName(p.cat)) + ' ' + stock + '</small></div>' +
+        '<div><h4>' + esc(p.name) + '</h4><small>' + esc(catName(p.cat)) + ' ' + stock + photo + '</small></div>' +
         '<div class="p-price-wrap"><button class="p-price' + (p.price ? "" : " ask") + '" data-price="' + esc(p.id) + '">' + money(p.price) + '</button></div>' +
         '<div class="p-actions">' +
           '<button class="mini" data-stock="' + esc(p.id) + '">' + (p.in_stock === false ? "متوفر" : "خلص") + '</button>' +
