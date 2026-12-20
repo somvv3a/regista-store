@@ -982,7 +982,9 @@
       "cat": "clubs",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/n03-1.jpg"
+      ],
       "sizes": [
         "M",
         "L",
@@ -992,7 +994,7 @@
       "desc": "تطريز",
       "details": "",
       "badge": null,
-      "placeholder": true
+      "placeholder": false
     }
   ]
 }
