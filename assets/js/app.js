@@ -261,7 +261,6 @@
       });
       if (state.sort === "price-asc") list.sort(function (a, b) { return a.price - b.price; });
       else if (state.sort === "price-desc") list.sort(function (a, b) { return b.price - a.price; });
-      else if (state.sort === "new") list.reverse();
       else list.sort(function (a, b) {
         // المنتجات اللي عندها صورة حقيقية الأول، وبعدها المميز
         var ai = a.images && a.images.length ? 0 : 1, bi = b.images && b.images.length ? 0 : 1;
@@ -279,8 +278,14 @@
   /* ---------- صفحة المنتج ---------- */
   function initProduct() {
     var id = new URLSearchParams(location.search).get("id");
-    var p = productById(id) || CFG.products[0];
-    if (!p) return;
+    var p = productById(id);
+    if (!p) {
+      var box = el(".pd");
+      if (box) box.outerHTML = '<div class="empty" style="padding:48px 0"><b>المنتج ده مش موجود</b>يمكن يكون اتشال أو اللينك قديم — <a href="shop.html" style="color:var(--gold)">شوف باقي المنتجات</a></div>';
+      var cr = el("#pd-cat"); if (cr) cr.textContent = "مش موجود";
+      document.title = "المنتج مش موجود | " + (CFG.store.name || "ريجستا ستور");
+      return;
+    }
     document.title = p.name + " | " + (CFG.store.name || "ريجستا ستور");
     var main = el("#pd-main"), thumbs = el("#pd-thumbs");
     function setImg(src) { if (main) main.src = src; }
@@ -300,6 +305,8 @@
     }
     el("#pd-cat").textContent = catName(p.cat);
     el("#pd-title").textContent = p.name;
+    var stk = el(".stock");
+    if (stk) stk.innerHTML = p.in_stock === false ? '<i style="background:#c0392b"></i> خلص دلوقتي — كلمنا نجيبهولك' : '<i></i> متوفر في المحل';
     el("#pd-price").innerHTML = p.price
       ? '<b>' + money(p.price) + "</b>" + (p.old ? '<s>' + money(p.old) + "</s>" : "") + (p.old ? '<span class="save">وفّر ' + money(p.old - p.price) + "</span>" : "")
       : '<b class="ask">السعر على واتساب</b>';
