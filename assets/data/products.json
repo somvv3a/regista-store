@@ -304,11 +304,13 @@
     },
     {
       "id": "p38",
-      "name": "ترنج العيد 3 قطع سوفت خريفي شبك من الداخل",
+      "name": "ترنج العيد سوفت خريفي شبك من الداخل",
       "cat": "tarngat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p38-1.jpg"
+      ],
       "details": "سوفت خريفي",
       "sizes": [
         "L",
@@ -318,7 +320,7 @@
       "badge": null,
       "date": "2026-03-14",
       "featured": true,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p32",
@@ -326,7 +328,10 @@
       "cat": "tarakat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p32-1.jpg",
+        "assets/img/products/p32-2.jpg"
+      ],
       "details": "",
       "sizes": [
         "M",
@@ -337,7 +342,7 @@
       "badge": null,
       "date": "2026-01-13",
       "featured": true,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p33",
@@ -960,7 +965,9 @@
       "cat": "tarngat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/n02-1.jpg"
+      ],
       "sizes": [
         "L",
         "XL",
@@ -969,7 +976,7 @@
       "desc": "سوفت خريفي",
       "details": "",
       "badge": null,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "n03",
