@@ -308,9 +308,7 @@
       "cat": "tarngat",
       "price": null,
       "old": null,
-      "images": [
-        "assets/img/products/p38-1.jpg"
-      ],
+      "images": [],
       "details": "سوفت خريفي",
       "sizes": [
         "L",
@@ -320,7 +318,7 @@
       "badge": null,
       "date": "2026-03-14",
       "featured": true,
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "p32",
