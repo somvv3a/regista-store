@@ -310,7 +310,7 @@
     var stk = el(".stock");
     if (stk) stk.innerHTML = p.in_stock === false ? '<i style="background:#c0392b"></i> خلص دلوقتي — كلمنا نجيبهولك' : '<i></i> متوفر في المحل';
     el("#pd-price").innerHTML = p.price
-      ? '<b>' + money(p.price) + "</b>" + (p.old ? '<s>' + money(p.old) + "</s>" : "") + (p.old ? '<span class="save">وفّر ' + money(p.old - p.price) + "</span>" : "")
+      ? '<b>' + money(p.price) + "</b>" + (p.old ? '<s>' + money(p.old) + "</s>" : "") + (p.old ? '<span class="save">' + T("وفّر") + " " + money(p.old - p.price) + "</span>" : "")
       : '<b class="ask">السعر على واتساب</b>';
     var pdDesc = el("#pd-desc");
     if (pdDesc) pdDesc.textContent = p.desc || "";
