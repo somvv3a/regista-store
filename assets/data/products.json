@@ -384,13 +384,16 @@
       "cat": "pants",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p48-1.jpg",
+        "assets/img/products/p48-2.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2026-01-13",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p49",
@@ -454,13 +457,15 @@
       "cat": "pants",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p36-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-12-07",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p24",
@@ -555,13 +560,15 @@
       "cat": "tarngat",
       "price": 850,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p05-1.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-11-04",
       "featured": true,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p25",
@@ -622,13 +629,17 @@
       "cat": "shoes",
       "price": 450,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p09-1.jpg",
+        "assets/img/products/p09-2.jpg",
+        "assets/img/products/p09-3.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-10-12",
       "featured": true,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p10",
@@ -726,13 +737,16 @@
       "cat": "clubs",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p45-1.jpg",
+        "assets/img/products/p45-2.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": null,
       "date": "2025-09-12",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p40",
@@ -740,7 +754,10 @@
       "cat": "clubs",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p40-1.jpg",
+        "assets/img/products/p40-2.jpg"
+      ],
       "details": "أسود",
       "sizes": [
         "M",
@@ -751,7 +768,7 @@
       "badge": null,
       "date": "2025-06-20",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p41",
@@ -798,7 +815,9 @@
       "cat": "pants",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p51-1.jpg"
+      ],
       "details": "",
       "sizes": [
         "M",
@@ -809,7 +828,7 @@
       "badge": null,
       "date": "2025-06-20",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p43",
@@ -817,7 +836,9 @@
       "cat": "shoes",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p43-1.jpg"
+      ],
       "details": "",
       "sizes": [
         "41",
@@ -829,7 +850,7 @@
       "badge": null,
       "date": "2025-06-15",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p46",
@@ -837,7 +858,10 @@
       "cat": "pants",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p46-1.jpg",
+        "assets/img/products/p46-2.jpg"
+      ],
       "details": "قطن",
       "sizes": [
         "M",
@@ -848,7 +872,7 @@
       "badge": null,
       "date": "2025-03-10",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p13",
@@ -872,7 +896,9 @@
       "cat": "tarngat",
       "price": 650,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/p12-1.jpg"
+      ],
       "details": "",
       "sizes": [
         "XL",
@@ -883,7 +909,7 @@
       "badge": null,
       "date": "2025-02-15",
       "featured": true,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p14",
@@ -907,15 +933,13 @@
       "cat": "tarakat",
       "price": 279,
       "old": 350,
-      "images": [
-        "assets/img/products/p15-1.jpg"
-      ],
+      "images": [],
       "details": "",
       "sizes": [],
       "badge": "عرض",
       "date": "2025-01-01",
       "featured": false,
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "p16",
@@ -957,12 +981,14 @@
       "cat": "tarngat",
       "price": null,
       "old": null,
-      "images": [],
+      "images": [
+        "assets/img/products/n01-1.jpg"
+      ],
       "sizes": [],
       "desc": "",
       "details": "",
       "badge": null,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "n02",
