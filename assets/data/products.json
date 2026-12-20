@@ -1,874 +1,882 @@
 {
- "categories": [
-  {
-   "id": "tarngat",
-   "name": "ترنجات"
-  },
-  {
-   "id": "tarakat",
-   "name": "تراكات أندية"
-  },
-  {
-   "id": "clubs",
-   "name": "تيشيرتات أندية"
-  },
-  {
-   "id": "tshirts",
-   "name": "تيشيرتات"
-  },
-  {
-   "id": "jackets",
-   "name": "جاكيتات"
-  },
-  {
-   "id": "pants",
-   "name": "بناطيل"
-  },
-  {
-   "id": "shoes",
-   "name": "أحذية"
-  },
-  {
-   "id": "sweats",
-   "name": "سويت شيرتات"
-  }
- ],
- "products": [
-  {
-   "id": "p21",
-   "name": "جاكت الأهلي وتر بروف مبطن شبك",
-   "cat": "jackets",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "badge": null,
-   "date": "2026-12-03",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p22",
-   "name": "ترنج رايق أوي",
-   "cat": "tarngat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2026-12-03",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p23",
-   "name": "ترنجات سوفت مبطن مستورد مقاسات كبيرة",
-   "cat": "tarngat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [
-    "3XL",
-    "4XL",
-    "5XL"
-   ],
-   "badge": null,
-   "date": "2026-10-27",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p37",
-   "name": "تيشيرتات بولو مقاسات خاصة",
-   "cat": "tshirts",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [
-    "3X",
-    "4X",
-    "5X"
-   ],
-   "badge": null,
-   "date": "2026-06-24",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p03",
-   "name": "تيشيرت الأهلي 2027",
-   "cat": "clubs",
-   "price": 299,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2026-06-09",
-   "featured": true,
-   "placeholder": true
-  },
-  {
-   "id": "p04",
-   "name": "تيشيرت إسبانيا 2027 كأس العالم",
-   "cat": "clubs",
-   "price": 299,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2026-06-04",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p18",
-   "name": "بنطلون سوفت مستورد",
-   "cat": "pants",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [
-    "L",
-    "XL",
-    "XXL",
-    "XXXL"
-   ],
-   "badge": null,
-   "date": "2026-05-04",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p19",
-   "name": "ترنج سوفت",
-   "cat": "tarngat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [
-    "L",
-    "XL",
-    "XXL",
-    "XXXL"
-   ],
-   "badge": null,
-   "date": "2026-05-04",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p20",
-   "name": "تيشيرت نايلون بابل",
-   "cat": "tshirts",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "ألوان متعددة",
-   "sizes": [
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "badge": null,
-   "date": "2026-05-04",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p50",
-   "name": "ترنجات خروج سوفت مستورد",
-   "cat": "tarngat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2026-04-28",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p39",
-   "name": "تيشيرت منتخب الأرجنتين 2026",
-   "cat": "clubs",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2026-04-22",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p01",
-   "name": "تراك أندية خامة غطس مستورد شعارات تطريز و4D",
-   "cat": "tarakat",
-   "price": 299,
-   "old": null,
-   "images": [
-    "assets/img/products/jacket-real-green-900.jpg",
-    "assets/img/products/jacket-real-green-detail.jpg"
-   ],
-   "details": "ألوان أندية متعددة",
-   "sizes": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "badge": null,
-   "date": "2026-04-15",
-   "featured": true,
-   "placeholder": false
-  },
-  {
-   "id": "p06",
-   "name": "ترنج غطس مستورد",
-   "cat": "tarngat",
-   "price": 600,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2026-04-09",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p02",
-   "name": "ترنج العيد 3 قطع (قطن مستورد + تيشيرت قطن)",
-   "cat": "tarngat",
-   "price": 950,
-   "old": 1050,
-   "images": [],
-   "details": "قطن مستورد",
-   "sizes": [
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "badge": "عرض",
-   "date": "2026-03-14",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p38",
-   "name": "ترنج العيد 3 قطع سوفت خريفي شبك من الداخل",
-   "cat": "tarngat",
-   "price": null,
-   "old": null,
-   "images": [
-    "assets/img/products/set-beige-900.jpg",
-    "assets/img/products/set-beige-detail.jpg"
-   ],
-   "details": "سوفت خريفي",
-   "sizes": [
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "badge": null,
-   "date": "2026-03-14",
-   "featured": true,
-   "placeholder": false
-  },
-  {
-   "id": "p32",
-   "name": "تراك إيطاليا تطريز خامة مستوردة",
-   "cat": "tarakat",
-   "price": null,
-   "old": null,
-   "images": [
-    "assets/img/products/jacket-italy-900.jpg",
-    "assets/img/products/jacket-italy-detail.jpg"
-   ],
-   "details": "",
-   "sizes": [
-    "M",
-    "L",
-    "XL",
-    "2XL"
-   ],
-   "badge": null,
-   "date": "2026-01-13",
-   "featured": true,
-   "placeholder": false
-  },
-  {
-   "id": "p33",
-   "name": "سويت شيرت بوما سوستة كاملة",
-   "cat": "sweats",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2026-01-13",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p47",
-   "name": "بناطيل غطس",
-   "cat": "pants",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2026-01-13",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p48",
-   "name": "بناطيل قطن مبطن",
-   "cat": "pants",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2026-01-13",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p49",
-   "name": "ترنجات سوفت مستورد مقاسات خاصة",
-   "cat": "tarngat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [
-    "خاصة",
-    "(كبر)"
-   ],
-   "badge": null,
-   "date": "2026-01-13",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p34",
-   "name": "ترنج ريفليكت بينور",
-   "cat": "tarngat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-12-21",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p35",
-   "name": "بنطلون قطن مستورد مبطن",
-   "cat": "pants",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [
-    "عادية",
-    "وخاصة"
-   ],
-   "badge": null,
-   "date": "2025-12-07",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p36",
-   "name": "بنطلون أوفر سايز",
-   "cat": "pants",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-12-07",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p24",
-   "name": "شروال قطن إسفنجي 100% شتوي مكستر",
-   "cat": "pants",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "قطن 100%",
-   "sizes": [
-    "3X",
-    "4X",
-    "5X",
-    "6X"
-   ],
-   "badge": null,
-   "date": "2025-12-06",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p27",
-   "name": "تراك أرسنال",
-   "cat": "tarakat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-11-13",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p28",
-   "name": "تراك بايرن ميونخ",
-   "cat": "tarakat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-11-13",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p29",
-   "name": "تراك النصر",
-   "cat": "tarakat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-11-13",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p26",
-   "name": "ترنجات ميلتون مستوردة",
-   "cat": "tarngat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-11-06",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p05",
-   "name": "ترنج سوفت مبطن مستورد",
-   "cat": "tarngat",
-   "price": 850,
-   "old": null,
-   "images": [
-    "assets/img/products/set-yellow-900.jpg",
-    "assets/img/products/set-yellow-detail.jpg"
-   ],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-11-04",
-   "featured": true,
-   "placeholder": false
-  },
-  {
-   "id": "p25",
-   "name": "جاكت سوفت وتربروف مبطن فولار نانو",
-   "cat": "jackets",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "مستورد بالكامل - ضد الماية",
-   "sizes": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "badge": null,
-   "date": "2025-11-01",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p30",
-   "name": "تراك ليفربول",
-   "cat": "tarakat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-10-30",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p08",
-   "name": "ترنج منتخب مصر",
-   "cat": "tarngat",
-   "price": 380,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-10-12",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p09",
-   "name": "ترتان شراب استثماري",
-   "cat": "shoes",
-   "price": 450,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-10-12",
-   "featured": true,
-   "placeholder": true
-  },
-  {
-   "id": "p10",
-   "name": "ترتان كريزي فاست",
-   "cat": "shoes",
-   "price": 850,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [
-    "42",
-    "43",
-    "44",
-    "45"
-   ],
-   "badge": null,
-   "date": "2025-10-12",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p11",
-   "name": "جزمة بريدتور مستوردة بالكامل خياطة داخلية",
-   "cat": "shoes",
-   "price": 1100,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-10-12",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p31",
-   "name": "تراك مانشستر يونايتد",
-   "cat": "tarakat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-10-09",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p07",
-   "name": "تراك الأهلي الأحمر والأسود",
-   "cat": "tarakat",
-   "price": 650,
-   "old": null,
-   "images": [],
-   "details": "أحمر / أسود",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-10-07",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p44",
-   "name": "تراك أسياد أفريقيا (غطس ليكرا، لوجوهات تطريز)",
-   "cat": "tarakat",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "أسود / أحمر",
-   "sizes": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "badge": null,
-   "date": "2025-09-29",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p45",
-   "name": "تيشيرت ريال مدريد / باريس سان جيرمان / مانشستر سيتي",
-   "cat": "clubs",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-09-12",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p40",
-   "name": "الأهلي الأسود خامة بسكوته مستورد شعار تطريز",
-   "cat": "clubs",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "أسود",
-   "sizes": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "badge": null,
-   "date": "2025-06-20",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p41",
-   "name": "نيوكاسل يونايتد خامة بسكوته مستورد",
-   "cat": "clubs",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "badge": null,
-   "date": "2025-06-20",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p42",
-   "name": "ريال مدريد التخيلي",
-   "cat": "clubs",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-06-20",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p51",
-   "name": "بنطلون سوفت مستورد بجيب جانبي",
-   "cat": "pants",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "badge": null,
-   "date": "2025-06-20",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p43",
-   "name": "ترتان رجالي وش خياطة",
-   "cat": "shoes",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "",
-   "sizes": [
-    "41",
-    "42",
-    "43",
-    "44",
-    "45"
-   ],
-   "badge": null,
-   "date": "2025-06-15",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p46",
-   "name": "بنطلون قطن انترلوك أوفر سايز وايد ليج",
-   "cat": "pants",
-   "price": null,
-   "old": null,
-   "images": [],
-   "details": "قطن",
-   "sizes": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "badge": null,
-   "date": "2025-03-10",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p13",
-   "name": "ترنج أطفالي مستورد",
-   "cat": "tarngat",
-   "price": 700,
-   "old": 750,
-   "images": [],
-   "details": "",
-   "sizes": [
-    "14"
-   ],
-   "badge": "عرض",
-   "date": "2025-02-17",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p12",
-   "name": "ترنج سوفت مبطن",
-   "cat": "tarngat",
-   "price": 650,
-   "old": null,
-   "images": [
-    "assets/img/products/set-olive-900.jpg",
-    "assets/img/products/set-olive-detail.jpg"
-   ],
-   "details": "",
-   "sizes": [
-    "XL",
-    "2XL",
-    "3XL",
-    "4XL"
-   ],
-   "badge": null,
-   "date": "2025-02-15",
-   "featured": true,
-   "placeholder": false
-  },
-  {
-   "id": "p14",
-   "name": "ترنج الغطس المستورد",
-   "cat": "tarngat",
-   "price": 450,
-   "old": 550,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": "عرض",
-   "date": "2025-01-01",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p15",
-   "name": "تراكات أندية",
-   "cat": "tarakat",
-   "price": 279,
-   "old": 350,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": "عرض",
-   "date": "2025-01-01",
-   "featured": false,
-   "placeholder": true
-  },
-  {
-   "id": "p16",
-   "name": "جواكت",
-   "cat": "jackets",
-   "price": 520,
-   "old": null,
-   "images": [
-    "assets/img/products/jacket-purple-900.jpg",
-    "assets/img/products/jacket-purple-detail.jpg"
-   ],
-   "details": "",
-   "sizes": [],
-   "badge": null,
-   "date": "2025-01-01",
-   "featured": true,
-   "placeholder": false
-  },
-  {
-   "id": "p17",
-   "name": "ترنجات نص سوستة",
-   "cat": "tarngat",
-   "price": 500,
-   "old": 550,
-   "images": [],
-   "details": "",
-   "sizes": [],
-   "badge": "عرض",
-   "date": "2025-01-01",
-   "featured": false,
-   "placeholder": true
-  }
- ]
+  "categories": [
+    {
+      "id": "tarngat",
+      "name": "ترنجات"
+    },
+    {
+      "id": "tarakat",
+      "name": "تراكات أندية"
+    },
+    {
+      "id": "clubs",
+      "name": "تيشيرتات أندية"
+    },
+    {
+      "id": "tshirts",
+      "name": "تيشيرتات"
+    },
+    {
+      "id": "jackets",
+      "name": "جاكيتات"
+    },
+    {
+      "id": "pants",
+      "name": "بناطيل"
+    },
+    {
+      "id": "shoes",
+      "name": "أحذية"
+    },
+    {
+      "id": "sweats",
+      "name": "سويت شيرتات"
+    }
+  ],
+  "products": [
+    {
+      "id": "p21",
+      "name": "جاكت الأهلي وتر بروف مبطن شبك",
+      "cat": "jackets",
+      "price": null,
+      "old": null,
+      "images": [
+        "assets/img/products/p21-1.jpg",
+        "assets/img/products/p21-2.jpg",
+        "assets/img/products/p21-3.jpg"
+      ],
+      "details": "",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": null,
+      "date": "2026-12-03",
+      "featured": false,
+      "placeholder": false
+    },
+    {
+      "id": "p22",
+      "name": "ترنج رايق أوي",
+      "cat": "tarngat",
+      "price": null,
+      "old": null,
+      "images": [
+        "assets/img/products/p22-1.jpg",
+        "assets/img/products/p22-2.jpg",
+        "assets/img/products/p22-3.jpg"
+      ],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2026-12-03",
+      "featured": false,
+      "placeholder": false
+    },
+    {
+      "id": "p23",
+      "name": "ترنجات سوفت مبطن مستورد مقاسات كبيرة",
+      "cat": "tarngat",
+      "price": null,
+      "old": null,
+      "images": [
+        "assets/img/products/p23-1.jpg",
+        "assets/img/products/p23-2.jpg",
+        "assets/img/products/p23-3.jpg"
+      ],
+      "details": "",
+      "sizes": [
+        "3XL",
+        "4XL",
+        "5XL"
+      ],
+      "badge": null,
+      "date": "2026-10-27",
+      "featured": false,
+      "placeholder": false
+    },
+    {
+      "id": "p37",
+      "name": "تيشيرتات بولو مقاسات خاصة",
+      "cat": "tshirts",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [
+        "3X",
+        "4X",
+        "5X"
+      ],
+      "badge": null,
+      "date": "2026-06-24",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p03",
+      "name": "تيشيرت الأهلي 2027",
+      "cat": "clubs",
+      "price": 299,
+      "old": null,
+      "images": [
+        "assets/img/products/p03-1.jpg"
+      ],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2026-06-09",
+      "featured": true,
+      "placeholder": false
+    },
+    {
+      "id": "p04",
+      "name": "تيشيرت إسبانيا 2027 كأس العالم",
+      "cat": "clubs",
+      "price": 299,
+      "old": null,
+      "images": [
+        "assets/img/products/p04-1.jpg"
+      ],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2026-06-04",
+      "featured": false,
+      "placeholder": false
+    },
+    {
+      "id": "p18",
+      "name": "بنطلون سوفت مستورد",
+      "cat": "pants",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "badge": null,
+      "date": "2026-05-04",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p19",
+      "name": "ترنج سوفت",
+      "cat": "tarngat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "badge": null,
+      "date": "2026-05-04",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p20",
+      "name": "تيشيرت نايلون بابل",
+      "cat": "tshirts",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "ألوان متعددة",
+      "sizes": [
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": null,
+      "date": "2026-05-04",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p50",
+      "name": "ترنجات خروج سوفت مستورد",
+      "cat": "tarngat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2026-04-28",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p39",
+      "name": "تيشيرت منتخب الأرجنتين 2026",
+      "cat": "clubs",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2026-04-22",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p01",
+      "name": "تراك أندية خامة غطس مستورد شعارات تطريز و4D",
+      "cat": "tarakat",
+      "price": 299,
+      "old": null,
+      "images": [],
+      "details": "ألوان أندية متعددة",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": null,
+      "date": "2026-04-15",
+      "featured": true,
+      "placeholder": true
+    },
+    {
+      "id": "p06",
+      "name": "ترنج غطس مستورد",
+      "cat": "tarngat",
+      "price": 600,
+      "old": null,
+      "images": [
+        "assets/img/products/p06-1.jpg"
+      ],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2026-04-09",
+      "featured": false,
+      "placeholder": false
+    },
+    {
+      "id": "p02",
+      "name": "ترنج العيد 3 قطع (قطن مستورد + تيشيرت قطن)",
+      "cat": "tarngat",
+      "price": 950,
+      "old": 1050,
+      "images": [],
+      "details": "قطن مستورد",
+      "sizes": [
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": "عرض",
+      "date": "2026-03-14",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p38",
+      "name": "ترنج العيد 3 قطع سوفت خريفي شبك من الداخل",
+      "cat": "tarngat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "سوفت خريفي",
+      "sizes": [
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": null,
+      "date": "2026-03-14",
+      "featured": true,
+      "placeholder": true
+    },
+    {
+      "id": "p32",
+      "name": "تراك إيطاليا تطريز خامة مستوردة",
+      "cat": "tarakat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "badge": null,
+      "date": "2026-01-13",
+      "featured": true,
+      "placeholder": true
+    },
+    {
+      "id": "p33",
+      "name": "سويت شيرت بوما سوستة كاملة",
+      "cat": "sweats",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2026-01-13",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p47",
+      "name": "بناطيل غطس",
+      "cat": "pants",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2026-01-13",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p48",
+      "name": "بناطيل قطن مبطن",
+      "cat": "pants",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2026-01-13",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p49",
+      "name": "ترنجات سوفت مستورد مقاسات خاصة",
+      "cat": "tarngat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [
+        "خاصة",
+        "(كبر)"
+      ],
+      "badge": null,
+      "date": "2026-01-13",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p34",
+      "name": "ترنج ريفليكت بينور",
+      "cat": "tarngat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-12-21",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p35",
+      "name": "بنطلون قطن مستورد مبطن",
+      "cat": "pants",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [
+        "عادية",
+        "وخاصة"
+      ],
+      "badge": null,
+      "date": "2025-12-07",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p36",
+      "name": "بنطلون أوفر سايز",
+      "cat": "pants",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-12-07",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p24",
+      "name": "شروال قطن إسفنجي 100% شتوي مكستر",
+      "cat": "pants",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "قطن 100%",
+      "sizes": [
+        "3X",
+        "4X",
+        "5X",
+        "6X"
+      ],
+      "badge": null,
+      "date": "2025-12-06",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p27",
+      "name": "تراك أرسنال",
+      "cat": "tarakat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-11-13",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p28",
+      "name": "تراك بايرن ميونخ",
+      "cat": "tarakat",
+      "price": null,
+      "old": null,
+      "images": [
+        "assets/img/products/p28-1.jpg"
+      ],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-11-13",
+      "featured": false,
+      "placeholder": false
+    },
+    {
+      "id": "p29",
+      "name": "تراك النصر",
+      "cat": "tarakat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-11-13",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p26",
+      "name": "ترنجات ميلتون مستوردة",
+      "cat": "tarngat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-11-06",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p05",
+      "name": "ترنج سوفت مبطن مستورد",
+      "cat": "tarngat",
+      "price": 850,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-11-04",
+      "featured": true,
+      "placeholder": true
+    },
+    {
+      "id": "p25",
+      "name": "جاكت سوفت وتربروف مبطن فولار نانو",
+      "cat": "jackets",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "مستورد بالكامل - ضد الماية",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": null,
+      "date": "2025-11-01",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p30",
+      "name": "تراك ليفربول",
+      "cat": "tarakat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-10-30",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p08",
+      "name": "ترنج منتخب مصر",
+      "cat": "tarngat",
+      "price": 380,
+      "old": null,
+      "images": [
+        "assets/img/products/p08-1.jpg"
+      ],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-10-12",
+      "featured": false,
+      "placeholder": false
+    },
+    {
+      "id": "p09",
+      "name": "ترتان شراب استثماري",
+      "cat": "shoes",
+      "price": 450,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-10-12",
+      "featured": true,
+      "placeholder": true
+    },
+    {
+      "id": "p10",
+      "name": "ترتان كريزي فاست",
+      "cat": "shoes",
+      "price": 850,
+      "old": null,
+      "images": [
+        "assets/img/products/p10-1.jpg"
+      ],
+      "details": "",
+      "sizes": [
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "badge": null,
+      "date": "2025-10-12",
+      "featured": false,
+      "placeholder": false
+    },
+    {
+      "id": "p11",
+      "name": "جزمة بريدتور مستوردة بالكامل خياطة داخلية",
+      "cat": "shoes",
+      "price": 1100,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-10-12",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p31",
+      "name": "تراك مانشستر يونايتد",
+      "cat": "tarakat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-10-09",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p07",
+      "name": "تراك الأهلي الأحمر والأسود",
+      "cat": "tarakat",
+      "price": 650,
+      "old": null,
+      "images": [],
+      "details": "أحمر / أسود",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-10-07",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p44",
+      "name": "تراك أسياد أفريقيا (غطس ليكرا، لوجوهات تطريز)",
+      "cat": "tarakat",
+      "price": null,
+      "old": null,
+      "images": [
+        "assets/img/products/p44-1.jpg"
+      ],
+      "details": "أسود / أحمر",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": null,
+      "date": "2025-09-29",
+      "featured": false,
+      "placeholder": false
+    },
+    {
+      "id": "p45",
+      "name": "تيشيرت ريال مدريد / باريس سان جيرمان / مانشستر سيتي",
+      "cat": "clubs",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-09-12",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p40",
+      "name": "الأهلي الأسود خامة بسكوته مستورد شعار تطريز",
+      "cat": "clubs",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "أسود",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": null,
+      "date": "2025-06-20",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p41",
+      "name": "نيوكاسل يونايتد خامة بسكوته مستورد",
+      "cat": "clubs",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": null,
+      "date": "2025-06-20",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p42",
+      "name": "ريال مدريد التخيلي",
+      "cat": "clubs",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-06-20",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p51",
+      "name": "بنطلون سوفت مستورد بجيب جانبي",
+      "cat": "pants",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": null,
+      "date": "2025-06-20",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p43",
+      "name": "ترتان رجالي وش خياطة",
+      "cat": "shoes",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "badge": null,
+      "date": "2025-06-15",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p46",
+      "name": "بنطلون قطن انترلوك أوفر سايز وايد ليج",
+      "cat": "pants",
+      "price": null,
+      "old": null,
+      "images": [],
+      "details": "قطن",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": null,
+      "date": "2025-03-10",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p13",
+      "name": "ترنج أطفالي مستورد",
+      "cat": "tarngat",
+      "price": 700,
+      "old": 750,
+      "images": [],
+      "details": "",
+      "sizes": [
+        "14"
+      ],
+      "badge": "عرض",
+      "date": "2025-02-17",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p12",
+      "name": "ترنج سوفت مبطن",
+      "cat": "tarngat",
+      "price": 650,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "badge": null,
+      "date": "2025-02-15",
+      "featured": true,
+      "placeholder": true
+    },
+    {
+      "id": "p14",
+      "name": "ترنج الغطس المستورد",
+      "cat": "tarngat",
+      "price": 450,
+      "old": 550,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": "عرض",
+      "date": "2025-01-01",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p15",
+      "name": "تراكات أندية",
+      "cat": "tarakat",
+      "price": 279,
+      "old": 350,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": "عرض",
+      "date": "2025-01-01",
+      "featured": false,
+      "placeholder": true
+    },
+    {
+      "id": "p16",
+      "name": "جواكت",
+      "cat": "jackets",
+      "price": 520,
+      "old": null,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": null,
+      "date": "2025-01-01",
+      "featured": true,
+      "placeholder": true
+    },
+    {
+      "id": "p17",
+      "name": "ترنجات نص سوستة",
+      "cat": "tarngat",
+      "price": 500,
+      "old": 550,
+      "images": [],
+      "details": "",
+      "sizes": [],
+      "badge": "عرض",
+      "date": "2025-01-01",
+      "featured": false,
+      "placeholder": true
+    }
+  ]
 }
