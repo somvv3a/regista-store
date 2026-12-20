@@ -212,6 +212,8 @@
 
   /* ---------- الرئيسية ---------- */
   function initHome() {
+    var sc = document.getElementById("stat-cats");
+    if (sc && CFG.categories && CFG.categories.length) sc.textContent = CFG.categories.length + " أقسام";
     var catHost = el("#home-cats");
     if (catHost) {
       var imgFor = {};
@@ -301,11 +303,14 @@
     el("#pd-price").innerHTML = p.price
       ? '<b>' + money(p.price) + "</b>" + (p.old ? '<s>' + money(p.old) + "</s>" : "") + (p.old ? '<span class="save">وفّر ' + money(p.old - p.price) + "</span>" : "")
       : '<b class="ask">السعر على واتساب</b>';
-    el("#pd-desc").textContent = p.desc || "";
+    var pdDesc = el("#pd-desc");
+    if (pdDesc) pdDesc.textContent = p.desc || "";
     el("#pd-ph").style.display = hasImg ? "none" : "block";
-    el("#pd-details").textContent = p.details ? p.details : "—";
+    var pdDetails = el("#pd-details");
+    if (pdDetails) pdDetails.textContent = p.details ? p.details : "—";
     if (!p.details) { var dr = el("#pd-details-row"); if (dr) dr.style.display = "none"; }
-    el("#pd-date").textContent = p.date ? p.date : "—";
+    var pdDate = el("#pd-date");
+    if (pdDate) pdDate.textContent = p.date ? p.date : "—";
     if (!p.price) {
       var qg = el("#pd-qty-group"), ab = el("#pd-add");
       if (qg) qg.style.display = "none";
