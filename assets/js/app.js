@@ -32,7 +32,8 @@
       CFG.demo = res[0].demo !== false;
       CFG.apiBase = res[0].apiBase || "";
       CFG.categories = res[1].categories || [];
-      CFG.products = (res[1].products || []).filter(function (x) { return !x.hidden; });
+      CFG.localAll = res[1].products || [];
+      CFG.products = CFG.localAll.filter(function (x) { return !x.hidden; });
       // تعديلات محلية من لوحة التحكم (وضع المعاينة)
       try {
         var ov = JSON.parse(localStorage.getItem("regista_products_override"));
@@ -74,7 +75,7 @@
   function applyCatalog(products) {
     // نكمّل بيانات العرض (خصومات/شارات/تفاصيل) من الملف المحلي لو موجودة
     var local = {};
-    (CFG.products || []).forEach(function (p) { local[p.id] = p; });
+    (CFG.localAll || CFG.products || []).forEach(function (p) { local[p.id] = p; });
     products.forEach(function (p) {
       var l = local[p.id];
       if (!l) return;
