@@ -936,13 +936,18 @@
       "cat": "tarakat",
       "price": 279,
       "old": 350,
-      "images": [],
+      "images": [
+        "assets/img/products/p15-1.jpg",
+        "assets/img/products/p15-2.jpg",
+        "assets/img/products/p15-3.jpg",
+        "assets/img/products/p15-4.jpg"
+      ],
       "details": "",
       "sizes": [],
       "badge": "عرض",
       "date": "2025-01-01",
       "featured": false,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "p16",
