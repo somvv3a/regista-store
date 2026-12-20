@@ -171,7 +171,7 @@
 
   function loadOrders() {
     sb("/rest/v1/orders?select=*&order=created_at.desc&limit=60").then(function (rows) {
-      STATE.orders = rows || [];
+      STATE.orders = (rows || []).filter(function (o) { return o.status !== "deleted"; });
       renderOrders();
       renderStats();
     }).catch(function (err) {
@@ -286,12 +286,28 @@
           '<a class="mini" href="' + wa + '" target="_blank" rel="noopener">واتساب</a>' +
           '<button class="mini" data-status="delivered" data-key="' + esc(o.id) + '">تم التسليم</button>' +
           '<button class="mini" data-status="cancelled" data-key="' + esc(o.id) + '">ملغي</button>' +
+          '<button class="mini danger" data-delete="' + esc(o.id) + '">حذف</button>' +
           '<span class="o-status ' + esc(st) + '">' + (st === "delivered" ? "اتسلّم" : st === "cancelled" ? "ملغي" : "جديد") + '</span>' +
         '</div></div>';
     }).join("");
   }
 
   $("#orders-list").addEventListener("click", function (e) {
+    var del = e.target.closest("[data-delete]");
+    if (del) {
+      var did = del.getAttribute("data-delete");
+      if (!confirm("تحذف الطلب ده من اللوحة؟")) return;
+      sb("/rest/v1/orders?id=eq." + encodeURIComponent(did), {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: { status: "deleted" }
+      }).then(function () {
+        STATE.orders = STATE.orders.filter(function (o) { return String(o.id) !== String(did); });
+        renderOrders(); renderStats(); note("الطلب اتشال ✓");
+        setTimeout(function () { note(""); }, 2000);
+      }).catch(function () { note("مش قادر أشيل الطلب — جرّب تاني."); });
+      return;
+    }
     var b = e.target.closest("[data-status]");
     if (!b) return;
     sb("/rest/v1/orders?id=eq." + encodeURIComponent(b.getAttribute("data-key")), {
