@@ -896,6 +896,54 @@
       "date": "2025-01-01",
       "featured": false,
       "placeholder": false
+    },
+    {
+      "id": "n01",
+      "name": "ترنج عالي أوي أوي",
+      "cat": "tarngat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "sizes": [],
+      "desc": "",
+      "details": "",
+      "badge": null,
+      "placeholder": true
+    },
+    {
+      "id": "n02",
+      "name": "ترنج سوفت خريفي",
+      "cat": "tarngat",
+      "price": null,
+      "old": null,
+      "images": [],
+      "sizes": [
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "desc": "سوفت خريفي",
+      "details": "",
+      "badge": null,
+      "placeholder": true
+    },
+    {
+      "id": "n03",
+      "name": "تيشيرت إيطاليا تطريز خامة مستوردة",
+      "cat": "clubs",
+      "price": null,
+      "old": null,
+      "images": [],
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "desc": "تطريز",
+      "details": "",
+      "badge": null,
+      "placeholder": true
     }
   ]
 }
