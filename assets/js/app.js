@@ -136,6 +136,11 @@
     saveCart(c);
   }
   function productById(id) { return CFG.products.filter(function (p) { return p.id === id; })[0]; }
+  function liveCats() {
+    return (CFG.categories || []).filter(function (c) {
+      return (CFG.products || []).some(function (p) { return p.cat === c.id; });
+    });
+  }
   function catName(id) { var c = CFG.categories.filter(function (x) { return x.id === id; })[0]; return c ? c.name : ""; }
 
   /* ---------- كروت ---------- */
@@ -229,15 +234,15 @@
   function initHome() {
     skeleton(el("#home-featured"), 4);
     var sc = document.getElementById("stat-cats");
-    if (sc && CFG.categories && CFG.categories.length) sc.textContent = CFG.categories.length + " " + T("أقسام");
+    if (sc) sc.textContent = liveCats().length + " " + T("أقسام");
     var catHost = el("#home-cats");
     if (catHost) {
       var imgFor = {};
-      CFG.categories.forEach(function (c) {
+      liveCats().forEach(function (c) {
         var p = CFG.products.filter(function (x) { return x.cat === c.id && x.images && x.images.length; })[0];
         imgFor[c.id] = p ? p.images[1] || p.images[0] : "";
       });
-      catHost.innerHTML = CFG.categories.map(function (c) {
+      catHost.innerHTML = liveCats().map(function (c) {
         var src = imgFor[c.id];
         var media = src
           ? '<img src="' + esc(src) + '" alt="' + esc(c.name) + '" loading="lazy">'
@@ -258,7 +263,7 @@
     if (search) search.value = state.q;
     var chips = el("#shop-chips");
     if (chips) {
-      var all = [{ id: "all", name: "كل المنتجات" }].concat(CFG.categories);
+      var all = [{ id: "all", name: "كل المنتجات" }].concat(liveCats());
       chips.innerHTML = all.map(function (c) {
         return '<button class="chip' + (c.id === state.cat ? " active" : "") + '" data-cat="' + c.id + '">' + esc(c.name) + "</button>";
       }).join("");
