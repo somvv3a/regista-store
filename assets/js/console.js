@@ -127,6 +127,35 @@
 
   $("#logout").addEventListener("click", function () { clearSession(); location.reload(); });
 
+  /* ---------- شروط الاستبدال والتوصيل ---------- */
+  var POLICY_MAP = { returns: "#pf-returns", condition: "#pf-condition", return_shipping: "#pf-shipping", delivery: "#pf-delivery", payment: "#pf-payment" };
+  function loadPolicy() {
+    sb("/rest/v1/settings?id=eq.policy&select=data").then(function (rows) {
+      var d = rows && rows[0] && rows[0].data ? rows[0].data : null;
+      var f = (d && (d.fields || d)) || {};
+      Object.keys(POLICY_MAP).forEach(function (k) {
+        var n = $(POLICY_MAP[k]);
+        if (n) n.value = f[k] || "";
+      });
+    }).catch(function () {
+      Object.keys(POLICY_MAP).forEach(function (k) { var n = $(POLICY_MAP[k]); if (n) n.value = ""; });
+    });
+  }
+  $("#policy-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var fields = {};
+    Object.keys(POLICY_MAP).forEach(function (k) { fields[k] = ($(POLICY_MAP[k]).value || "").trim(); });
+    var payload = { id: "policy", data: { fields: fields, updated: new Date().toISOString().slice(0, 10) } };
+    var btn = $("#policy-save");
+    btn.disabled = true;
+    sb("/rest/v1/settings", { method: "POST", headers: { "Prefer": "resolution=merge-duplicates,return=representation" }, body: payload })
+      .then(function () { note("اتحفظت الشروط ✓"); setTimeout(function () { note(""); }, 2500); btn.disabled = false; })
+      .catch(function (err) {
+        note(err && err.status === 401 ? "الجلسة خلصت — اعمل خروج وادخل تاني." : "الشروط ماتحفظتش — جرّب تاني.");
+        btn.disabled = false;
+      });
+  });
+
   /* ---------- تبويبات ---------- */
   $$(".c-tab").forEach(function (t) {
     t.addEventListener("click", function () {
@@ -163,6 +192,7 @@
       sizes: (p.sizes || []).join(" ") || null,
       description: p.desc || null,
       image_url: p.images && p.images[0] ? p.images[0] : null,
+      gallery: p.images && p.images.length > 1 ? p.images.slice(1) : null,
       stock: p.in_stock !== false
     };
   }
@@ -353,6 +383,8 @@
     $("#f-image-url").value = p && p.images && p.images.length && p.images[0].indexOf("data:") !== 0 ? p.images[0] : "";
     photoData = p && p.images && p.images[0] && p.images[0].indexOf("data:") === 0 ? p.images[0] : "";
     showPreview(photoData);
+    extraPhotos = p && p.images ? p.images.slice(1).filter(function (x) { return x && String(x).length > 3; }) : [];
+    paintExtras();
     $("#save-btn").textContent = p ? "حفظ التعديلات" : "إضافة المنتج";
   }
 
@@ -367,11 +399,17 @@
     box.hidden = false;
   }
 
-  $("#photo-clear").addEventListener("click", function () { photoData = ""; showPreview(""); $("#f-photo").value = ""; });
+  var extraPhotos = [];
 
-  $("#f-photo").addEventListener("change", function (e) {
-    var f = e.target.files && e.target.files[0];
-    if (!f) return;
+  function paintExtras() {
+    var box = $("#extra-previews");
+    if (!box) return;
+    box.innerHTML = extraPhotos.map(function (src, i) {
+      return '<figure class="photo-thumb"><img src="' + src + '" alt=""><button type="button" class="mini" data-rm="' + i + '">×</button></figure>';
+    }).join("");
+    box.hidden = !extraPhotos.length;
+  }
+  function resizeToDataUrl(f, cb) {
     var img = new Image();
     var url = URL.createObjectURL(f);
     img.onload = function () {
@@ -381,12 +419,36 @@
       var c = document.createElement("canvas");
       c.width = w; c.height = h;
       c.getContext("2d").drawImage(img, 0, 0, w, h);
-      photoData = c.toDataURL("image/jpeg", 0.72);
-      showPreview(photoData);
       URL.revokeObjectURL(url);
+      cb(c.toDataURL("image/jpeg", 0.72));
     };
-    img.onerror = function () { note("الصورة مش مقروءة — جرّب صورة تانية."); };
+    img.onerror = function () { URL.revokeObjectURL(url); note("صورة مش مقروءة — جرّب صورة تانية."); };
     img.src = url;
+  }
+
+  $("#photo-clear").addEventListener("click", function () { photoData = ""; showPreview(""); $("#f-photo").value = ""; });
+
+  $("#extra-previews").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-rm]");
+    if (!b) return;
+    extraPhotos.splice(Number(b.getAttribute("data-rm")), 1);
+    paintExtras();
+  });
+
+  $("#f-photo").addEventListener("change", function (e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    if (!files.length) return;
+    var queue = files.slice();
+    var first = !photoData ? queue.shift() : null;
+    function step() {
+      if (!queue.length) return;
+      var f = queue.shift();
+      resizeToDataUrl(f, function (data) { extraPhotos.push(data); paintExtras(); step(); });
+    }
+    if (first) {
+      resizeToDataUrl(first, function (data) { photoData = data; showPreview(photoData); step(); });
+    } else { step(); }
+    e.target.value = "";
   });
 
   $("#reset-btn").addEventListener("click", resetForm);
@@ -396,7 +458,8 @@
     var images = [];
     if (photoData) images.push(photoData);
     var urlVal = $("#f-image-url").value.trim();
-    if (urlVal) images.push(urlVal);
+    if (urlVal && images.indexOf(urlVal) < 0) images.push(urlVal);
+    extraPhotos.forEach(function (x) { if (x && images.indexOf(x) < 0) images.push(x); });
     var product = {
       id: $("#f-id").value || ("p" + Date.now().toString(36)),
       name: $("#f-name").value,

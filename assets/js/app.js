@@ -493,6 +493,41 @@
     });
   }
 
+
+  /* ---------- صفحة الاستبدال والتوصيل ---------- */
+  function initPolicy() {
+    var nodes = els("[data-policy]");
+    if (!nodes.length) return;
+    var FALLBACK = "لسه المحل مكتبش الشرط دا هنا — كلمنا على واتساب " + CFG.store.phone + " وإحنا نقولك بالظبط.";
+    function paint(fields, updated) {
+      nodes.forEach(function (n) {
+        var v = fields && fields[n.getAttribute("data-policy")];
+        v = v ? String(v).trim() : "";
+        if (v) { n.textContent = v; n.classList.remove("is-empty"); }
+        else { n.textContent = FALLBACK; n.classList.add("is-empty"); }
+      });
+      var note = el("#policy-note");
+      if (note) {
+        note.textContent = updated
+          ? "آخر تحديث للشروط: " + updated
+          : "الشروط دي بتتحدث من لوحة تحكم المحل.";
+      }
+    }
+    fetch("assets/data/policy.json", { cache: "no-cache" }).then(function (r) { return r.json(); })
+      .then(function (local) { paint(local.fields || {}, local.updated || ""); })
+      .catch(function () { paint({}, ""); });
+    fetch(SB.url + "/rest/v1/settings?id=eq.policy&select=data,updated_at", { cache: "no-store", headers: sbHeaders() })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        if (!rows || !rows.length || !rows[0] || !rows[0].data) return;
+        var d = rows[0].data;
+        var fields = d.fields || d;
+        var up = d.updated || (rows[0].updated_at ? String(rows[0].updated_at).slice(0, 10) : "");
+        paint(fields, up);
+      })
+      .catch(function () {});
+  }
+
   /* ---------- تشغيل ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     loadData().then(function () {
@@ -502,6 +537,7 @@
       if (page === "shop") initShop();
       if (page === "product") initProduct();
       if (page === "cart") initCart();
+      if (page === "policy") initPolicy();
       var q = new URLSearchParams(location.search).get("ordered");
       if (q === "1") toast(T("تم إنشاء الطلب — كمّل على واتساب"));
     }).catch(function (e) {

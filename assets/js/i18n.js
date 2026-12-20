@@ -1,5 +1,15 @@
 /* ريجستا ستور — الترجمة (عربي/إنجليزي) — Regista Store i18n */
 window.I18N_DICT = {
+"الاستبدال والتوصيل": "Returns & delivery",
+"الاستبدال والتوصيل | ريجستا ستور": "Returns & delivery | Regista Store",
+"شروط الاستبدال والاسترجاع والتوصيل والدفع في ريجستا ستور — بنها.": "Returns, exchange, delivery and payment terms at Regista Store, Banha.",
+"الاستبدال والاسترجاع": "Returns & exchange",
+"حالة المنتج عند الاستبدال": "Condition of the item",
+"مين بيدفع شحن الاستبدال": "Who pays return shipping",
+"مدة التوصيل": "Delivery time",
+"طريقة الدفع": "Payment method",
+"الشروط دي بتتكتب من المحل نفسه. لو حاجة ناقصة، اسألنا على واتساب وإحنا نرد عليك بكل التفاصيل.": "These terms are written by the shop itself. If something is missing, message us on WhatsApp and we will tell you.",
+"اسأل على واتساب": "Ask on WhatsApp",
 "الرئيسية": "Home",
 "المتجر": "Shop",
 "عن المتجر": "About",
