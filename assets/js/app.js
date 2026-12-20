@@ -177,6 +177,18 @@
   /* ---------- هيدر ---------- */
   function initChrome() {
     paintCount();
+    // زرار واتساب عائم في كل صفحة
+    if (!el("#wa-float") && document.body.getAttribute("data-page") !== "console") {
+      var wa = document.createElement("a");
+      wa.id = "wa-float";
+      wa.className = "wa-float";
+      wa.href = "https://wa.me/" + (CFG.store.whatsapp || "201025534429");
+      wa.target = "_blank";
+      wa.rel = "noopener";
+      wa.setAttribute("aria-label", "كلّمنا على واتساب");
+      wa.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.6-1.2-4.2-4-4.3-4.2-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.8-2 .2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.1.2.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.2z"/></svg>';
+      document.body.appendChild(wa);
+    }
     var bar = el("#demo-bar");
     if (bar) {
       if (localStorage.getItem("regista_demo_hidden") === "1") bar.remove();
@@ -248,7 +260,12 @@
       if (state.sort === "price-asc") list.sort(function (a, b) { return a.price - b.price; });
       else if (state.sort === "price-desc") list.sort(function (a, b) { return b.price - a.price; });
       else if (state.sort === "new") list.reverse();
-      else list.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); });
+      else list.sort(function (a, b) {
+        // المنتجات اللي عندها صورة حقيقية الأول، وبعدها المميز
+        var ai = a.images && a.images.length ? 0 : 1, bi = b.images && b.images.length ? 0 : 1;
+        if (ai !== bi) return ai - bi;
+        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+      });
       paintGrid(grid, list);
       if (count) count.textContent = list.length + " منتج";
     }
