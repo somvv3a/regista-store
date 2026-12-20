@@ -38,13 +38,79 @@
         var so = JSON.parse(localStorage.getItem("regista_settings_override"));
         if (so) CFG.store = Object.assign({}, CFG.store, so);
       } catch (e) {}
-      if (CFG.apiBase) {
-        return fetch(api("/products.php"), { cache: "no-cache" })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) { if (d && d.products) { CFG.products = d.products; if (d.categories) CFG.categories = d.categories; } })
-          .catch(function () {});
-      }
+      return loadRemoteCatalog();
     });
+  }
+
+  // كتالوج من Supabase (REST) مع كاش محلي وfallback على products.json
+  var SB = { url: "https://mryslbdmcqzgpeednjuq.supabase.co", key: "sb_publishable_drd89pAg_G5K0pfpJR8AUw_0x2_TvW6" };
+  function sbHeaders(extra) {
+    var h = { "apikey": SB.key, "Authorization": "Bearer " + SB.key };
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+  function normImages(v) {
+    var arr = [];
+    if (Array.isArray(v)) arr = v.slice();
+    else if (typeof v === "string" && v) {
+      var t = v.trim();
+      if (t.charAt(0) === "[") { try { var j = JSON.parse(t); if (Array.isArray(j)) arr = j; } catch (e) { arr = []; } }
+      else arr = t.split(",");
+    }
+    return arr.map(function (x) { return String(x == null ? "" : x).trim(); })
+      .filter(function (x) { return x.length > 3 && x.charAt(0) !== "["; });
+  }
+  function rowToProduct(r) {
+    var sizes = r.sizes ? String(r.sizes).split(/[\s,]+/).filter(Boolean) : [];
+    var images = normImages([r.image_url].concat(normImages(r.gallery)));
+    return {
+      id: r.id, name: r.name, cat: r.category || "", price: r.price, old: null,
+      images: images, sizes: sizes, desc: r.description || "", details: "",
+      badge: null, price_note: r.price_note || "", in_stock: r.stock !== false, featured: false
+    };
+  }
+  function applyCatalog(products) {
+    // نكمّل بيانات العرض (خصومات/شارات/تفاصيل) من الملف المحلي لو موجودة
+    var local = {};
+    (CFG.products || []).forEach(function (p) { local[p.id] = p; });
+    products.forEach(function (p) {
+      var l = local[p.id];
+      if (!l) return;
+      if (l.old) p.old = l.old;
+      if (l.badge) p.badge = l.badge;
+      if (l.details) p.details = l.details;
+      if (!p.desc && l.desc) p.desc = l.desc;
+      p.images = normImages(p.images);
+      if (!p.images.length && l.images) p.images = normImages(l.images);
+      if (!p.sizes.length && l.sizes && l.sizes.length) p.sizes = l.sizes.slice();
+      if (l.featured) p.featured = true;
+      if (l.placeholder) p.placeholder = true;
+    });
+    CFG.products = products;
+  }
+  function loadRemoteCatalog() {
+    return fetch(SB.url + "/rest/v1/products?select=*&order=name.asc", { cache: "no-store", headers: sbHeaders() })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        if (rows && rows.length) {
+          var products = rows.map(rowToProduct);
+          applyCatalog(products);
+          try { localStorage.setItem("regista_catalog_cache", JSON.stringify({ categories: CFG.categories, products: products, ts: Date.now() })); } catch (e) {}
+          return;
+        }
+        throw new Error("empty");
+      })
+      .catch(function () {
+        try {
+          var c = JSON.parse(localStorage.getItem("regista_catalog_cache"));
+          if (c && c.products && c.products.length) {
+            CFG.categories = c.categories || CFG.categories;
+            CFG.products = c.products;
+            var n = document.getElementById("catalog-note");
+            if (n) { n.style.display = "block"; n.textContent = "المنتجات بتتحدث دلوقتي — اللي معروض آخر نسخة محفوظة عندك."; }
+          }
+        } catch (e) {}
+      });
   }
 
   /* ---------- السلة ---------- */
@@ -138,11 +204,15 @@
     if (catHost) {
       var imgFor = {};
       CFG.categories.forEach(function (c) {
-        var p = CFG.products.filter(function (x) { return x.cat === c.id; })[0];
+        var p = CFG.products.filter(function (x) { return x.cat === c.id && x.images && x.images.length; })[0];
         imgFor[c.id] = p ? p.images[1] || p.images[0] : "";
       });
       catHost.innerHTML = CFG.categories.map(function (c) {
-        return '<a class="cat" href="shop.html?cat=' + encodeURIComponent(c.id) + '"><img src="' + esc(imgFor[c.id]) + '" alt="' + esc(c.name) + '" loading="lazy"><div><b>' + esc(c.name) + '</b><span>' + esc(c.note || "") + '</span></div></a>';
+        var src = imgFor[c.id];
+        var media = src
+          ? '<img src="' + esc(src) + '" alt="' + esc(c.name) + '" loading="lazy">'
+          : '<div class="ph-tile cat-ph"><span>' + esc(c.name) + '</span><small>صور قريباً</small></div>';
+        return '<a class="cat" href="shop.html?cat=' + encodeURIComponent(c.id) + '">' + media + '<div><b>' + esc(c.name) + '</b><span>' + esc(c.note || "") + '</span></div></a>';
       }).join("");
     }
     paintGrid(el("#home-featured"), CFG.products.filter(function (p) { return p.featured; }).slice(0, 8));
@@ -273,12 +343,12 @@
       if (form) form.style.display = "grid";
       var total = 0;
       host.innerHTML = c.map(function (l, i) {
-        var p = productById(l.id) || { name: l.id, price: 0, images: ["assets/img/cover-900.jpg"] };
+        var p = productById(l.id) || { name: l.id, price: 0, images: [] };
         var lineTotal = (Number(p.price) || 0) * l.qty;
         total += lineTotal;
         var opts = [l.size, l.color].filter(Boolean).join(" • ");
         return '<div class="line">' +
-          '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '">' +
+          (p.images && p.images.length ? '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '">' : '<div class="ph-tile line-ph"><small>صورة قريباً</small></div>') +
           '<div><h4>' + esc(p.name) + "</h4>" + (opts ? "<small>" + esc(opts) + "</small>" : "") +
             '<div class="qty"><button data-dec="' + i + '">−</button><input value="' + l.qty + '" data-qty="' + i + '" inputmode="numeric"><button data-inc="' + i + '">+</button></div></div>' +
           '<div class="line-end"><b>' + money(lineTotal) + '</b><button class="line-remove" data-del="' + i + '">شيل</button></div>' +
@@ -319,6 +389,29 @@
         "\n\nالاسم: " + name + "\nالموبايل: " + phone + "\nالعنوان: " + addr + (notes ? "\nملاحظات: " + notes : "") + "\n\n" + location.origin + location.pathname;
       var order = { id: "ORD-" + Date.now().toString().slice(-6), ts: new Date().toISOString(), items: c, total: total, customer: { name: name, phone: phone, address: addr, notes: notes }, status: "new" };
       try { var o = JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; o.unshift(order); localStorage.setItem(ORDERS_KEY, JSON.stringify(o)); } catch (err) {}
+      // إرسال الطلب للباك-إند (Netlify Blobs) — لو وقع، الطلب بيكمل على واتساب عادي
+      var payload = {
+        id: order.id,
+        total: total,
+        customer: { name: name, phone: phone, address: addr, notes: notes },
+        items: c.map(function (l) {
+          var pp = productById(l.id) || { name: l.id, price: 0 };
+          return { id: l.id, name: pp.name, size: l.size || "", price: pp.price || 0, qty: l.qty };
+        })
+      };
+      // الطلب بيتسجل في Supabase — ولو فشل، الطلب بيكمل على واتساب عادي
+      fetch(SB.url + "/rest/v1/orders", {
+        method: "POST",
+        headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+        body: JSON.stringify({
+          customer_name: payload.customer.name,
+          phone: payload.customer.phone,
+          address: payload.customer.address + (payload.customer.notes ? " — " + payload.customer.notes : ""),
+          items: payload.items,
+          total: Math.round(payload.total),
+          status: "new"
+        })
+      }).catch(function () {});
       if (CFG.apiBase) {
         fetch(api("/orders.php"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(order) }).catch(function () {});
       }
