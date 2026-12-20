@@ -278,3 +278,8 @@ select{background:var(--surface);border:1px solid var(--line);color:#fff;border-
 .footer-admin{display:inline-block;margin:14px auto 0;padding:8px 14px;font-size:12px;color:#8b8b95;border:1px solid rgba(255,255,255,.12);border-radius:999px;text-decoration:none}
 .footer-admin:hover{color:#fff}
 .demo-bar{display:none!important}
+
+/* زرار واتساب عائم */
+.wa-float{position:fixed;inset-inline-end:16px;bottom:76px;z-index:60;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#1faa54;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.35);text-decoration:none}
+.wa-float:active{transform:scale(.96)}
+@media(min-width:760px){.wa-float{bottom:24px;width:58px;height:58px}}
