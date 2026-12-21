@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>السلة | ريجستا ستور</title>
+<meta name="description" content="راجع طلبك وأتممه على واتساب — المفيش دفع أونلاين.">
+<script>(function(){try{if(localStorage.getItem('regista_lang')==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr';h.className+=(h.className?' ':'')+'lang-en';}}catch(e){}})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ريجستا ستور">
+<meta property="og:title" content="السلة | ريجستا ستور">
+<meta property="og:description" content="راجع طلبك وأتممه على واتساب — مفيش دفع أونلاين.">
+<meta property="og:image" content="https://regista-store.vercel.app/assets/img/poster.jpg">
+<meta property="og:url" content="https://regista-store.vercel.app/cart">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="السلة | ريجستا ستور">
+<meta name="twitter:description" content="راجع طلبك وأتممه على واتساب — مفيش دفع أونلاين.">
+<meta name="twitter:image" content="https://regista-store.vercel.app/assets/img/poster.jpg">
+
+<meta name="theme-color" content="#e11e2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=16">
+<link rel="icon" href="assets/img/favicon-v2.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192-v2.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/img/icon-512-v2.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon-v2.png">
+</head>
+<body data-page="cart">
+</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>طلب على واتساب</span>
+    <span>مفيش دفع أونلاين</span>
+    <span>واتساب: <a href="tel:01025534429" data-store="phone">01025534429</a></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="assets/img/icon-192-v2.png" alt="ريجستا ستور" width="42" height="42" loading="eager" decoding="async">
+      <span class="brand-txt"><b>ريجستا ستور</b><small>REGISTA STORE</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="shop.html">المتجر</a>
+      <a href="about.html">عن المتجر</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="policy.html">الاستبدال والتوصيل</a>
+      <a href="sizes.html">دليل المقاسات</a>
+    </nav>
+    <div class="head-actions">
+      <a class="cart-btn" href="cart.html" aria-label="السلة">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6L5 3H2"/></svg>
+        <span class="cart-count" data-cart-count>0</span>
+      </a>
+      <button class="menu-toggle" aria-label="القائمة">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-bg" data-close-drawer></div>
+  <div class="drawer-panel">
+    <button class="drawer-close" data-close-drawer>إغلاق</button>
+    <a href="index.html">الرئيسية</a>
+    <a href="shop.html">المتجر</a>
+    <a href="shop.html?cat=sets">أطقم وترنجات</a>
+    <a href="shop.html?cat=jackets">جاكيتات</a>
+    <a href="shop.html?cat=clubs">أطقم أندية</a>
+    <a href="shop.html?cat=shoes">احذيه</a>
+    <a href="about.html">عن المتجر</a>
+    <a href="contact.html">تواصل معنا</a>
+    <a href="policy.html">الاستبدال والتوصيل</a>
+      <a href="sizes.html">دليل المقاسات</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">الرئيسية</a> / السلة</div>
+  <div class="page-head"><h1>السلة</h1><p>راجع طلبك وبعده على واتساب — إحنا بنأكد المقاس والتوصيل معاك.</p></div>
+  <div class="cart-wrap" style="padding:16px 0 20px">
+    <div>
+      <div class="cart-lines" id="cart-lines"></div>
+      <div id="cart-empty" style="display:none" class="empty">
+        <b>السلة فاضية</b>
+        اختار من المتجر الأول، وبعدها ارجع هنا.
+        <div style="margin-top:14px"><a class="btn btn-primary" href="shop.html">روح للمتجر</a></div>
+      </div>
+      <form class="checkout-form" id="checkout-form" style="display:none">
+        <h3 style="margin:16px 0 2px;font-size:16px">بيانات التوصيل</h3>
+        <div class="field"><label for="co-name">الاسم</label><input id="co-name" required placeholder="اسمك بالكامل"></div>
+        <div class="field"><label for="co-phone">الموبايل (واتساب)</label><input id="co-phone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+        <div class="field"><label for="co-addr">العنوان</label><textarea id="co-addr" required placeholder="المحافظة، المدينة، الشارع، علامة مميزة"></textarea></div>
+        <div class="field"><label for="co-notes">ملاحظات (اختياري)</label><textarea id="co-notes" placeholder="مثال: عايز المقاس أكبر، أو معاد التوصيل"></textarea></div>
+        <button class="btn btn-wa btn-block" type="submit" style="margin-top:6px">إتمام الطلب على واتساب</button>
+        <p class="hint">الطلب بيتبعت على واتساب المحل، ومفيش دفع أونلاين — بنتفق على طريقة الدفع والتوصيل على واتساب.</p>
+      </form>
+    </div>
+    <aside class="summary" id="cart-summary" style="display:none">
+      <h3>ملخص الطلب</h3>
+      <div class="sum-row"><span>المنتجات</span><span id="sum-sub">—</span></div>
+      <div class="sum-row"><span>الشحن</span><span id="sum-ship">—</span></div>
+      <div class="sum-row total"><span>الإجمالي</span><span id="sum-total">—</span></div>
+      <div class="note">الشحن بيتحدد حسب المحافظة مع المندوب قبل التسليم.</div>
+    </aside>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img class="brand-mark" src="assets/img/icon-192-v2.png" alt="ريجستا ستور" width="42" height="42" loading="eager" decoding="async"><span class="brand-txt"><b>ريجستا ستور</b><small>REGISTA STORE</small></span></a>
+        <p>ملابس وأدوات رياضية في بنها. أكتر من كورة.</p>
+      </div>
+      <div class="foot-col">
+        <h4>روابط</h4>
+        <a href="shop.html">المتجر</a>
+        <a href="about.html">عن المتجر</a>
+        <a href="contact.html">تواصل معنا</a>
+        <a href="policy.html">الاستبدال والتوصيل</a>
+      <a href="sizes.html">دليل المقاسات</a>
+        <a href="cart.html">السلة</a>
+      </div>
+      <div class="foot-col">
+        <h4>تواصل</h4>
+        <a href="tel:01025534429" data-store="phone">01025534429</a>
+        <div class="social-row" data-social></div>
+        <span data-store="address">بنها — القليوبية</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> ريجستا ستور — كل الحقوق محفوظة</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-primary" href="shop.html">اتفرج على المتجر</a>
+  <a class="btn btn-wa" href="https://wa.me/201025534429" data-store="wa" target="_blank" rel="noopener noreferrer">واتساب</a>
+</div>
+<script src="assets/js/i18n.js?v=7"></script>
+<script src="assets/js/app.js?v=18"></script>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
