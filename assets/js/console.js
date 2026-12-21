@@ -418,6 +418,8 @@
       name: r.name,
       cat: r.category || "",
       price: r.price,
+      old: (r.old_price === null || r.old_price === undefined || !(Number(r.old_price) > 0)) ? "" : Number(r.old_price),
+      badge: r.badge || "",
       sizes: r.sizes ? String(r.sizes).split(/[\s,]+/).filter(Boolean) : [],
       colors: r.colors ? String(r.colors).split(/[,،\n]+/).map(function (x) { return x.trim(); }).filter(Boolean) : [],
       images: [r.image_url].concat(Array.isArray(r.gallery) ? r.gallery : []).filter(function (x) { return x && String(x).trim().length > 3 && String(x).charAt(0) !== "["; }),
@@ -433,6 +435,8 @@
       category: p.cat || "",
       price: p.price === "" || p.price === null || p.price === undefined ? null : Number(p.price),
       price_note: p.price === "" || p.price === null || p.price === undefined ? "السعر على واتساب" : null,
+      old_price: p.old === "" || p.old === null || p.old === undefined || !(Number(p.old) > 0) ? null : Number(p.old),
+      badge: p.badge ? String(p.badge).trim() : null,
       sizes: (p.sizes || []).join(" ") || null,
       colors: (p.colors || []).join("، ") || null,
       description: p.desc || null,
@@ -512,8 +516,9 @@
         : '<div class="thumb-ph">📦</div>';
       var stock = p.in_stock === false ? '<span class="stock-pill out">خلص</span>' : '<span class="stock-pill">متوفر</span>';
       var photo = (!p.images || !p.images.length) ? '<span class="stock-pill out" title="' + T("صورة المنتج دي مبدئية") + '">' + T("ناقصة صورة") + '</span>' : '';
+      var deal = (p.old && p.price && p.old > p.price) ? '<span class="stock-pill deal" title="' + T("ظاهر في عروض وخصومات") + '">' + T("عرض") + '</span>' : '';
       return '<div class="p-row" data-id="' + esc(p.id) + '">' + thumb +
-        '<div><h4>' + esc(p.name) + '</h4><small>' + esc(catName(p.cat)) + ' ' + stock + photo + '</small></div>' +
+        '<div><h4>' + esc(p.name) + '</h4><small>' + esc(catName(p.cat)) + ' ' + stock + deal + photo + '</small></div>' +
         '<div class="p-price-wrap"><button class="p-price' + (p.price ? "" : " ask") + '" data-price="' + esc(p.id) + '">' + money(p.price) + '</button></div>' +
         '<div class="p-views"><b>' + (STATE.views[p.id] || 0) + '</b> مشاهدة</div>' +
         '<div class="p-actions">' +
@@ -648,8 +653,8 @@
     $("#f-name").value = p ? p.name : "";
     $("#f-cat").value = p ? p.cat : (CATS[0] || {}).id;
     $("#f-price").value = p && p.price ? p.price : "";
-    $("#f-old").value = "";
-    $("#f-badge").value = "";
+    $("#f-old").value = p && p.old ? p.old : "";
+    $("#f-badge").value = p && p.badge ? p.badge : "";
     $("#f-sizes").value = p ? (p.sizes || []).join(" ") : "";
     if ($("#f-colors")) $("#f-colors").value = p ? (p.colors || []).join("\u060c ") : "";
     $("#f-details").value = "";
@@ -741,6 +746,8 @@
       name: $("#f-name").value,
       cat: $("#f-cat").value,
       price: $("#f-price").value === "" ? null : Number($("#f-price").value),
+      old: $("#f-old").value === "" ? null : Number($("#f-old").value),
+      badge: $("#f-badge").value.trim(),
       sizes: $("#f-sizes").value.split(/[\s,]+/).filter(Boolean),
       colors: ($("#f-colors") ? $("#f-colors").value : "").split(/[,،\n]+/).map(function (s) { return s.trim(); }).filter(Boolean),
       desc: $("#f-desc").value,
@@ -748,6 +755,9 @@
       in_stock: $("#f-instock").checked
     };
     if (!product.name || !product.name.trim()) { note(T("اكتب اسم المنتج الأول")); return; }
+    if (product.old !== null && !(product.old > 0)) { note("السعر قبل الخصم لازم يكون رقم أكبر من صفر — أو سيبه فاضي."); return; }
+    if (product.old !== null && (!product.price || !(product.old > product.price))) { note("السعر قبل الخصم لازم يكون أكبر من السعر الحالي، وإلا مفيش خصم يتحسب."); return; }
+    if (product.old !== null && !product.badge) product.badge = "عرض";
     var row = productToRow(product);
     var isNew = !$("#f-id").value;
     var btn = $("#save-btn");

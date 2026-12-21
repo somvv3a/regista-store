@@ -79,9 +79,11 @@
     var colors = r.colors ? String(r.colors).split(/[,،\n]+/).map(function (s) { return s.trim(); }).filter(Boolean) : [];
     var images = normImages([r.image_url].concat(normImages(r.gallery)));
     return {
-      id: r.id, name: r.name, cat: r.category || "", sec: shoeSection(r), price: r.price, old: null,
+      id: r.id, name: r.name, cat: r.category || "", sec: shoeSection(r), price: r.price,
+      old: (r.old_price === null || r.old_price === undefined || !(Number(r.old_price) > 0)) ? null : Number(r.old_price),
+      badge: r.badge || null,
       images: images, sizes: sizes, colors: colors, desc: r.description || "", details: "",
-      badge: null, price_note: r.price_note || "", in_stock: r.stock !== false, featured: false
+      price_note: r.price_note || "", in_stock: r.stock !== false, featured: false
     };
   }
   function applyCatalog(products) {
@@ -91,8 +93,8 @@
     products.forEach(function (p) {
       var l = local[p.id];
       if (!l) return;
-      if (l.old) p.old = l.old;
-      if (l.badge) p.badge = l.badge;
+      if (!p.old && l.old) p.old = l.old;
+      if (!p.badge && l.badge) p.badge = l.badge;
       if (l.details) p.details = l.details;
       if (!p.desc && l.desc) p.desc = l.desc;
       p.images = normImages(p.images);
@@ -181,10 +183,11 @@
   function waLink(text) { return "https://wa.me/" + CFG.store.whatsapp + "?text=" + encodeURIComponent(text); }
   function cardHTML(p) {
     var off = p.old && p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
+    var badge = p.badge || (off ? T("عرض") : "");
     var hasImg = p.images && p.images.length;
     var href = "product.html?id=" + encodeURIComponent(p.id);
     var media = '<a class="card-media' + (hasImg ? "" : " ph") + '" href="' + href + '">' +
-        (p.badge ? '<span class="card-badge">' + esc(p.badge) + '</span>' : '') +
+        (badge ? '<span class="card-badge">' + esc(badge) + '</span>' : '') +
         (off ? '<span class="card-off">-' + off + '%</span>' : '') +
         (hasImg ? '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="420" height="520">' : phTile(p.name, null, p.price)) +
       '</a>';
