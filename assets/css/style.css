@@ -242,7 +242,10 @@ html.intro-on{overflow:hidden}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;background:var(--surface);border:1px solid var(--line);color:#d6d6dc;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;cursor:pointer}
-.chip.chip-sub{padding:8px 13px;font-size:12.5px;font-weight:600;background:transparent}
+.chips.chips-sub{margin-top:8px;padding-inline-start:10px;gap:7px;border-inline-start:2px solid var(--line)}
+.chips.chips-sub[hidden]{display:none}
+.chip.chip-sub{padding:6px 12px;font-size:12px;font-weight:600;background:transparent;border-color:#2b2b33;color:var(--muted)}
+.chip.chip-sub.active{background:transparent;border-color:var(--gold);color:var(--gold)}
 .chip.active{background:var(--red);border-color:var(--red);color:#fff}
 .sort-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 select{background:var(--surface);border:1px solid var(--line);color:#fff;border-radius:10px;padding:9px 12px;font-family:inherit;font-size:13.5px}

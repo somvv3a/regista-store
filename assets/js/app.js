@@ -327,42 +327,51 @@
     if (search) search.value = state.q;
     state.sec = params.get("sec") || "";
     var chips = el("#shop-chips");
-    // أقسام الحذاء بتظهر بس لما المنتجات تكون متعلمة بالتاج
+    // صف تاني أصغر تحت «احذيه» — بيظهر بس لما القسم يكون مفتوح
+    var subHost = document.createElement("div");
+    subHost.className = "chips chips-sub";
+    subHost.id = "shop-subchips";
+    subHost.hidden = true;
+    if (chips && chips.parentNode) chips.parentNode.insertBefore(subHost, chips.nextSibling);
     var hasSections = CFG.products.some(function (p) { return p.cat === "shoes" && p.sec; });
-    if (hasSections && SHOE_SECTIONS.map(function (x) { return x.id; }).indexOf(state.sec) < 0) state.sec = "";
     if (!hasSections) state.sec = "";
+    if (SHOE_SECTIONS.map(function (x) { return x.id; }).indexOf(state.sec) < 0) state.sec = "";
+    function secCount(id) { return CFG.products.filter(function (p) { return p.cat === "shoes" && p.sec === id; }).length; }
     function paintChips() {
       var list = [{ id: "all", name: "كل المنتجات" }].concat(liveCats());
-      var html = list.map(function (c) {
-        var on = !state.sec && c.id === state.cat;
+      chips.innerHTML = list.map(function (c) {
+        var on = c.id === state.cat;
         return '<button class="chip' + (on ? " active" : "") + '" data-cat="' + c.id + '">' + esc(c.name) + "</button>";
       }).join("");
-      if (hasSections) {
-        var sub = SHOE_SECTIONS.map(function (sec) {
-          var n = CFG.products.filter(function (p) { return p.cat === "shoes" && p.sec === sec.id; }).length;
-          if (!n) return "";
-          var on = state.sec === sec.id;
-          return '<button class="chip chip-sub' + (on ? " active" : "") + '" data-sec="' + sec.id + '">' + esc(sec.name) + "</button>";
-        }).join("");
-        // الأقسام بتقف جنب «احذيه» نفسها
-        html = html.replace(/(<button class="chip[^"]*" data-cat="shoes">[\s\S]*?<\/button>)/, "$1" + sub);
-      }
-      chips.innerHTML = html;
+      var showSub = hasSections && state.cat === "shoes";
+      subHost.hidden = !showSub;
+      if (!showSub) { subHost.innerHTML = ""; return; }
+      var all = CFG.products.filter(function (p) { return p.cat === "shoes"; }).length;
+      var html = '<button class="chip chip-sub' + (!state.sec ? " active" : "") + '" data-sec="">الكل (' + all + ")</button>";
+      html += SHOE_SECTIONS.map(function (sec) {
+        var n = secCount(sec.id);
+        if (!n) return "";
+        var on = state.sec === sec.id;
+        return '<button class="chip chip-sub' + (on ? " active" : "") + '" data-sec="' + sec.id + '">' + esc(sec.name) + " (" + n + ")</button>";
+      }).join("");
+      subHost.innerHTML = html;
     }
     if (chips) {
       paintChips();
-      chips.addEventListener("click", function (e) {
+      function onChip(e) {
         var s = e.target.closest("[data-sec]");
         if (s) {
-          state.cat = "shoes"; state.sec = s.getAttribute("data-sec");
+          state.cat = "shoes"; state.sec = s.getAttribute("data-sec") || "";
           paintChips(); render(); return;
         }
         var b = e.target.closest("[data-cat]"); if (!b) return;
-        state.cat = b.getAttribute("data-cat");
-        if (state.cat !== "shoes") state.sec = "";
-        else state.sec = "";
+        var c = b.getAttribute("data-cat");
+        if (c !== state.cat) state.sec = "";
+        state.cat = c;
         paintChips(); render();
-      });
+      }
+      chips.addEventListener("click", onChip);
+      subHost.addEventListener("click", onChip);
     }
     function render() {
       var list = CFG.products.filter(function (p) {
