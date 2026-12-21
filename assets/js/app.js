@@ -63,12 +63,21 @@
     return arr.map(function (x) { return String(x == null ? "" : x).trim(); })
       .filter(function (x) { return x.length > 3 && x.charAt(0) !== "["; });
   }
+  // قسم الحذاء (استارز / ترتان) — بنقراه من تاج المنتج، مش من الاسم
+  function shoeSection(r) {
+    var v = String(r.section || r.subcat || r.subcategory || r.shoe_type || r.tag || "").trim().toLowerCase();
+    if (!v) return "";
+    if (v.indexOf("star") > -1 || v.indexOf("استارز") > -1 || v.indexOf("ستارز") > -1) return "stars";
+    if (v.indexOf("ترتان") > -1 || v.indexOf("taratan") > -1 || v.indexOf("boot") > -1) return "taratan";
+    return v;
+  }
+  var SHOE_SECTIONS = [{ id: "stars", name: "استارز" }, { id: "taratan", name: "ترتان" }];
   function rowToProduct(r) {
     var sizes = r.sizes ? String(r.sizes).split(/[\s,]+/).filter(Boolean) : [];
     var colors = r.colors ? String(r.colors).split(/[,،\n]+/).map(function (s) { return s.trim(); }).filter(Boolean) : [];
     var images = normImages([r.image_url].concat(normImages(r.gallery)));
     return {
-      id: r.id, name: r.name, cat: r.category || "", price: r.price, old: null,
+      id: r.id, name: r.name, cat: r.category || "", sec: shoeSection(r), price: r.price, old: null,
       images: images, sizes: sizes, colors: colors, desc: r.description || "", details: "",
       badge: null, price_note: r.price_note || "", in_stock: r.stock !== false, featured: false
     };
@@ -314,22 +323,47 @@
     var knownCats = ["all"].concat(liveCats().map(function (c) { return c.id; }));
     if (knownCats.indexOf(state.cat) < 0) state.cat = "all";
     if (search) search.value = state.q;
+    state.sec = params.get("sec") || "";
     var chips = el("#shop-chips");
-    if (chips) {
-      var all = [{ id: "all", name: "كل المنتجات" }].concat(liveCats());
-      chips.innerHTML = all.map(function (c) {
-        return '<button class="chip' + (c.id === state.cat ? " active" : "") + '" data-cat="' + c.id + '">' + esc(c.name) + "</button>";
+    // أقسام الحذاء بتظهر بس لما المنتجات تكون متعلمة بالتاج
+    var hasSections = CFG.products.some(function (p) { return p.cat === "shoes" && p.sec; });
+    if (hasSections && SHOE_SECTIONS.map(function (x) { return x.id; }).indexOf(state.sec) < 0) state.sec = "";
+    if (!hasSections) state.sec = "";
+    function paintChips() {
+      var list = [{ id: "all", name: "كل المنتجات" }].concat(liveCats());
+      var html = list.map(function (c) {
+        var on = !state.sec && c.id === state.cat;
+        return '<button class="chip' + (on ? " active" : "") + '" data-cat="' + c.id + '">' + esc(c.name) + "</button>";
       }).join("");
+      if (hasSections) {
+        var sub = SHOE_SECTIONS.map(function (sec) {
+          var on = state.sec === sec.id;
+          return '<button class="chip chip-sub' + (on ? " active" : "") + '" data-sec="' + sec.id + '">' + esc(sec.name) + "</button>";
+        }).join("");
+        // الأقسام بتقف جنب «احذيه» نفسها
+        html = html.replace(/(<button class="chip[^"]*" data-cat="shoes">[\s\S]*?<\/button>)/, "$1" + sub);
+      }
+      chips.innerHTML = html;
+    }
+    if (chips) {
+      paintChips();
       chips.addEventListener("click", function (e) {
+        var s = e.target.closest("[data-sec]");
+        if (s) {
+          state.cat = "shoes"; state.sec = s.getAttribute("data-sec");
+          paintChips(); render(); return;
+        }
         var b = e.target.closest("[data-cat]"); if (!b) return;
         state.cat = b.getAttribute("data-cat");
-        els(".chip", chips).forEach(function (x) { x.classList.toggle("active", x === b); });
-        render();
+        if (state.cat !== "shoes") state.sec = "";
+        else state.sec = "";
+        paintChips(); render();
       });
     }
     function render() {
       var list = CFG.products.filter(function (p) {
         var okCat = state.cat === "all" || p.cat === state.cat;
+        if (okCat && state.sec) okCat = p.cat === "shoes" && p.sec === state.sec;
         var q = state.q.trim();
         var okQ = !q || (p.name + " " + catName(p.cat) + " " + (p.colors || []).join(" ") + " " + (p.desc || "")).indexOf(q) > -1;
         return okCat && okQ;
@@ -611,7 +645,7 @@
     { id: "tshirts", name: "تيشيرتات وأطقم أندية" },
     { id: "sets", name: "ترنجات وأطقم رياضية" },
     { id: "shorts", name: "شورتات وبناطيل" },
-    { id: "shoes", name: "ترتانات" }
+    { id: "shoes", name: "احذيه" }
   ];
   function initSizes() {
     var host = el("#size-guide");

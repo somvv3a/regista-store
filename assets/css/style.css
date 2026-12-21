@@ -242,6 +242,7 @@ html.intro-on{overflow:hidden}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;background:var(--surface);border:1px solid var(--line);color:#d6d6dc;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;cursor:pointer}
+.chip.chip-sub{padding:8px 13px;font-size:12.5px;font-weight:600;background:transparent}
 .chip.active{background:var(--red);border-color:var(--red);color:#fff}
 .sort-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 select{background:var(--surface);border:1px solid var(--line);color:#fff;border-radius:10px;padding:9px 12px;font-family:inherit;font-size:13.5px}
