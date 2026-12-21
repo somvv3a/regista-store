@@ -58,7 +58,7 @@
       ]
     },
     {
-      "source": "/assets/img/favicon.*",
+      "source": "/assets/img/favicon(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "source": "/assets/img/icon-192.*",
+      "source": "/assets/img/icon-192(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "source": "/assets/img/icon-512.*",
+      "source": "/assets/img/icon-512(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "source": "/assets/img/apple-touch-icon.*",
+      "source": "/assets/img/apple-touch-icon(.*)",
       "headers": [
         {
           "key": "Cache-Control",
