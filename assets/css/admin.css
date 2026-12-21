@@ -3,7 +3,7 @@
 body.console{background:var(--bg);padding-bottom:30px}
 #login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 0%,#1c0f12,#0a0a0c 60%)}
 .login-card{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 20px;text-align:center;box-shadow:var(--shadow)}
-.login-logo .brand-mark{width:60px;height:60px;font-size:26px;margin:0 auto 12px;border-radius:18px}
+.login-logo .brand-mark{width:60px;height:60px;margin:0 auto 12px;border-radius:18px}
 .login-card h1{font-size:21px;margin:0 0 6px;font-weight:800}
 .login-card p{color:var(--muted);font-size:13.4px;margin:0 0 18px}
 #login-form{display:grid;gap:10px}

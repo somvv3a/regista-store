@@ -28,7 +28,7 @@ button{font-family:inherit}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(10,10,12,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav-wrap{display:flex;align-items:center;gap:14px;padding:10px 16px;max-width:var(--wrap);margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,var(--red),#8d0f1c);display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:-1px;box-shadow:0 8px 18px -8px rgba(225,29,46,.9);flex:0 0 auto}
+.brand-mark{width:42px;height:42px;border-radius:12px;display:block;object-fit:cover;background:transparent;box-shadow:0 8px 18px -8px rgba(225,29,46,.9);flex:0 0 auto}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-txt b{font-size:17px;font-weight:800}
 .brand-txt small{color:var(--muted);font-size:11px;letter-spacing:.5px}
