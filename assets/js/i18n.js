@@ -318,6 +318,45 @@ Object.assign(window.I18N_DICT, {"المتجر ↗":"Shop ↗","المتجر ↗
 /* product + category names */
 Object.assign(window.I18N_DICT, {"جاكت الأهلي وتر بروف مبطن شبك": "Al Ahly Waterproof Mesh-Lined Jacket", "ترنج رايق أوي": "Everyday Tracksuit", "ترنجات سوفت مبطن مستورد مقاسات كبيرة": "Imported Soft Padded Tracksuit (Plus Sizes)", "تيشيرتات بولو مقاسات خاصة": "Polo Shirts (Special Sizes)", "تيشيرت الأهلي 2027": "Al Ahly Shirt 2027", "تيشيرت إسبانيا 2027 كأس العالم": "Spain Shirt 2027 World Cup", "بنطلون سوفت مستورد": "Imported Soft Trousers", "ترنج سوفت": "Soft Tracksuit", "تيشيرت نايلون بابل": "Bubble Nylon Shirt", "ترنجات خروج سوفت مستورد": "Imported Soft Leisure Tracksuit", "تيشيرت منتخب الأرجنتين 2026": "Argentina National Team Shirt 2026", "تراك أندية خامة غطس مستورد شعارات تطريز و4D": "Club Track Top — Imported Fabric, Embroidered 4D Logos", "ترنج غطس مستورد": "Imported Ghats Tracksuit", "ترنج العيد 3 قطع (قطن مستورد + تيشيرت قطن)": "Eid Tracksuit — 3 Pieces (Imported Cotton + Cotton Shirt)", "ترنج العيد سوفت خريفي شبك من الداخل": "Eid Soft Autumn Tracksuit — Mesh Lining", "تراك إيطاليا تطريز خامة مستوردة": "Italy Track Top — Embroidered, Imported Fabric", "سويت شيرت بوما سوستة كاملة": "Puma Sweatshirt — Full Zip", "بناطيل غطس": "Ghats Trousers", "بناطيل قطن مبطن": "Padded Cotton Joggers", "ترنجات سوفت مستورد مقاسات خاصة": "Imported Soft Tracksuit (Special Sizes)", "ترنج ريفليكت بينور": "Reflective Neon Tracksuit", "بنطلون قطن مستورد مبطن": "Imported Padded Cotton Trousers", "بنطلون أوفر سايز": "Oversized Joggers", "شروال قطن إسفنجي 100% شتوي مكستر": "100% Sponge Cotton Winter Joggers", "تراك أرسنال": "Arsenal Track Top", "تراك بايرن ميونخ": "Bayern Munich Track Top", "تراك النصر": "Al Nassr Track Top", "ترنجات ميلتون مستوردة": "Imported Melton Tracksuit", "ترنج سوفت مبطن مستورد": "Imported Soft Padded Tracksuit", "جاكت سوفت وتربروف مبطن فولار نانو": "Soft Waterproof Padded Jacket — Nano Collar", "تراك ليفربول": "Liverpool Track Top", "ترنج منتخب مصر": "Egypt National Team Tracksuit", "ترتان شراب استثماري": "Tartan Knit Shoes", "ترتان كريزي فاست": "Tartan Shoes — Crazy Fast", "جزمة بريدتور مستوردة بالكامل خياطة داخلية": "Predator Boots — Fully Imported, Inner Stitching", "تراك مانشستر يونايتد": "Manchester United Track Top", "تراك الأهلي الأحمر والأسود": "Al Ahly Track Top — Red & Black", "تراك أسياد أفريقيا (غطس ليكرا، لوجوهات تطريز)": "African Masters Track Top (Ghats Lycra, Embroidered Logos)", "تيشيرت ريال مدريد / باريس سان جيرمان / مانشستر سيتي": "Real Madrid / PSG / Manchester City Shirt", "الأهلي الأسود خامة بسكوته مستورد شعار تطريز": "Al Ahly Black Shirt — Imported Biscuit Fabric, Embroidered Crest", "نيوكاسل يونايتد خامة بسكوته مستورد": "Newcastle United Shirt — Imported Biscuit Fabric", "ريال مدريد التخيلي": "Real Madrid Fantasy Shirt", "بنطلون سوفت مستورد بجيب جانبي": "Imported Soft Trousers — Side Pocket", "ترتان رجالي وش خياطة": "Men's Tartan Shoes — Stitched Upper", "بنطلون قطن انترلوك أوفر سايز وايد ليج": "Interlock Cotton Joggers — Oversized Wide Leg", "ترنج أطفالي مستورد": "Imported Kids Tracksuit", "ترنج سوفت مبطن": "Soft Padded Tracksuit", "ترنج الغطس المستورد": "Imported Ghats Tracksuit", "تراكات أندية": "Club Track Tops", "جواكت": "Jackets", "ترنجات نص سوستة": "Half-Zip Tracksuit", "ترنج عالي أوي أوي": "Premium Tracksuit", "ترنج سوفت خريفي": "Soft Autumn Tracksuit", "تيشيرت إيطاليا تطريز خامة مستوردة": "Italy Shirt — Embroidered, Imported Fabric", "تراك برشلونة": "Barcelona Track Top", "تراك الأرجنتين": "Argentina Track Top", "ترنجات": "Tracksuits", "تيشيرتات أندية": "Club Shirts", "تيشيرتات": "T-Shirts", "جاكيتات": "Jackets", "بناطيل": "Trousers", "احذيه": "Shoes", "ترتانات": "Shoes", "سويت شيرتات": "Sweatshirts", "أطفال": "Kids"});
 
+
+/* دفعة 2026-12-21: كل اللي كان ناقص من الترجمة */
+Object.assign(window.I18N_DICT, {
+ "دليل المقاسات": "Size guide",
+ "فيسبوك": "Facebook",
+ "انستجرام": "Instagram",
+ "تيك توك": "TikTok",
+ "عرض": "Offer",
+ "إرسال": "Send",
+ "مساعد ريجستا": "Regista assistant",
+ "مساعد المتجر": "Shop assistant",
+ "اكتب سؤالك…": "Type your question…",
+ "يمكن يكون اتشال أو اللينك قديم —": "It may have been removed or the link is old —",
+ "المحافظة، المدينة، الشارع، علامة مميزة": "Governorate, city, street, landmark",
+ "مثال: عايز المقاس أكبر، أو معاد التوصيل": "Example: I want a bigger size, or a delivery time",
+ "التبديل للعربية": "Switch to Arabic",
+ "التبديل للإنجليزية": "Switch to English",
+ "الكل": "All",
+ "استارز": "Stars",
+ "ترتان": "Boots",
+ "تيشيرتات وأطقم أندية": "Shirts & club kits",
+ "ترنجات وأطقم رياضية": "Tracksuits & sets",
+ "شورتات وبناطيل": "Shorts & trousers",
+ "قيس على حاجة عندك وطابقها بالجدول. لو لسه مش متأكد، ابعتلنا على واتساب وإحنا نساعدك تختار.": "Measure something you already have and match it to the table. If you are still unsure, message us on WhatsApp and we will help you pick.",
+ "المقاسات دي تقريبية ومش مقاسات المتجر بالظبط —": "These sizes are approximate, not the shop's own measurements —",
+ "اسألنا على واتساب": "ask us on WhatsApp",
+ "لو محتاج مقاس دقيق.": "if you need an exact size.",
+ "المقاسات لسه مش مكتوبة عندنا للقسم ده. ابعتلنا على واتساب ونساعدك تختار.": "We have not written the sizes for this section yet. Message us on WhatsApp and we will help you choose.",
+ "منتج": "products",
+ "الصدر": "chest",
+ "الوسط": "waist",
+ "الطول": "length",
+ "طول الرجل": "inside leg",
+ "طول القدم": "foot length",
+ "سم": "cm",
+ "شورت": "shorts",
+ "بنطلون": "trousers"
+});
+
 (function () {
   "use strict";
   var KEY = "regista_lang";
@@ -326,10 +365,34 @@ Object.assign(window.I18N_DICT, {"جاكت الأهلي وتر بروف مبطن
   try { var s = localStorage.getItem(KEY); if (s === "en" || s === "ar") lang = s; } catch (e) {}
 
   function hasAr(t) { return /[\u0600-\u06FF]/.test(t); }
+
+  // جمل فيها أرقام أو أسماء بتتغير — بنترجمها بنمط مش بكلمة ثابتة
+  function measures(s) {
+    return String(s)
+      .replace(/طول القدم/g, "foot length").replace(/طول الرجل/g, "inside leg")
+      .replace(/الصدر/g, "chest").replace(/الوسط/g, "waist").replace(/الطول/g, "length")
+      .replace(/شورت/g, "shorts").replace(/بنطلون/g, "trousers").replace(/سم/g, "cm");
+  }
+  var PATTERNS = [
+    [/^مقاس\s+([A-Za-z0-9]+)\s+—\s+(.+)$/, function (m) { return "Size " + m[1] + " — " + measures(m[2]); }],
+    [/^الكل \((\d+)\)$/, function (m) { return "All (" + m[1] + ")"; }],
+    [/^استارز \((\d+)\)$/, function (m) { return "Stars (" + m[1] + ")"; }],
+    [/^ترتان \((\d+)\)$/, function (m) { return "Boots (" + m[1] + ")"; }],
+    [/^(\d+) منتج$/, function (m) { return m[1] + " products"; }],
+    [/^آخر تحديث للمقاسات: (.+)$/, function (m) { return "Sizes last updated: " + m[1]; }],
+    [/^آخر تحديث للشروط: (.+)$/, function (m) { return "Terms last updated: " + m[1]; }],
+    [/^لسه المحل مكتبش الشرط دا هنا — كلمنا على واتساب (\S+) وإحنا نقولك بالظبط\.$/, function (m) {
+      return "The shop has not written this term here yet — message us on WhatsApp " + m[1] + " and we will tell you exactly.";
+    }]
+  ];
   function tr(t) {
     if (lang !== "en") return t;
     var k = String(t).trim();
     if (!k || !hasAr(k)) return t;
+    for (var i = 0; i < PATTERNS.length; i++) {
+      var m = k.match(PATTERNS[i][0]);
+      if (m) return PATTERNS[i][1](m);
+    }
     if (DICT[k] != null) return t.replace(k, DICT[k]);
     var core = k.replace(/^[^\u0600-\u06FF]+/, "").replace(/[^\u0600-\u06FF]+$/, "");
     if (core && core !== k && DICT[core] != null) return t.replace(core, DICT[core]);
@@ -402,7 +465,7 @@ Object.assign(window.I18N_DICT, {"جاكت الأهلي وتر بروف مبطن
 
   function paintToggle() {
     var b = document.getElementById("lang-toggle");
-    if (b) { b.textContent = lang === "en" ? "عربي" : "EN"; b.setAttribute("aria-label", lang === "en" ? "التبديل للعربية" : "Switch to English"); }
+    if (b) { b.textContent = lang === "en" ? "عربي" : "EN"; b.setAttribute("aria-label", lang === "en" ? "Switch to Arabic" : "التبديل للإنجليزية"); }
   }
 
   function mountToggle() {
