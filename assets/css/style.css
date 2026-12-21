@@ -406,6 +406,8 @@ select{background:var(--surface);border:1px solid var(--line);color:#fff;border-
 @media(min-width:760px){.chat-fab{bottom:92px;width:56px;height:56px}.chat-panel{bottom:156px}}
 
 /* ===== دليل المقاسات ===== */
+.size-approx{margin:14px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.65}
+.size-approx a{color:var(--gold);text-decoration:underline}
 .size-guide{display:grid;gap:14px;margin:18px 0}
 .size-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
 .size-card h2{margin:0 0 10px;font-size:16.5px;font-weight:800}
