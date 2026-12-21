@@ -58,7 +58,34 @@
       ]
     },
     {
-      "source": "/assets/img/(favicon|icon-192|icon-512|apple-touch-icon).*",
+      "source": "/assets/img/favicon.*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/icon-192.*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/icon-512.*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/apple-touch-icon.*",
       "headers": [
         {
           "key": "Cache-Control",
