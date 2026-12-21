@@ -23,11 +23,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/hero-desktop.jpg" media="(min-width: 760px)">
-<link rel="preload" as="image" href="assets/img/hero-mobile.jpg" media="(max-width: 759px)">
+<link rel="preload" as="image" href="assets/img/intro-storefront-800.webp" media="(min-width: 760px)">
+<link rel="preload" as="image" href="assets/img/intro-storefront-560.webp" media="(max-width: 759px)">
+<link rel="preload" as="image" href="assets/img/hero-shop-1100.webp" media="(min-width: 760px)">
+<link rel="preload" as="image" href="assets/img/hero-shop-780.webp" media="(max-width: 759px)">
 <script>(function(){try{if(!sessionStorage.getItem('regista_intro')){sessionStorage.setItem('regista_intro','1');document.documentElement.classList.add('intro-on');setTimeout(function(){document.documentElement.classList.remove('intro-on')},3400);}}catch(e){}})();</script>
 <script src="assets/js/intro.js?v=2" defer></script>
-<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
 {
@@ -127,7 +129,12 @@
   <span class="intro-stars s2" aria-hidden="true"></span>
   <span class="intro-haze" aria-hidden="true"></span>
   <div class="intro-stage">
-    <span class="intro-mark" aria-hidden="true">R</span>
+    <div class="intro-shot" aria-hidden="true">
+      <picture>
+        <source media="(min-width: 760px)" srcset="assets/img/intro-storefront-800.webp">
+        <img src="assets/img/intro-storefront-560.webp" alt="" width="560" height="560" decoding="async">
+      </picture>
+    </div>
     <div class="intro-word"><span class="w1">REGISTA</span><span class="w2">STORE</span></div>
     <div class="intro-tag">More Than Football!</div>
   </div>
@@ -187,8 +194,8 @@
 <section class="hero">
   <div class="hero-media">
     <picture>
-      <source media="(max-width: 759px)" srcset="assets/img/hero-mobile.jpg" width="780" height="560">
-      <img src="assets/img/hero-desktop.jpg" alt="جاكت رياضي من أندية ريجستا ستور" width="1600" height="760" fetchpriority="high" decoding="async">
+      <source media="(max-width: 759px)" srcset="assets/img/hero-shop-780.webp" width="780" height="780">
+      <img src="assets/img/hero-shop-1100.webp" alt="واجهة محل ريجستا ستور" width="1100" height="1100" fetchpriority="high" decoding="async">
     </picture>
   </div>
   <div class="hero-inner">
