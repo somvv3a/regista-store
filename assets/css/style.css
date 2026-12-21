@@ -63,10 +63,21 @@ button{font-family:inherit}
 .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 
 /* ===== هيرو ===== */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero-media{position:absolute;inset:0}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 32%;filter:saturate(1.02) brightness(.9)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.97) 4%,rgba(8,8,10,.86) 58%,rgba(8,8,10,.6) 100%),linear-gradient(0deg,var(--bg) 1%,rgba(8,8,10,.4) 60%)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:#09090b}
+.hero-media{position:absolute;inset-block:0;inset-inline-start:0;inset-inline-end:auto;width:min(100%,1600px);background:#09090b}
+.hero-media picture{display:block;width:100%;height:100%}
+.hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:left center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(8,8,10,.95) 2%,rgba(8,8,10,.9) 38%,rgba(8,8,10,.72) 56%,rgba(8,8,10,.3) 78%,rgba(8,8,10,.1) 100%),linear-gradient(0deg,var(--bg) 1%,rgba(8,8,10,.3) 45%,rgba(8,8,10,.1) 100%)}
+@media(max-width:759px){
+  .hero-media img{object-position:center 28%}
+  .hero::after{background:linear-gradient(180deg,rgba(8,8,10,.96) 0%,rgba(8,8,10,.9) 50%,rgba(8,8,10,.8) 100%)}
+}
+@media(min-width:760px) and (max-width:980px){
+  .hero::after{background:linear-gradient(to left,rgba(8,8,10,.96) 2%,rgba(8,8,10,.93) 45%,rgba(8,8,10,.88) 72%,rgba(8,8,10,.62) 100%),linear-gradient(0deg,var(--bg) 1%,rgba(8,8,10,.35) 50%,rgba(8,8,10,.15) 100%)}
+}
+@media(min-width:760px){
+  html[dir="ltr"] .hero::after{background:linear-gradient(to right,rgba(8,8,10,.95) 2%,rgba(8,8,10,.88) 38%,rgba(8,8,10,.66) 58%,rgba(8,8,10,.3) 78%,rgba(8,8,10,.1) 100%),linear-gradient(0deg,var(--bg) 1%,rgba(8,8,10,.3) 45%,rgba(8,8,10,.1) 100%)}
+}
 .hero-inner{position:relative;z-index:2;padding:54px 16px 46px;max-width:var(--wrap);margin:0 auto}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(225,29,46,.16);border:1px solid rgba(225,29,46,.4);color:#ffc7cc;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;margin-bottom:16px}
 .hero h1{font-size:clamp(30px,8.4vw,54px);line-height:1.16;margin:0 0 14px;font-weight:800;letter-spacing:-.5px}
