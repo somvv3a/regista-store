@@ -10,7 +10,9 @@
   var reduced = false;
   try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-  var outAt = reduced ? 520 : 1280;
+  /* الأنيميشن بيخلص عند 2.05 ثانية، والقفل بيتشال بعد الفيد بـ 0.56 ثانية */
+  var outAt = reduced ? 700 : 2100;
+  var goneAfter = reduced ? 280 : 560;
   var done = false;
 
   function finish() {
@@ -20,7 +22,7 @@
     setTimeout(function () {
       html.classList.remove('intro-on');
       if (el.parentNode) el.parentNode.removeChild(el);
-    }, reduced ? 260 : 440);
+    }, goneAfter);
   }
 
   var t = setTimeout(finish, outAt);
@@ -31,5 +33,5 @@
   });
 
   /* لو الأنيميشن ما اشتغلتش لأي سبب، الطبقة تتشال برضه */
-  setTimeout(function () { if (!done) finish(); }, 2800);
+  setTimeout(function () { if (!done) finish(); }, 3200);
 })();
