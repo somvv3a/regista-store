@@ -127,3 +127,7 @@ body.console{background:var(--bg);padding-bottom:30px}
 .acc-mail b{font-size:13.4px;font-weight:700;word-break:break-all}
 #acc-msg{margin:0}
 .acc-note{margin:2px 0 0}
+
+/* محرّر دليل المقاسات */
+.size-edit{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:grid;gap:10px}
+.size-edit h4{margin:0;font-size:15px;font-weight:800}

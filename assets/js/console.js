@@ -322,6 +322,81 @@
     });
   });
 
+  /* ---------- دليل المقاسات ---------- */
+  var SIZE_GROUPS = [
+    { id: "tshirts", name: "تيشيرتات وأطقم أندية" },
+    { id: "sets", name: "ترنجات وأطقم رياضية" },
+    { id: "shorts", name: "شورتات وبناطيل" },
+    { id: "shoes", name: "أحذية (ترتان)" }
+  ];
+  var sizeData = {};
+
+  function loadSizes() {
+    return sb("/rest/v1/settings?id=eq.size_guide&select=data").then(function (rows) {
+      var d = rows && rows[0] && rows[0].data;
+      sizeData = (d && (d.groups || d)) || {};
+      fillSizes();
+    }).catch(function () { sizeData = {}; fillSizes(); });
+  }
+
+  function fillSizes() {
+    SIZE_GROUPS.forEach(function (g) {
+      var d = sizeData[g.id] || {};
+      var t = $("#sg-" + g.id), i = $("#sg-" + g.id + "-img");
+      if (t) t.value = d.text || "";
+      if (i) {
+        i.value = (d.image && String(d.image).indexOf("data:") !== 0) ? d.image : "";
+        i.setAttribute("data-saved", (d.image && String(d.image).indexOf("data:") === 0) ? d.image : "");
+      }
+    });
+  }
+
+  var sizesForm = $("#sizes-form");
+  if (sizesForm) sizesForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var groups = {};
+    SIZE_GROUPS.forEach(function (g) {
+      var t = $("#sg-" + g.id), i = $("#sg-" + g.id + "-img");
+      var text = (t && t.value || "").trim();
+      var saved = (i && i.getAttribute("data-saved")) || "";
+      var url = (i && i.value || "").trim();
+      var image = url || saved;
+      if (text || image) groups[g.id] = { text: text, image: image };
+    });
+    var btn = $("#sizes-save");
+    btn.disabled = true;
+    sb("/rest/v1/settings", {
+      method: "POST",
+      headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+      body: { id: "size_guide", data: { groups: groups, updated: new Date().toISOString().slice(0, 10) } }
+    }).then(function () {
+      sizeData = groups;
+      note("المقاسات اتحفظت ✓");
+      setTimeout(function () { note(""); }, 2500);
+      btn.disabled = false;
+    }).catch(function (err) {
+      btn.disabled = false;
+      if (err && err.status === 401) return sessionLost();
+      note("المقاسات ماتحفظتش — جرّب تاني.");
+    });
+  });
+
+  SIZE_GROUPS.forEach(function (g) {
+    var f = $("#sg-" + g.id + "-file");
+    if (!f) return;
+    f.addEventListener("change", function (e) {
+      var file = (e.target.files || [])[0];
+      if (!file) return;
+      resizeToDataUrl(file, function (data) {
+        var i = $("#sg-" + g.id + "-img");
+        i.value = "";
+        i.setAttribute("data-saved", data);
+        note("الصورة جاهزة — دوس حفظ المقاسات.");
+      });
+      e.target.value = "";
+    });
+  });
+
   /* ---------- تبويبات ---------- */
   $$(".c-tab").forEach(function (t) {
     t.addEventListener("click", function () {
@@ -332,6 +407,7 @@
       if (t.getAttribute("data-tab") === "add") resetForm();
       if (t.getAttribute("data-tab") === "orders") loadOrders();
       if (t.getAttribute("data-tab") === "account") openAccount();
+      if (t.getAttribute("data-tab") === "sizes") loadSizes();
     });
   });
 

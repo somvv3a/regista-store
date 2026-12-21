@@ -388,6 +388,7 @@ select{background:var(--surface);border:1px solid var(--line);color:#fff;border-
 .chat-fab{position:fixed;inset-inline-start:16px;bottom:142px;z-index:65;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow);cursor:pointer}
 .chat-fab:hover{border-color:var(--gold);color:var(--gold)}
 .chat-fab.is-open{background:var(--red-soft);border-color:rgba(225,29,46,.5)}
+.chat-panel[hidden]{display:none}
 .chat-panel{position:fixed;inset-inline-start:16px;bottom:204px;z-index:70;width:min(330px,calc(100vw - 32px));max-height:min(58vh,430px);display:flex;flex-direction:column;background:#12131a;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
 .chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
 .chat-head b{font-weight:800}
@@ -403,3 +404,23 @@ select{background:var(--surface);border:1px solid var(--line);color:#fff;border-
 .chat-form input{flex:1;min-width:0;background:#0f1015;border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:#fff;font-family:inherit;font-size:13.5px}
 .chat-form button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:0 14px;font-weight:700;font-size:13.5px;cursor:pointer}
 @media(min-width:760px){.chat-fab{bottom:92px;width:56px;height:56px}.chat-panel{bottom:156px}}
+
+/* ===== دليل المقاسات ===== */
+.size-guide{display:grid;gap:14px;margin:18px 0}
+.size-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.size-card h2{margin:0 0 10px;font-size:16.5px;font-weight:800}
+.size-img{width:100%;border-radius:12px;border:1px solid var(--line);margin-bottom:10px;background:#fff}
+.size-lines{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px;color:#d6d6dc}
+.size-lines li{position:relative;padding-inline-start:15px;line-height:1.6}
+.size-lines li::before{content:"";position:absolute;inset-inline-start:1px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.size-empty{margin:0;color:var(--muted);font-size:13.5px}
+.size-note{color:var(--muted);font-size:12.5px;margin:12px 0 0}
+.size-guide-link{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--gold);text-decoration:underline}
+@media(min-width:760px){.size-guide{grid-template-columns:1fr 1fr}}
+
+/* الهيدر: مساحة كافية لروابط القائمة على الشاشات المتوسطة */
+@media(min-width:1000px) and (max-width:1250px){
+  .nav-wrap{gap:10px}
+  .nav a{padding:9px 9px;font-size:13.4px}
+  .head-actions{gap:6px}
+}

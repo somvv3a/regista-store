@@ -550,6 +550,46 @@
       .catch(function () {});
   }
 
+  /* ---------- دليل المقاسات ---------- */
+  var SIZE_GROUPS = [
+    { id: "tshirts", name: "تيشيرتات وأطقم أندية" },
+    { id: "sets", name: "ترنجات وأطقم رياضية" },
+    { id: "shorts", name: "شورتات وبناطيل" },
+    { id: "shoes", name: "أحذية (ترتان)" }
+  ];
+  function initSizes() {
+    var host = el("#size-guide");
+    if (!host) return;
+    host.innerHTML = SIZE_GROUPS.map(function () { return '<div class="size-card"><div class="skel-line"></div><div class="skel-line short"></div></div>'; }).join("");
+    function paint(groups, updated) {
+      host.innerHTML = SIZE_GROUPS.map(function (g) {
+        var d = (groups && groups[g.id]) || {};
+        var text = String(d.text || "").trim();
+        var image = String(d.image || "").trim();
+        var rows = text ? text.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean) : [];
+        var inner = "";
+        if (image) inner += '<img class="size-img" src="' + esc(image) + '" alt="' + esc(g.name) + '" loading="lazy">';
+        if (rows.length) inner += '<ul class="size-lines">' + rows.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";
+        if (!inner) inner = '<p class="size-empty">المقاسات لسه مش مكتوبة عندنا للقسم ده. ابعتلنا على واتساب ونساعدك تختار.</p>';
+        return '<article class="size-card"><h2>' + esc(g.name) + "</h2>" + inner + "</article>";
+      }).join("");
+      var note = el("#size-note");
+      if (note) {
+        if (updated) { note.hidden = false; note.textContent = "آخر تحديث للمقاسات: " + updated; }
+        else note.hidden = true;
+      }
+    }
+    fetch(SB.url + "/rest/v1/settings?id=eq.size_guide&select=data,updated_at", { cache: "no-store", headers: sbHeaders() })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        var d = rows && rows[0] && rows[0].data;
+        var groups = d && (d.groups || d);
+        var up = d && d.updated ? d.updated : (rows && rows[0] && rows[0].updated_at ? String(rows[0].updated_at).slice(0, 10) : "");
+        paint(groups || {}, up);
+      })
+      .catch(function () { paint({}, ""); });
+  }
+
   /* ---------- تشغيل ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     loadData().then(function () {
@@ -560,6 +600,7 @@
       if (page === "product") initProduct();
       if (page === "cart") initCart();
       if (page === "policy") initPolicy();
+      if (page === "sizes") initSizes();
       var q = new URLSearchParams(location.search).get("ordered");
       if (q === "1") toast(T("تم إنشاء الطلب — كمّل على واتساب"));
     }).catch(function (e) {
