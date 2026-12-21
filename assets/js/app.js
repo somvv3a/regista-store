@@ -407,8 +407,9 @@
         var okQ = !q || (p.name + " " + catName(p.cat) + " " + (p.colors || []).join(" ") + " " + (p.desc || "")).indexOf(q) > -1;
         return okCat && okQ;
       });
-      if (state.sort === "price-asc") list.sort(function (a, b) { return a.price - b.price; });
-      else if (state.sort === "price-desc") list.sort(function (a, b) { return b.price - a.price; });
+      // المنتجات اللي من غير سعر تروح في الآخر، مش الأول
+      if (state.sort === "price-asc") list.sort(function (a, b) { return (Number(a.price) || Infinity) - (Number(b.price) || Infinity); });
+      else if (state.sort === "price-desc") list.sort(function (a, b) { return (Number(b.price) || -1) - (Number(a.price) || -1); });
       else list.sort(function (a, b) {
         // المنتجات اللي عندها صورة حقيقية الأول، وبعدها المميز
         var ai = a.images && a.images.length ? 0 : 1, bi = b.images && b.images.length ? 0 : 1;
