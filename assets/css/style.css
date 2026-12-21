@@ -383,3 +383,23 @@ select{background:var(--surface);border:1px solid var(--line);color:#fff;border-
 .policy-item p.is-empty{color:var(--muted)}
 .policy-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .policy-note{color:var(--muted);font-size:12.5px;margin:12px 0 0}
+
+/* ===== مساعد المتجر (شات صغير بيجاوب من بيانات المنتج) ===== */
+.chat-fab{position:fixed;inset-inline-start:16px;bottom:142px;z-index:65;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow);cursor:pointer}
+.chat-fab:hover{border-color:var(--gold);color:var(--gold)}
+.chat-fab.is-open{background:var(--red-soft);border-color:rgba(225,29,46,.5)}
+.chat-panel{position:fixed;inset-inline-start:16px;bottom:204px;z-index:70;width:min(330px,calc(100vw - 32px));max-height:min(58vh,430px);display:flex;flex-direction:column;background:#12131a;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.chat-head b{font-weight:800}
+.chat-x{background:none;border:0;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+.chat-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.65}
+.chat-bubble{max-width:88%;padding:8px 11px;border-radius:12px;background:#1a1c24;border:1px solid var(--line);color:#e9e9ee}
+.chat-bubble.me{margin-inline-start:auto;background:var(--red-soft);border-color:rgba(225,29,46,.35);color:#fff}
+.chat-wa{display:inline-flex;margin-top:6px;background:#1faa54;color:#fff;border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:700}
+.chat-quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.chat-chip{background:#1a1c24;border:1px solid var(--line);color:#d6d6dc;border-radius:999px;padding:5px 10px;font-size:12.5px;cursor:pointer}
+.chat-chip:hover{border-color:var(--gold);color:var(--gold)}
+.chat-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;background:#0f1015;border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:#fff;font-family:inherit;font-size:13.5px}
+.chat-form button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:0 14px;font-weight:700;font-size:13.5px;cursor:pointer}
+@media(min-width:760px){.chat-fab{bottom:92px;width:56px;height:56px}.chat-panel{bottom:156px}}
