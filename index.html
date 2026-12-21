@@ -25,11 +25,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero-desktop.jpg" media="(min-width: 760px)">
 <link rel="preload" as="image" href="assets/img/hero-mobile.jpg" media="(max-width: 759px)">
-<link rel="preload" as="image" href="assets/img/intro-800.webp" media="(max-width: 759px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/img/intro-1200.webp" media="(min-width: 760px)" fetchpriority="high">
-<script>(function(){try{if(!sessionStorage.getItem('regista_intro')){sessionStorage.setItem('regista_intro','1');document.documentElement.classList.add('intro-on');setTimeout(function(){document.documentElement.classList.remove('intro-on')},3000);}}catch(e){}})();</script>
-<script src="assets/js/intro.js?v=1" defer></script>
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<script>(function(){try{if(!sessionStorage.getItem('regista_intro')){sessionStorage.setItem('regista_intro','1');document.documentElement.classList.add('intro-on');setTimeout(function(){document.documentElement.classList.remove('intro-on')},3400);}}catch(e){}})();</script>
+<script src="assets/js/intro.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
 {
@@ -125,12 +123,14 @@
 <body data-page="home">
 
 <div class="intro" id="intro" role="presentation" aria-hidden="true">
-  <img class="intro-bg" src="assets/img/intro-blur.jpg" alt="" aria-hidden="true">
-  <span class="intro-glow" aria-hidden="true"></span>
-  <picture>
-    <source media="(max-width: 759px)" srcset="assets/img/intro-800.webp" width="800" height="800">
-    <img class="intro-art" src="assets/img/intro-1200.webp" alt="" width="1200" height="1200" decoding="async">
-  </picture>
+  <span class="intro-stars s1" aria-hidden="true"></span>
+  <span class="intro-stars s2" aria-hidden="true"></span>
+  <span class="intro-haze" aria-hidden="true"></span>
+  <div class="intro-stage">
+    <span class="intro-mark" aria-hidden="true">R</span>
+    <div class="intro-word"><span class="w1">REGISTA</span><span class="w2">STORE</span></div>
+    <div class="intro-tag">More Than Football!</div>
+  </div>
 </div>
 
 </div>
