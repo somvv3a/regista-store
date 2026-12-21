@@ -357,6 +357,35 @@ Object.assign(window.I18N_DICT, {
  "بنطلون": "trousers"
 });
 
+
+Object.assign(window.I18N_DICT, {
+ "ابعت المنتج لحد على واتساب": "Share this product on WhatsApp",
+ "اتضاف للسلة — ": "Added to cart — ",
+ "طلب جديد من موقع ": "New order from ",
+ "الإجمالي: ": "Total: ",
+ "تم إنشاء الطلب — كمّل على واتساب": "Order created — finish it on WhatsApp",
+ "في مشكلة في تحميل بيانات المتجر": "There was a problem loading the shop data",
+ "المنتج مش موجود": "Product not found",
+ "مش موجود": "Not found",
+ "المنتج ده مش موجود": "This product does not exist",
+ "يمكن يكون اتشال أو اللينك قديم — ": "It may have been removed or the link is old — ",
+ "شوف باقي المنتجات": "See the rest of the products",
+ "الصورة قريباً من المحل": "Photo coming from the shop",
+ "اسأل على واتساب": "Ask on WhatsApp",
+ "الكمية": "Quantity",
+ "المقاس": "Size",
+ "اللون": "Colour",
+ "مش محدد": "Not set",
+ "اتفرج على المتجر": "Browse the shop",
+ "الأسعار بالجنيه المصري": "Prices in Egyptian pounds",
+ "ترتيب": "Sort",
+ "بحث": "Search",
+ "دوّر على منتج… (ترنج، جاكيت، بوت)": "Search products… (tracksuit, jacket, boots)",
+ "الاكثر طلبا": "Most popular",
+ "مفيش منتجات هنا": "No products here",
+ "جرّب كلمة بحث تانية أو قسم مختلف.": "Try another search word or a different category."
+});
+
 (function () {
   "use strict";
   var KEY = "regista_lang";
