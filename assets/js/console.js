@@ -6,7 +6,7 @@
   var ADMIN_EMAIL = "eslammosaad583@gmail.com";
   var SESSION_KEY = "regista_admin_session";
 
-  var STATE = { products: [], categories: [], orders: [], filter: "", token: null };
+  var STATE = { products: [], categories: [], orders: [], filter: "", token: null, views: {}, sortViews: "" };
 
   var CATS = [
     { id: "tarngat", name: "ترنجات" },
@@ -456,6 +456,17 @@
       note("مش قادر أجيب المنتجات دلوقتي — جرّب تحديث الصفحة.");
     });
     loadOrders();
+    loadViews();
+  }
+
+  /* مشاهدات المنتجات — عمود بيتقرا من جدول product_views */
+  function loadViews() {
+    return sb("/rest/v1/product_views?select=product_id,views").then(function (rows) {
+      var map = {};
+      (rows || []).forEach(function (r) { map[r.product_id] = Number(r.views) || 0; });
+      STATE.views = map;
+      renderProducts();
+    }).catch(function () {});
   }
 
   function loadOrders() {
@@ -487,6 +498,12 @@
   function renderProducts() {
     var q = STATE.filter.trim();
     var list = STATE.products.filter(function (p) { return !q || (p.name + " " + catName(p.cat)).indexOf(q) > -1; });
+    if (STATE.sortViews) {
+      list = list.slice().sort(function (a, b) {
+        var av = STATE.views[a.id] || 0, bv = STATE.views[b.id] || 0;
+        return STATE.sortViews === "desc" ? bv - av : av - bv;
+      });
+    }
     var host = $("#products-list");
     if (!list.length) { host.innerHTML = '<div class="empty">مفيش منتجات بالبحث ده</div>'; return; }
     host.innerHTML = list.map(function (p) {
@@ -498,6 +515,7 @@
       return '<div class="p-row" data-id="' + esc(p.id) + '">' + thumb +
         '<div><h4>' + esc(p.name) + '</h4><small>' + esc(catName(p.cat)) + ' ' + stock + photo + '</small></div>' +
         '<div class="p-price-wrap"><button class="p-price' + (p.price ? "" : " ask") + '" data-price="' + esc(p.id) + '">' + money(p.price) + '</button></div>' +
+        '<div class="p-views"><b>' + (STATE.views[p.id] || 0) + '</b> مشاهدة</div>' +
         '<div class="p-actions">' +
           '<button class="mini" data-stock="' + esc(p.id) + '">' + (p.in_stock === false ? "متوفر" : "خلص") + '</button>' +
           '<button class="mini" data-edit="' + esc(p.id) + '">تعديل</button>' +
@@ -558,6 +576,14 @@
   });
 
   $("#q").addEventListener("input", function () { STATE.filter = $("#q").value; renderProducts(); });
+
+  var sortBtn = $("#sort-views");
+  if (sortBtn) sortBtn.addEventListener("click", function () {
+    STATE.sortViews = STATE.sortViews === "" ? "desc" : (STATE.sortViews === "desc" ? "asc" : "");
+    sortBtn.textContent = STATE.sortViews === "desc" ? "ترتيب: الأكتر مشاهدة"
+      : STATE.sortViews === "asc" ? "ترتيب: الأقل مشاهدة" : "ترتيب: الاسم";
+    renderProducts();
+  });
 
   /* ---------- الطلبات ---------- */
   function renderOrders() {

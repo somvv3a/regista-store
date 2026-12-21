@@ -119,6 +119,20 @@
       });
   }
 
+  /* عدّاد المشاهدات: مرة واحدة لكل زيارة، وبعد ما الصفحة تخلص تحميل — مش بيأخر حاجة */
+  function countView(id) {
+    if (!id) return;
+    try { if (sessionStorage.getItem("rv_" + id)) return; sessionStorage.setItem("rv_" + id, "1"); } catch (e) {}
+    setTimeout(function () {
+      fetch(SB.url + "/rest/v1/rpc/increment_view", {
+        method: "POST",
+        headers: sbHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({ p_id: id }),
+        keepalive: true
+      }).catch(function () {});
+    }, 1500);
+  }
+
   /* ---------- السلة ---------- */
   function getCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } }
   function saveCart(c) { localStorage.setItem(CART_KEY, JSON.stringify(c)); paintCount(); }
@@ -391,6 +405,12 @@
     el("#pd-minus").addEventListener("click", function () { chosen.qty = Math.max(1, chosen.qty - 1); qtyInput.value = chosen.qty; });
     el("#pd-plus").addEventListener("click", function () { chosen.qty = Math.min(20, chosen.qty + 1); qtyInput.value = chosen.qty; });
     el("#pd-add").addEventListener("click", function () { addToCart(p.id, chosen.size, chosen.color, chosen.qty); toast(T("اتضاف للسلة — ") + p.name); });
+    var shareBtn = el("#pd-share");
+    if (shareBtn) shareBtn.addEventListener("click", function () {
+      var url = location.origin + location.pathname + "?id=" + encodeURIComponent(p.id);
+      var txt = p.name + "\n" + url;
+      window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+    });
     el("#pd-wa").addEventListener("click", function () {
       var txt = T("استفسار عن: ") + p.name + T("\nالسعر: ") + money(p.price) + (chosen.size ? T("\nالمقاس: ") + chosen.size : "") + (chosen.color ? T("\nاللون: ") + chosen.color : "") + T("\nالكمية: ") + chosen.qty + "\n\n" + location.href;
       window.open("https://wa.me/" + CFG.store.whatsapp + "?text=" + encodeURIComponent(txt), "_blank");
@@ -416,6 +436,7 @@
     } catch (e) {}
     var rel = el("#pd-related");
     if (rel) paintGrid(rel, CFG.products.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).slice(0, 4));
+    countView(p.id);
   }
 
   /* ---------- السلة وإتمام الطلب ---------- */
