@@ -257,7 +257,7 @@
     var out = "";
     SOCIAL.forEach(function (s) {
       var url = String((CFG.store || {})[s.key] || "").trim();
-      var svg = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false" fill="currentColor">' + s.icon + "</svg>";
+      var svg = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" fill="currentColor">' + s.icon + "</svg>";
       if (!/^https?:\/\//i.test(url)) {
         if (s.placeholder) out += '<span class="social-btn is-inert" role="img" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">' + svg + "</span>";
         return;
