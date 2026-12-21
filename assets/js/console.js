@@ -601,7 +601,7 @@
         '<div class="o-head"><b>' + esc(o.customer_name || "عميل") + '</b><span>' + d.toLocaleDateString("ar-EG") + " " + d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }) + '</span></div>' +
         '<div class="o-items">' + items + '</div>' +
         '<div class="o-foot"><span class="o-total">' + money(o.total) + '</span>' +
-          '<a class="mini" href="' + wa + '" target="_blank" rel="noopener">واتساب</a>' +
+          '<a class="mini" href="' + wa + '" target="_blank" rel="noopener noreferrer">واتساب</a>' +
           '<button class="mini" data-status="delivered" data-key="' + esc(o.id) + '">تم التسليم</button>' +
           '<button class="mini" data-status="cancelled" data-key="' + esc(o.id) + '">ملغي</button>' +
           '<button class="mini danger" data-delete="' + esc(o.id) + '">حذف</button>' +

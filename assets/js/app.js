@@ -193,7 +193,7 @@
       : '<div class="card-price"><b class="ask">السعر على واتساب</b></div>';
     var action = p.price
       ? '<button class="card-add" data-add="' + esc(p.id) + '">أضف للسلة</button>'
-      : '<a class="card-add" href="' + waLink(T("استفسار عن: ") + p.name) + '" target="_blank" rel="noopener">اسأل على واتساب</a>';
+      : '<a class="card-add" href="' + waLink(T("استفسار عن: ") + p.name) + '" target="_blank" rel="noopener noreferrer">اسأل على واتساب</a>';
     return '<article class="card">' + media +
         '<div class="card-body">' +
           '<span class="card-cat">' + esc(catName(p.cat)) + '</span>' +
@@ -273,7 +273,7 @@
         if (s.placeholder) out += '<span class="social-btn is-inert" role="img" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">' + svg + "</span>";
         return;
       }
-      out += '<a class="social-btn" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">' + svg + "</a>";
+      out += '<a class="social-btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">' + svg + "</a>";
     });
     return out;
   }
@@ -434,7 +434,7 @@
   // خانة ناقصة: زرار واتساب بدل ما نخترع مقاسات أو ألوان
   function askChip(p, what) {
     var txt = T("استفسار عن: ") + p.name + "\n" + T("عايز أعرف ") + T(what) + "\n\n" + location.href;
-    return '<a class="opt-ask" href="' + waLink(txt) + '" target="_blank" rel="noopener">' + T("اسأل على واتساب") + "</a>";
+    return '<a class="opt-ask" href="' + waLink(txt) + '" target="_blank" rel="noopener noreferrer">' + T("اسأل على واتساب") + "</a>";
   }
   function initProduct() {
     var id = new URLSearchParams(location.search).get("id");
