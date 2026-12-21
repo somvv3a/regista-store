@@ -322,6 +322,8 @@ Object.assign(window.I18N_DICT, {"جاكت الأهلي وتر بروف مبطن
 /* دفعة 2026-12-21: كل اللي كان ناقص من الترجمة */
 Object.assign(window.I18N_DICT, {
  "دليل المقاسات": "Size guide",
+"دليل المقاسات | ريجستا ستور": "Size guide | Regista Store",
+"اسأل عن مقاسك على واتساب": "Ask about your size on WhatsApp",
  "فيسبوك": "Facebook",
  "انستجرام": "Instagram",
  "تيك توك": "TikTok",

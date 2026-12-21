@@ -8,6 +8,8 @@
   /* ---------- أدوات ---------- */
   function isEn() { return !!(window.I18N && window.I18N.isEn()); }
   function T(x) { return window.I18N ? window.I18N.t(x) : x; }
+  // عنوان الصفحة بيتثبت بعد الترجمة عشان ما يرجعش للعنوان الافتراضي
+  function setDocTitle(t) { document.title = t; document.__arTitle = t; }
   function money(n) {
     var v = Number(n) || 0;
     return v.toLocaleString("en-US", { maximumFractionDigits: 0 }) + " " + (isEn() ? "EGP" : (CFG.store.currency || "ج.م"));
@@ -446,10 +448,10 @@
       var box = el(".pd");
       if (box) box.outerHTML = '<div class="empty" style="padding:48px 0"><b>المنتج ده مش موجود</b>يمكن يكون اتشال أو اللينك قديم — <a href="shop.html" style="color:var(--gold)">شوف باقي المنتجات</a></div>';
       var cr = el("#pd-cat"); if (cr) cr.textContent = "مش موجود";
-      document.title = T("المنتج مش موجود") + " | " + (CFG.store.nameEn || CFG.store.name || "ريجستا ستور");
+      setDocTitle(T("المنتج مش موجود") + " | " + (CFG.store.nameEn || CFG.store.name || "ريجستا ستور"));
       return;
     }
-    document.title = (isEn() && p.name_en ? p.name_en : p.name) + " | " + (CFG.store.nameEn || CFG.store.name || "ريجستا ستور");
+    setDocTitle((isEn() && p.name_en ? p.name_en : p.name) + " | " + (CFG.store.nameEn || CFG.store.name || "ريجستا ستور"));
     var main = el("#pd-main"), thumbs = el("#pd-thumbs");
     function setImg(src) { if (main) main.src = src; }
     var hasImg = p.images && p.images.length;

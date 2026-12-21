@@ -222,12 +222,14 @@ body[data-page="home"] .mobile-bar .btn-wa{background:transparent;border:1px sol
   .hero-inner{display:flex;justify-content:flex-start;align-items:center;min-height:clamp(520px,62vh,640px);padding:56px 24px}
   .hero-copy{max-width:540px}
   .hero h1{font-size:clamp(34px,3.6vw,50px)}
+  /* الإنجليزية: الصورة على يمين الشاشة والنص على الشمال */
+  html[dir="ltr"] .hero-media{inset-inline-start:auto;inset-inline-end:0;width:52%}
   html[dir="ltr"] .hero-media img{
-    object-position:78% center;
-    -webkit-mask-image:linear-gradient(to left,#000 0%,#000 34%,rgba(0,0,0,.72) 56%,rgba(0,0,0,0) 82%);
-    mask-image:linear-gradient(to left,#000 0%,#000 34%,rgba(0,0,0,.72) 56%,rgba(0,0,0,0) 82%);
+    object-position:26% center;
+    -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,#000 16%,#000 100%);
+    mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,#000 16%,#000 100%);
   }
-  html[dir="ltr"] .hero::after{background:linear-gradient(to left,rgba(8,8,10,.15) 0%,rgba(8,8,10,.5) 46%,rgba(8,8,10,.86) 66%,var(--bg) 84%)}
+  html[dir="ltr"] .hero::after{background:linear-gradient(to right,var(--bg) 0%,rgba(8,8,10,.95) 22%,rgba(8,8,10,.6) 40%,rgba(8,8,10,.1) 55%,rgba(8,8,10,0) 62%)}
   .hero-cta .btn{padding:14px 20px;font-size:15px}
 
   .features{padding:26px 0 6px;gap:12px}
