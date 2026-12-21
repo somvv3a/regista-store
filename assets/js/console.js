@@ -343,6 +343,7 @@
       cat: r.category || "",
       price: r.price,
       sizes: r.sizes ? String(r.sizes).split(/[\s,]+/).filter(Boolean) : [],
+      colors: r.colors ? String(r.colors).split(/[,،\n]+/).map(function (x) { return x.trim(); }).filter(Boolean) : [],
       images: [r.image_url].concat(Array.isArray(r.gallery) ? r.gallery : []).filter(function (x) { return x && String(x).trim().length > 3 && String(x).charAt(0) !== "["; }),
       desc: r.description || "",
       price_note: r.price_note || "",
@@ -357,6 +358,7 @@
       price: p.price === "" || p.price === null || p.price === undefined ? null : Number(p.price),
       price_note: p.price === "" || p.price === null || p.price === undefined ? "السعر على واتساب" : null,
       sizes: (p.sizes || []).join(" ") || null,
+      colors: (p.colors || []).join("، ") || null,
       description: p.desc || null,
       image_url: p.images && p.images[0] ? p.images[0] : null,
       gallery: p.images && p.images.length > 1 ? p.images.slice(1) : null,
@@ -547,6 +549,7 @@
     $("#f-old").value = "";
     $("#f-badge").value = "";
     $("#f-sizes").value = p ? (p.sizes || []).join(" ") : "";
+    if ($("#f-colors")) $("#f-colors").value = p ? (p.colors || []).join("\u060c ") : "";
     $("#f-details").value = "";
     $("#f-desc").value = p && p.desc ? p.desc : "";
     $("#f-featured").checked = false;
@@ -637,6 +640,7 @@
       cat: $("#f-cat").value,
       price: $("#f-price").value === "" ? null : Number($("#f-price").value),
       sizes: $("#f-sizes").value.split(/[\s,]+/).filter(Boolean),
+      colors: ($("#f-colors") ? $("#f-colors").value : "").split(/[,،\n]+/).map(function (s) { return s.trim(); }).filter(Boolean),
       desc: $("#f-desc").value,
       images: images,
       in_stock: $("#f-instock").checked
@@ -651,6 +655,8 @@
       : sb("/rest/v1/products?id=eq." + encodeURIComponent(product.id), { method: "PATCH", headers: { "Prefer": "return=representation" }, body: row });
     req.then(function (rows) {
       var saved = rowToProduct((rows && rows[0]) || row);
+      return saved;
+    }).then(function (saved) {
       var i = STATE.products.findIndex(function (x) { return x.id === saved.id; });
       if (i >= 0) STATE.products[i] = saved; else STATE.products.unshift(saved);
       renderProducts(); renderStats();

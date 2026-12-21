@@ -65,10 +65,11 @@
   }
   function rowToProduct(r) {
     var sizes = r.sizes ? String(r.sizes).split(/[\s,]+/).filter(Boolean) : [];
+    var colors = r.colors ? String(r.colors).split(/[,،\n]+/).map(function (s) { return s.trim(); }).filter(Boolean) : [];
     var images = normImages([r.image_url].concat(normImages(r.gallery)));
     return {
       id: r.id, name: r.name, cat: r.category || "", price: r.price, old: null,
-      images: images, sizes: sizes, desc: r.description || "", details: "",
+      images: images, sizes: sizes, colors: colors, desc: r.description || "", details: "",
       badge: null, price_note: r.price_note || "", in_stock: r.stock !== false, featured: false
     };
   }
@@ -86,6 +87,7 @@
       p.images = normImages(p.images);
       if (!p.images.length && l.images) p.images = normImages(l.images);
       if (!p.sizes.length && l.sizes && l.sizes.length) p.sizes = l.sizes.slice();
+      if (!p.colors.length && l.colors && l.colors.length) p.colors = l.colors.slice();
       if (l.featured) p.featured = true;
       if (l.placeholder) p.placeholder = true;
       if (l.hidden) p.hidden = true;
@@ -300,6 +302,20 @@
   }
 
   /* ---------- صفحة المنتج ---------- */
+  // الوصف: كل سطر نقطة، ومن غير HTML جاي من الداتا
+  function descHTML(text) {
+    var raw = String(text == null ? "" : text).replace(/\r/g, "").trim();
+    if (!raw) return "";
+    var lines = raw.split(/\n+/).map(function (s) { return s.replace(/^[•\-*\u2022\u00b7]\s*/, "").trim(); }).filter(Boolean);
+    if (!lines.length) return "";
+    if (lines.length === 1) return "<p>" + esc(lines[0]) + "</p>";
+    return "<ul>" + lines.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>";
+  }
+  // خانة ناقصة: زرار واتساب بدل ما نخترع مقاسات أو ألوان
+  function askChip(p, what) {
+    var txt = T("استفسار عن: ") + p.name + "\n" + T("عايز أعرف ") + T(what) + "\n\n" + location.href;
+    return '<a class="opt-ask" href="' + waLink(txt) + '" target="_blank" rel="noopener">' + T("اسأل على واتساب") + "</a>";
+  }
   function initProduct() {
     var id = new URLSearchParams(location.search).get("id");
     var p = productById(id);
@@ -335,7 +351,11 @@
       ? '<b>' + money(p.price) + "</b>" + (p.old ? '<s>' + money(p.old) + "</s>" : "") + (p.old ? '<span class="save">' + T("وفّر") + " " + money(p.old - p.price) + "</span>" : "")
       : '<b class="ask">السعر على واتساب</b>';
     var pdDesc = el("#pd-desc");
-    if (pdDesc) pdDesc.textContent = p.desc || "";
+    if (pdDesc) {
+      var descHtml = descHTML(p.desc);
+      pdDesc.innerHTML = descHtml;
+      pdDesc.hidden = !descHtml;
+    }
     var phNote = el("#pd-ph"); if (phNote) phNote.style.display = hasImg ? "none" : "block";
     var pdDetails = el("#pd-details");
     if (pdDetails) pdDetails.textContent = p.details ? p.details : "—";
@@ -349,10 +369,10 @@
     }
     var sizeHost = el("#pd-sizes"), colorHost = el("#pd-colors");
     var chosen = { size: (p.sizes || [])[0] || "", color: (p.colors || [])[0] || "", qty: 1 };
-    if (sizeHost && !(p.sizes || []).length) { sizeHost.parentNode.style.display = "none"; }
-    if (colorHost && !(p.colors || []).length) { colorHost.parentNode.style.display = "none"; }
+    if (sizeHost && !(p.sizes || []).length) { sizeHost.innerHTML = askChip(p, "المقاسات"); sizeHost.parentNode.classList.add("opt-group-ask"); }
+    if (colorHost && !(p.colors || []).length) { colorHost.innerHTML = askChip(p, "الألوان"); colorHost.parentNode.classList.add("opt-group-ask"); }
     if (sizeHost) {
-      sizeHost.innerHTML = (p.sizes || []).map(function (s, i) { return '<button class="opt' + (i === 0 ? " active" : "") + '" data-size="' + esc(s) + '">' + esc(s) + "</button>"; }).join("");
+      sizeHost.innerHTML = (p.sizes || []).length ? (p.sizes || []).map(function (s, i) { return '<button class="opt' + (i === 0 ? " active" : "") + '" data-size="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") : sizeHost.innerHTML;
       sizeHost.addEventListener("click", function (e) {
         var b = e.target.closest("[data-size]"); if (!b) return;
         chosen.size = b.getAttribute("data-size");
@@ -360,7 +380,7 @@
       });
     }
     if (colorHost) {
-      colorHost.innerHTML = (p.colors || []).map(function (c, i) { return '<button class="opt' + (i === 0 ? " active" : "") + '" data-color="' + esc(c) + '">' + esc(c) + "</button>"; }).join("");
+      colorHost.innerHTML = (p.colors || []).length ? (p.colors || []).map(function (c, i) { return '<button class="opt' + (i === 0 ? " active" : "") + '" data-color="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") : colorHost.innerHTML;
       colorHost.addEventListener("click", function (e) {
         var b = e.target.closest("[data-color]"); if (!b) return;
         chosen.color = b.getAttribute("data-color");
