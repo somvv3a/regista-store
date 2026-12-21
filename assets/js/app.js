@@ -244,6 +244,38 @@
     els("[data-store='fb']").forEach(function (n) { n.href = CFG.store.facebook; });
     els("[data-store='hours']").forEach(function (n) { n.textContent = CFG.store.hours; });
     els("[data-store='map']").forEach(function (n) { n.href = CFG.store.mapUrl; });
+    paintSocial();
+  }
+
+  /* ---------- سوشيال ---------- */
+  var SOCIAL = [
+    { key: "facebook", label: "فيسبوك", icon: '<path d="M13.4 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.1v2.1H7.5v3h2.6V21h3.3z"/>' },
+    { key: "instagram", label: "انستجرام", icon: '<path d="M7.6 2h8.8A5.6 5.6 0 0 1 22 7.6v8.8A5.6 5.6 0 0 1 16.4 22H7.6A5.6 5.6 0 0 1 2 16.4V7.6A5.6 5.6 0 0 1 7.6 2zm0 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.4-3.1a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>' },
+    { key: "tiktok", label: "تيك توك", icon: '<path d="M16.6 2h-3v13.1a2.6 2.6 0 1 1-2-2.5v-3a5.6 5.6 0 1 0 5 5.5V9.3a6.8 6.8 0 0 0 3.4 1V7.2a3.9 3.9 0 0 1-3.4-3.6V2z"/>' }
+  ];
+  function socialHtml() {
+    var out = "";
+    SOCIAL.forEach(function (s) {
+      var url = String((CFG.store || {})[s.key] || "").trim();
+      if (!/^https?:\/\//i.test(url)) return;
+      out += '<a href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">' +
+        '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false" fill="currentColor">' + s.icon + '</svg></a>';
+    });
+    return out;
+  }
+  function paintSocial() {
+    var html = socialHtml();
+    els("[data-social]").forEach(function (n) {
+      if (html) { n.innerHTML = html; n.hidden = false; } else { n.hidden = true; }
+    });
+    var panel = el(".drawer-panel");
+    if (panel && html && !el("[data-social]", panel)) {
+      var row = document.createElement("div");
+      row.className = "social-row social-row-drawer";
+      row.setAttribute("data-social", "");
+      row.innerHTML = html;
+      panel.appendChild(row);
+    }
   }
 
   /* ---------- الرئيسية ---------- */

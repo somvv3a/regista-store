@@ -406,6 +406,13 @@ select{background:var(--surface);border:1px solid var(--line);color:#fff;border-
 @media(min-width:760px){.chat-fab{bottom:92px;width:56px;height:56px}.chat-panel{bottom:156px}}
 
 /* ===== دليل المقاسات ===== */
+.social-row{display:flex;align-items:center;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+.social-row[hidden]{display:none}
+.social-row a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:#e9e9ef;transition:color .18s,border-color .18s,transform .18s}
+.social-row a:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-1px)}
+.social-row a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.social-row svg{display:block}
+.social-row-drawer{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);justify-content:center}
 .size-approx{margin:14px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.65}
 .size-approx a{color:var(--gold);text-decoration:underline}
 .size-guide{display:grid;gap:14px;margin:18px 0}
