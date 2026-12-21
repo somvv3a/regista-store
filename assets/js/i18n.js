@@ -1,5 +1,6 @@
 /* ريجستا ستور — الترجمة (عربي/إنجليزي) — Regista Store i18n */
 window.I18N_DICT = {
+"ابحث عن منتج…": "Search products…",
 "الاستبدال والتوصيل": "Returns & delivery",
 "الاستبدال والتوصيل | ريجستا ستور": "Returns & delivery | Regista Store",
 "شروط الاستبدال والاسترجاع والتوصيل والدفع في ريجستا ستور — بنها.": "Returns, exchange, delivery and payment terms at Regista Store, Banha.",

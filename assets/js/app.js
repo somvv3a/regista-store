@@ -186,7 +186,7 @@
   function cardHTML(p) {
     var off = p.old && p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
     var badge = p.badge || (off ? T("عرض") : "");
-    var hasImg = p.images && p.images.length;
+    var hasImg = p.images && p.images.length && p.images[0];
     var href = "product.html?id=" + encodeURIComponent(p.id);
     var media = '<a class="card-media' + (hasImg ? "" : " ph") + '" href="' + href + '">' +
         (badge ? '<span class="card-badge">' + esc(badge) + '</span>' : '') +
