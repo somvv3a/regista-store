@@ -408,6 +408,11 @@ select{background:var(--surface);border:1px solid var(--line);color:#fff;border-
 .chat-form input{flex:1;min-width:0;background:#0f1015;border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:#fff;font-family:inherit;font-size:13.5px}
 .chat-form button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:0 14px;font-weight:700;font-size:13.5px;cursor:pointer}
 @media(min-width:760px){.chat-fab{bottom:92px;width:56px;height:56px}.chat-panel{bottom:156px}}
+/* الموبايل: بنسيب عمود فاضي لزرار الشات جنب عنوان المنتج وسعره عشان مايتغطوش */
+@media(max-width:759px){
+  .pd-info{padding-bottom:92px}
+  .pd-info>h1,.pd-info>.pd-price,.pd-info>.stock,.pd-info>.pd-desc{padding-inline-start:64px}
+}
 
 /* ===== دليل المقاسات ===== */
 .social-row{display:flex;align-items:center;gap:8px;margin:12px 0 0;flex-wrap:wrap}
