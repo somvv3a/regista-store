@@ -321,11 +321,17 @@
     skeleton(el("#shop-grid"), 8);
     var grid = el("#shop-grid"), search = el("#shop-search"), sort = el("#shop-sort"), count = el("#shop-count");
     var params = new URLSearchParams(location.search);
-    var state = { cat: params.get("cat") || "all", q: params.get("q") || "", sort: "featured" };
+    var SORTS = ["featured", "price-asc", "price-desc"];
+    var state = {
+      cat: params.get("cat") || "all",
+      sec: params.get("sec") || "",
+      q: params.get("q") || "",
+      sort: params.get("sort") || "featured"
+    };
+    if (SORTS.indexOf(state.sort) < 0) state.sort = "featured";
     var knownCats = ["all"].concat(liveCats().map(function (c) { return c.id; }));
     if (knownCats.indexOf(state.cat) < 0) state.cat = "all";
     if (search) search.value = state.q;
-    state.sec = params.get("sec") || "";
     var chips = el("#shop-chips");
     // صف تاني أصغر تحت «احذيه» — بيظهر بس لما القسم يكون مفتوح
     var subHost = document.createElement("div");
@@ -373,7 +379,22 @@
       chips.addEventListener("click", onChip);
       subHost.addEventListener("click", onChip);
     }
+    // الفلتر بيتكتب في العنوان، فالتحديث واللينك والرجوع بيرجعوا لنفس الشوفة
+    function syncUrl() {
+      try {
+        var u = new URL(location.href);
+        var p = u.searchParams;
+        if (state.cat && state.cat !== "all") p.set("cat", state.cat); else p.delete("cat");
+        if (state.cat === "shoes" && state.sec) p.set("sec", state.sec); else p.delete("sec");
+        var q = state.q.trim();
+        if (q) p.set("q", q); else p.delete("q");
+        if (state.sort && state.sort !== "featured") p.set("sort", state.sort); else p.delete("sort");
+        var next = u.pathname + (p.toString() ? "?" + p.toString() : "") + u.hash;
+        if (next !== location.pathname + location.search + location.hash) history.replaceState(null, "", next);
+      } catch (e) {}
+    }
     function render() {
+      syncUrl();
       var list = CFG.products.filter(function (p) {
         var okCat = state.cat === "all" || p.cat === state.cat;
         if (okCat && state.sec) okCat = p.cat === "shoes" && p.sec === state.sec;
@@ -393,7 +414,10 @@
       if (count) count.textContent = list.length + " " + T("منتج");
     }
     if (search) search.addEventListener("input", function () { state.q = search.value; render(); });
-    if (sort) sort.addEventListener("change", function () { state.sort = sort.value; render(); });
+    if (sort) {
+      sort.value = state.sort;
+      sort.addEventListener("change", function () { state.sort = sort.value; render(); });
+    }
     render();
   }
 
