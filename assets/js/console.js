@@ -251,6 +251,77 @@
       });
   });
 
+  /* ---------- حساب صاحب المحل: تغيير الباسورد ---------- */
+  var PW_MIN = 6;
+
+  function accMsg(msg, ok) {
+    var el = $("#acc-msg");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = "login-err" + (msg ? (ok ? " ok" : " err") : "");
+  }
+
+  /* تغيير باسورد الحساب من غير service-role: Supabase بيتأكد من الجلسة الحالية ويحدّثها */
+  function updatePassword(newPw) {
+    return ensureToken().then(function (tok) {
+      return fetch(SB_URL + "/auth/v1/user", {
+        method: "PUT",
+        headers: { "apikey": SB_KEY, "Authorization": "Bearer " + tok, "Content-Type": "application/json" },
+        body: JSON.stringify({ password: newPw })
+      }).then(function (r) {
+        return r.text().then(function (t) {
+          var d = null;
+          try { d = t ? JSON.parse(t) : null; } catch (e) { d = null; }
+          if (!r.ok) {
+            var e = new Error((d && (d.msg || d.message || d.error_description || d.error)) || ("http-" + r.status));
+            e.status = r.status;
+            e.code = d && (d.code || d.error_code);
+            throw e;
+          }
+          return d;
+        });
+      });
+    });
+  }
+
+  function openAccount() {
+    var em = $("#acc-email");
+    if (em) em.textContent = ADMIN_EMAIL;
+    accMsg("");
+    var n = $("#acc-new"), c = $("#acc-confirm");
+    if (n) n.value = "";
+    if (c) c.value = "";
+  }
+
+  $("#account-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var np = ($("#acc-new").value || "");
+    var cp = ($("#acc-confirm").value || "");
+    var btn = $("#acc-save");
+
+    if (!np) { accMsg("اكتب الباسورد الجديد الأول."); try { $("#acc-new").focus(); } catch (err) {} return; }
+    if (np.length < PW_MIN) { accMsg("الباسورد الجديد لازم يكون " + PW_MIN + " حروف أو أرقام على الأقل."); try { $("#acc-new").focus(); } catch (err) {} return; }
+    if (np !== cp) { accMsg("الباسوردين مش زي بعض — اكتب نفس الباسورد في الخانتين."); try { $("#acc-confirm").focus(); } catch (err) {} return; }
+
+    accMsg("");
+    btn.disabled = true;
+    btn.textContent = "بيتغيّر…";
+    updatePassword(np).then(function () {
+      $("#acc-new").value = "";
+      $("#acc-confirm").value = "";
+      btn.disabled = false;
+      btn.textContent = "تغيير الباسورد";
+      accMsg("تم تغيير الباسورد ✓ — من المرة الجاية ادخل بالباسورد الجديد.", true);
+    }).catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = "تغيير الباسورد";
+      if (err && err.status === 401) return sessionLost();
+      if (err && err.status === 429) { accMsg("محاولات كتير — استنى شوية وجرّب تاني."); return; }
+      if (err && err.status === 422) { accMsg("الباسورد الجديد مرفوض — جرّب باسورد أطول أو أصعب شوية."); return; }
+      accMsg("مش قادر أغيّر الباسورد دلوقتي — جرّب تاني بعد شوية.");
+    });
+  });
+
   /* ---------- تبويبات ---------- */
   $$(".c-tab").forEach(function (t) {
     t.addEventListener("click", function () {
@@ -260,6 +331,7 @@
       $("#tab-" + t.getAttribute("data-tab")).hidden = false;
       if (t.getAttribute("data-tab") === "add") resetForm();
       if (t.getAttribute("data-tab") === "orders") loadOrders();
+      if (t.getAttribute("data-tab") === "account") openAccount();
     });
   });
 
@@ -293,6 +365,8 @@
   }
 
   function boot() {
+    var accMail = $("#acc-email");
+    if (accMail) accMail.textContent = ADMIN_EMAIL;
     sb("/rest/v1/products?select=*&order=name.asc").then(function (rows) {
       STATE.products = (rows || []).map(rowToProduct);
       fillCats();

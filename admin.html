@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/admin.css?v=6">
+<link rel="stylesheet" href="assets/css/admin.css?v=7">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body class="console">
@@ -58,6 +58,7 @@
       <button class="c-tab" data-tab="orders">الطلبات <span class="dot" id="orders-dot" hidden></span></button>
       <button class="c-tab" data-tab="add">+ منتج جديد</button>
       <button class="c-tab" data-tab="policy">الاستبدال والتوصيل</button>
+      <button class="c-tab" data-tab="account">الحساب</button>
     </nav>
 
     <section id="tab-products" class="c-panel">
@@ -116,10 +117,24 @@
         </div>
       </form>
     </section>
+
+    <section id="tab-account" class="c-panel" hidden>
+      <p class="c-hint">من هنا بتغيّر باسورد الدخول للوحة. الباسورد الجديد بيفتح معاك من أي جهاز، فخليه في مكان آمن.</p>
+      <form id="account-form" class="c-form">
+        <div class="acc-mail"><small>الحساب</small><b id="acc-email">—</b></div>
+        <div class="field"><label>الباسورد الجديد</label><input id="acc-new" type="password" autocomplete="new-password" placeholder="6 حروف أو أرقام على الأقل"></div>
+        <div class="field"><label>تأكيد الباسورد الجديد</label><input id="acc-confirm" type="password" autocomplete="new-password" placeholder="اكتب الباسورد تاني"></div>
+        <p class="login-err" id="acc-msg"></p>
+        <div class="c-form-actions">
+          <button class="btn btn-primary" type="submit" id="acc-save">تغيير الباسورد</button>
+        </div>
+      </form>
+      <p class="c-hint acc-note">نسيت الباسورد ومش قادر تدخل؟ استخدم «نسيت الباسورد؟» في شاشة الدخول، وهيوصلك رابط تغيير على إيميل الحساب.</p>
+    </section>
   </div>
 </div>
 
-<script src="assets/js/i18n.js?v=2"></script>
-<script src="assets/js/console.js?v=8"></script>
+<script src="assets/js/i18n.js?v=3"></script>
+<script src="assets/js/console.js?v=9"></script>
 </body>
 </html>
