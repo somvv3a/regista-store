@@ -1,0 +1,110 @@
+/* الرئيسية — اتجاه براند رياضي (الصفحة الافتراضية) */
+
+
+.topbar{display:none}
+.site-header{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.nav a{font-size:12px;letter-spacing:.04em;font-weight:500}
+.head-search{padding:9px 0;border-top:1px solid var(--line)}
+
+/* الهيرو: صورة المحل كاملة العرض، عنوان واحد، زرين */
+.hero{position:relative;display:flex;align-items:flex-end;min-height:min(86vh,760px);background:#0b0b0b;border-bottom:0;padding:0}
+.hero-media{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;background:#0b0b0b url("../img/hero-shop-1100.webp") center 38%/cover no-repeat}
+.hero-media picture{display:none}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.22) 26%,rgba(0,0,0,.62) 52%,rgba(10,10,10,.92) 82%,#0b0b0b 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;padding:0 24px clamp(36px,6vw,72px)}
+.hero-copy{max-width:760px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.hero-eyebrow{background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:0;padding:5px 11px;font-size:10.5px;letter-spacing:.16em;color:#fff;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,5.2vw,66px);line-height:1.06;font-weight:800;letter-spacing:-1px;color:#fff;margin:0 0 16px}
+.hero h1 em{color:#fff;font-style:normal;box-shadow:inset 0 -.14em 0 var(--red)}
+.hero p{color:rgba(255,255,255,.8);font-size:clamp(14px,1.4vw,17px);max-width:44ch;margin:0 0 26px}
+.hero-cta .btn{border-radius:999px;padding:15px 30px;font-size:13.5px}
+.hero-cta .btn-wa{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.hero-cta .btn-wa:hover{background:#fff;color:var(--ink-2);border-color:#fff}
+.hero-stats{display:none}
+
+/* شرايط الثقة: بدون صناديق */
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 26px;padding:clamp(26px,3.4vw,44px) 0;border:0}
+.feature{border:0;padding:0;display:flex;gap:11px;align-items:flex-start}
+.feature svg{width:22px;height:22px;padding:0;background:none;border:0;stroke:var(--ink);fill:none;stroke-width:1.5;flex:0 0 auto;margin-top:2px}
+.feature b{font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.feature small{font-size:11.5px;color:var(--muted)}
+
+/* الأقسام: تباعد واسع وعناوين كبيرة بدون شرطة */
+.section{padding:clamp(44px,6vw,86px) 0}
+.section-panel{background:var(--paper)}
+.section-head{align-items:flex-end;margin-bottom:clamp(20px,3vw,32px)}
+.section-head h2{font-size:clamp(23px,3.2vw,38px);font-weight:800;letter-spacing:-.6px;color:var(--ink-2)}
+.section-head h2::after{display:none}
+.section-head p{font-size:13px;color:var(--muted);margin-top:6px}
+.section-head > a{font-size:11.5px;letter-spacing:.12em;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+/* الأقسام: صور كبيرة والاسم فوق الصورة */
+.cats{grid-template-columns:repeat(2,1fr);gap:12px}
+.cat{border:0;border-radius:2px;padding:0;overflow:hidden;background:var(--tile);position:relative;display:block}
+.cat img{aspect-ratio:3/4;object-fit:cover;border-radius:0}
+.cat::after{display:block;content:"";position:absolute;inset-inline:0;bottom:0;height:58%;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none}
+.cat > div{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:14px 12px;text-align:start}
+.cat b{color:#fff;font-size:14px;font-weight:700}
+.cat span{color:rgba(255,255,255,.7);font-size:11px}
+
+/* المنتجات: صور على بلاطة رمادية، الكارت يتنفس */
+.grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+.card{border:0;background:transparent;display:flex;flex-direction:column}
+.card-media{aspect-ratio:4/5;background:#ececec;border-radius:2px;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.045)}
+.card-media img{object-fit:contain;padding:7%;mix-blend-mode:multiply}
+.card:hover .card-media img{transform:scale(1.02)}
+.card-body{padding:11px 0 0;gap:3px;flex:1}
+.card-cat{display:none}
+.card-title{font-size:14px;font-weight:500;line-height:1.55;min-height:3.1em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-price{margin-top:2px}
+.card-price b{font-size:15px;color:var(--ink-2);font-weight:700}
+.card-price s{font-size:12px;color:var(--muted-2)}
+.card-price .ask{color:var(--ink-2);font-weight:500;font-size:12.5px}
+.card-add{margin-top:auto;background:var(--black);border:0;color:#fff;border-radius:999px;padding:11px 12px;font-size:11.5px;letter-spacing:.08em;font-weight:700}
+.card-add:hover{background:var(--red)}
+.card-add[href]{background:transparent;color:var(--ink-2);border:1px solid var(--line-2)}
+.card-add[href]:hover{background:var(--panel);color:var(--ink-2);border-color:var(--ink)}
+.card-badge{border-radius:0;background:var(--black);font-size:10px;letter-spacing:.1em}
+.card-off{border-radius:0;background:var(--red)}
+
+/* البانر: شريط أسود كامل العرض */
+.offer{grid-template-columns:1fr;background:var(--black);border-radius:0}
+.offer-media{aspect-ratio:4/3}
+.offer-body h3{font-size:clamp(22px,3vw,34px);letter-spacing:-.5px}
+.offer-tag{background:transparent;border:1px solid rgba(255,255,255,.45);letter-spacing:.14em;font-size:10px;padding:4px 10px}
+.offer-body .btn{border-radius:999px;padding:14px 26px}
+
+/* عن المتجر والتواصل */
+.about{gap:24px}
+.about-media img{aspect-ratio:4/3;border:0;border-radius:2px}
+.about h2{font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.5px}
+.about li svg{stroke:var(--red)}
+.contact-card{border:0;background:var(--panel);border-radius:2px;padding:18px}
+.contact-card .ic{background:transparent;color:var(--ink)}
+.site-footer{background:var(--black)}
+.mobile-bar .btn{border-radius:999px}
+
+@media(min-width:760px){
+  .features{grid-template-columns:repeat(4,1fr);gap:0 32px}
+  .cats{grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:40px 24px}
+  body[data-page="home"] .grid{grid-template-columns:repeat(3,1fr);gap:40px 24px}
+  .offer{grid-template-columns:.9fr 1.1fr}
+  .offer-media{aspect-ratio:auto;min-height:420px}
+  .about{grid-template-columns:1.05fr .95fr;gap:56px}
+}
+@media(min-width:1100px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  body[data-page="home"] .grid{grid-template-columns:repeat(4,1fr);gap:40px 24px}
+  body[data-page="home"] #home-offers{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:759px){
+  .hero{display:block;min-height:0;background:var(--black)}
+  .hero-media{position:relative;inset:auto;height:auto;aspect-ratio:1/1;background-position:center 32%}
+  .hero-media::after{background:linear-gradient(180deg,rgba(11,11,11,0) 62%,rgba(11,11,11,.55) 84%,var(--black) 100%)}
+  .hero-inner{padding:16px 18px 30px}
+  .hero h1{font-size:clamp(27px,7.8vw,36px)}
+  .hero-cta{display:flex;gap:8px}
+  .hero-cta .btn{flex:1 1 0;padding:13px 12px;font-size:12.5px}
+  .offer-body{padding:24px 18px 26px}
+}
