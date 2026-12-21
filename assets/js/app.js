@@ -576,7 +576,7 @@
     { id: "tshirts", name: "تيشيرتات وأطقم أندية" },
     { id: "sets", name: "ترنجات وأطقم رياضية" },
     { id: "shorts", name: "شورتات وبناطيل" },
-    { id: "shoes", name: "أحذية (ترتان)" }
+    { id: "shoes", name: "ترتانات" }
   ];
   function initSizes() {
     var host = el("#size-guide");

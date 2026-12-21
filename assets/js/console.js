@@ -15,7 +15,7 @@
     { id: "tshirts", name: "تيشيرتات" },
     { id: "jackets", name: "جاكيتات" },
     { id: "pants", name: "بناطيل" },
-    { id: "shoes", name: "أحذية" },
+    { id: "shoes", name: "ترتانات" },
     { id: "sweats", name: "سويت شيرتات" },
     { id: "kids", name: "أطفال" }
   ];
@@ -327,7 +327,7 @@
     { id: "tshirts", name: "تيشيرتات وأطقم أندية" },
     { id: "sets", name: "ترنجات وأطقم رياضية" },
     { id: "shorts", name: "شورتات وبناطيل" },
-    { id: "shoes", name: "أحذية (ترتان)" }
+    { id: "shoes", name: "ترتانات" }
   ];
   var sizeData = {};
 
