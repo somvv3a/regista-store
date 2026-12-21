@@ -63,13 +63,15 @@
     return arr.map(function (x) { return String(x == null ? "" : x).trim(); })
       .filter(function (x) { return x.length > 3 && x.charAt(0) !== "["; });
   }
-  // قسم الحذاء (استارز / ترتان) — بنقراه من تاج المنتج، مش من الاسم
+  // قسم الحذاء (استارز / ترتان) — بيتحدد من أول كلمة في اسم المنتج زي ما الكتالوج بيسجلها
   function shoeSection(r) {
     var v = String(r.section || r.subcat || r.subcategory || r.shoe_type || r.tag || "").trim().toLowerCase();
-    if (!v) return "";
     if (v.indexOf("star") > -1 || v.indexOf("استارز") > -1 || v.indexOf("ستارز") > -1) return "stars";
-    if (v.indexOf("ترتان") > -1 || v.indexOf("taratan") > -1 || v.indexOf("boot") > -1) return "taratan";
-    return v;
+    if (v.indexOf("ترتان") > -1 || v.indexOf("taratan") > -1) return "taratan";
+    var n = String(r.name || "").replace(/^\s+/, "");
+    if (/^(استارز|ستارز)/.test(n)) return "stars";
+    if (/^ترتان/.test(n)) return "taratan";
+    return "";
   }
   var SHOE_SECTIONS = [{ id: "stars", name: "استارز" }, { id: "taratan", name: "ترتان" }];
   function rowToProduct(r) {
@@ -337,6 +339,8 @@
       }).join("");
       if (hasSections) {
         var sub = SHOE_SECTIONS.map(function (sec) {
+          var n = CFG.products.filter(function (p) { return p.cat === "shoes" && p.sec === sec.id; }).length;
+          if (!n) return "";
           var on = state.sec === sec.id;
           return '<button class="chip chip-sub' + (on ? " active" : "") + '" data-sec="' + sec.id + '">' + esc(sec.name) + "</button>";
         }).join("");
