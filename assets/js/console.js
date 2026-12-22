@@ -493,6 +493,16 @@
     });
   }
 
+  /* رسالة صغيرة فوق بتأكد إن الحفظ حصل */
+  function savedToast(msg) {
+    var t = document.getElementById("saved-toast");
+    if (!t) { t = document.createElement("div"); t.id = "saved-toast"; t.className = "saved-toast"; document.body.appendChild(t); }
+    t.textContent = msg || "اتحفظ ✓";
+    t.classList.add("show");
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
   function renderStats() {
     var today = new Date().toISOString().slice(0, 10);
     var todays = STATE.orders.filter(function (o) { return String(o.created_at).slice(0, 10) === today && o.status !== "cancelled"; });
@@ -503,6 +513,9 @@
     $("#st-new").textContent = waiting.length;
     $("#st-out").textContent = out.length;
     $("#st-sales").textContent = sales.toLocaleString("en-US") + (isEn() ? " EGP" : " ج.م");
+    var tp = $("#st-products"), tv = $("#st-views");
+    if (tp) tp.textContent = STATE.products.length;
+    if (tv) { var tvTotal = 0; Object.keys(STATE.views || {}).forEach(function (k) { tvTotal += Number(STATE.views[k]) || 0; }); tv.textContent = tvTotal.toLocaleString("en-US"); }
     $("#orders-dot").hidden = waiting.length === 0;
   }
 
@@ -559,8 +572,8 @@
           '<button class="p-price' + (p.price ? "" : " ask") + '" data-price="' + esc(p.id) + '">' + money(p.price) + '</button>' +
           (pills ? '<div class="p-card-pills">' + pills + '</div>' : '') +
           '<div class="p-actions">' +
-            '<button class="mini" data-stock="' + esc(p.id) + '">' + (p.in_stock === false ? "متوفر" : "خلص") + '</button>' +
-            '<button class="mini" data-edit="' + esc(p.id) + '">تعديل</button>' +
+            '<button class="mini stock-btn ' + (p.in_stock === false ? "is-in" : "is-out") + '" data-stock="' + esc(p.id) + '">' + (p.in_stock === false ? "متوفر" : "خلص") + '</button>' +
+            '<button class="mini edit-btn" data-edit="' + esc(p.id) + '">تعديل</button>' +
           '</div>' +
         '</div></article>';
     }).join("");
@@ -590,6 +603,14 @@
     }
     return out;
   }
+
+  var addBtn = $("#add-product");
+  if (addBtn) addBtn.addEventListener("click", function () {
+    var t = document.querySelector('.c-tab[data-tab="add"]');
+    if (t) { t.click(); return; }
+    var panel = document.getElementById("tab-add");
+    if (panel) { document.querySelectorAll(".c-panel").forEach(function (p) { p.hidden = true; }); panel.hidden = false; }
+  });
 
   var chipsHost = $("#cat-chips");
   if (chipsHost) chipsHost.addEventListener("click", function (e) {
@@ -625,7 +646,7 @@
       }).then(function () {
         var p2 = STATE.products.filter(function (x) { return x.id === sid; })[0];
         if (p2) p2.price = price;
-        renderProducts(); renderStats(); note("السعر اتحدّث ✓");
+        renderProducts(); renderStats(); note("السعر اتحدّث ✓"); savedToast("السعر اتحفظ ✓");
         setTimeout(function () { note(""); }, 2000);
       }).catch(function (err) { if (err && err.status === 401) { sessionLost(); return; } note("السعر ماتحفظش — جرّب تاني."); renderProducts(); });
       return;
