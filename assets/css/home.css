@@ -159,8 +159,3 @@ body[data-page="home"] .mobile-bar{padding:8px 12px calc(8px + env(safe-area-ins
   .hero h1{font-size:50px}
 }
 
-/* حركة أقل */
-@media(prefers-reduced-motion:reduce){
-  .card:hover .card-media img{transform:none}
-  .cat:hover img{transform:none}
-}

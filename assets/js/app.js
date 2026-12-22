@@ -25,11 +25,50 @@
   }
   function api(path) { return (CFG.apiBase || "") + path; }
 
+  /* ---------- صور: نسخ WebP أخف + بلور صغير قبل ما الصورة توصل ---------- */
+  var IMGMAP = {};
+  var MAP_WAIT = fetch("assets/data/img-map.json", { cache: "force-cache" })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (j) { IMGMAP = j || {}; })
+    .catch(function () {});
+  var SZ_CARD = "(max-width:520px) 46vw, (max-width:900px) 30vw, 260px";
+  var SZ_CAT = "(max-width:759px) 44vw, 220px";
+  var SZ_PD = "(max-width:759px) 100vw, 560px";
+  var SZ_LINE = "76px";
+  function mapKey(u) {
+    var x = String(u || "").trim();
+    if (!x || x.indexOf("http") === 0 || x.indexOf("data:") === 0 || x.charAt(0) === "/") return "";
+    return x.replace(/\.(jpe?g|png|webp)$/i, "");
+  }
+  function imgSet(u) {
+    var k = mapKey(u), e = k && IMGMAP[k];
+    if (!e) return "";
+    var out = [];
+    if (e.s) out.push(k + "-420.webp " + e.s + "w");
+    if (e.m) out.push(k + "-640.webp " + e.m + "w");
+    if (e.l) out.push(k + "-820.webp " + e.l + "w");
+    return out.join(",");
+  }
+  function imgAttrs(u, sizes) {
+    var ss = imgSet(u);
+    return ss ? ' srcset="' + ss + '" sizes="' + (sizes || "100vw") + '"' : "";
+  }
+  function imgBlur(u) {
+    var k = mapKey(u), e = k && IMGMAP[k];
+    return e && e.b ? e.b : "";
+  }
+  /* طبقة البلور بتحل محل الصورة لحد ما تتحمّل، وبنشيلها بعد كده */
+  function blurLayer(u, cls) {
+    var b = imgBlur(u);
+    return b ? '<img class="' + (cls || "img-blur") + '" src="' + b + '" alt="" aria-hidden="true">' : "";
+  }
+
   /* ---------- بيانات ---------- */
   function loadData() {
     var s = fetch("assets/data/settings.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
     var p = fetch("assets/data/products.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
-    return Promise.all([s, p]).then(function (res) {
+    var mapWait = Promise.race([MAP_WAIT, new Promise(function (r) { setTimeout(r, 900); })]);
+    return Promise.all([s, p, mapWait]).then(function (res) {
       CFG.store = res[0].store || {};
       CFG.demo = res[0].demo !== false;
       CFG.apiBase = res[0].apiBase || "";
@@ -183,15 +222,35 @@
       '<small>' + (small || "الصورة قريباً من المحل") + '</small></div>';
   }
   function waLink(text) { return "https://wa.me/" + CFG.store.whatsapp + "?text=" + encodeURIComponent(text); }
+  /* شريط صغير بيتحرك على صورة كل كارت — زي المرجع اللي العميل بعته */
+  function bandTags(p) {
+    var out = [];
+    var cn = catName(p.cat); if (cn) out.push(cn);
+    if (p.sizes && p.sizes.length) out.push("مقاسات " + p.sizes.slice(0, 4).join(" · "));
+    if (!p.price) out.push("السعر على واتساب");
+    if (p.badge) out.push(p.badge);
+    if (out.length < 2) out.push("ريجستا ستور");
+    return out;
+  }
+  function bandHTML(p) {
+    var tags = bandTags(p).map(function (t) { return '<span class="band-tag">' + esc(t) + "</span>"; }).join("");
+    if (!tags) return "";
+    return '<div class="card-band" aria-hidden="true"><div class="card-band-track">' +
+      '<span class="band-set">' + tags + '</span><span class="band-set">' + tags + "</span></div></div>";
+  }
   function cardHTML(p) {
     var off = p.old && p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
     var badge = p.badge || (off ? T("عرض") : "");
     var hasImg = p.images && p.images.length && p.images[0];
     var href = "product.html?id=" + encodeURIComponent(p.id);
+    var frames = hasImg ? p.images.slice(0, 4).map(function (src, i) {
+      return '<img class="card-frame' + (i === 0 ? " on" : "") + '" data-i="' + i + '" src="' + esc(src) + '"' + imgAttrs(src, SZ_CARD) +
+        ' alt="' + (i === 0 ? esc(p.name) : "") + '"' + (i === 0 ? "" : ' aria-hidden="true"') + ' loading="lazy" decoding="async">';
+    }).join("") : "";
     var media = '<a class="card-media' + (hasImg ? "" : " ph") + '" href="' + href + '">' +
         (badge ? '<span class="card-badge">' + esc(badge) + '</span>' : '') +
         (off ? '<span class="card-off">-' + off + '%</span>' : '') +
-        (hasImg ? '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="420" height="520">' : phTile(p.name, null, p.price)) +
+        (hasImg ? frames + blurLayer(p.images[0], "img-blur card-blur") + bandHTML(p) : phTile(p.name, null, p.price)) +
       '</a>';
     var priceHtml = p.price
       ? '<div class="card-price"><b>' + money(p.price) + '</b>' + (p.old ? '<s>' + money(p.old) + '</s>' : '') + '</div>'
@@ -312,7 +371,7 @@
       catHost.innerHTML = liveCats().map(function (c) {
         var src = imgFor[c.id];
         var media = src
-          ? '<img src="' + esc(src) + '" alt="' + esc(c.name) + '" loading="lazy">'
+          ? '<img src="' + esc(src) + '"' + imgAttrs(src, SZ_CAT) + ' alt="' + esc(c.name) + '" loading="lazy">'
           : '<div class="ph-tile cat-ph"><span>' + esc(c.name) + '</span><small>صور قريباً</small></div>';
         return '<a class="cat" href="shop.html?cat=' + encodeURIComponent(c.id) + '">' + media + '<div><b>' + esc(c.name) + '</b><span>' + esc(c.note || "") + '</span></div></a>';
       }).join("");
@@ -454,14 +513,27 @@
     }
     setDocTitle((isEn() && p.name_en ? p.name_en : p.name) + " | " + (CFG.store.nameEn || CFG.store.name || "ريجستا ستور"));
     var main = el("#pd-main"), thumbs = el("#pd-thumbs");
-    function setImg(src) { if (main) main.src = src; }
+    function setImg(src) {
+      if (!main) return;
+      main.src = src;
+      var ss = imgSet(src);
+      if (ss) { main.setAttribute("srcset", ss); main.setAttribute("sizes", SZ_PD); }
+      else { main.removeAttribute("srcset"); main.removeAttribute("sizes"); }
+      var bl = el(".gallery-main .pd-blur");
+      if (bl) { var b2 = imgBlur(src); if (b2) bl.src = b2; }
+    }
     var hasImg = p.images && p.images.length;
-    if (main && hasImg) { main.src = p.images[0]; main.alt = p.name; }
+    if (main && hasImg) {
+      main.alt = p.name;
+      var gm = el(".gallery-main");
+      if (gm && !el(".pd-blur", gm)) gm.insertAdjacentHTML("beforeend", blurLayer(p.images[0], "img-blur pd-blur"));
+      setImg(p.images[0]);
+    }
     if (main && !hasImg) { main.remove(); el(".gallery-main").innerHTML = phTile(p.name, "الصورة قريباً من المحل", p.price); }
     if (thumbs && !hasImg) { thumbs.style.display = "none"; }
     if (thumbs) {
       thumbs.innerHTML = p.images.map(function (src, i) {
-        return '<button class="' + (i === 0 ? "active" : "") + '" data-src="' + esc(src) + '"><img src="' + esc(src) + '" alt="' + esc(p.name) + ' — صورة ' + (i + 1) + '"></button>';
+        return '<button class="' + (i === 0 ? "active" : "") + '" data-src="' + esc(src) + '"><img src="' + esc(src) + '"' + imgAttrs(src, "88px") + ' alt="' + esc(p.name) + ' — صورة ' + (i + 1) + '"></button>';
       }).join("");
       thumbs.addEventListener("click", function (e) {
         var b = e.target.closest("[data-src]"); if (!b) return;
@@ -575,7 +647,7 @@
         total += lineTotal;
         var opts = [l.size, l.color].filter(Boolean).join(" • ");
         return '<div class="line">' +
-          (p.images && p.images.length ? '<img src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '">' : '<div class="ph-tile line-ph"><small>صورة قريباً</small></div>') +
+          (p.images && p.images.length ? '<img src="' + esc(p.images[0]) + '"' + imgAttrs(p.images[0], SZ_LINE) + ' alt="' + esc(p.name) + '">' : '<div class="ph-tile line-ph"><small>صورة قريباً</small></div>') +
           '<div><h4>' + esc(p.name) + "</h4>" + (opts ? "<small>" + esc(opts) + "</small>" : "") +
             '<div class="qty"><button data-dec="' + i + '">−</button><input value="' + l.qty + '" data-qty="' + i + '" inputmode="numeric"><button data-inc="' + i + '">+</button></div></div>' +
           '<div class="line-end"><b>' + (hasPrice ? money(lineTotal) : "على واتساب") + '</b><button class="line-remove" data-del="' + i + '">شيل</button></div>' +

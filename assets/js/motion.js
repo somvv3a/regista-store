@@ -1,11 +1,7 @@
 /* حركة خفيفة: ظهور الكروت مع النزول + لوجو الهيرو + سحب وزوم صور المنتج.
-   transform/opacity بس، وبتتوقف بالكامل لو الجهاز طالب حركة أقل. */
+   transform/opacity بس — الحركة شغالة دايمًا زي ما العميل طلب. */
 (function () {
   "use strict";
-  var reduce = false;
-  try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  if (reduce) return;
-
   var html = document.documentElement;
   html.classList.add("motion");
 

@@ -1,0 +1,51 @@
+/* صور أخف وأسرع: بلور صغير قبل ما الصورة توصل، صورة تانية عند الهوفر، وبارالاكس خفيف.
+   كله transform/opacity، ومفيش أي حاجة بتتحرك لو الجهاز طالب حركة أقل. */
+
+/* ---------- البلور اللي بيحل محل الصورة وهي بتحمّل ---------- */
+.img-blur{
+  position:absolute;inset:0;width:100%;height:100%;
+  filter:blur(14px);transform:scale(1.03);
+  pointer-events:none;z-index:2;
+  transition:opacity .55s ease;
+}
+.card-media.img-ready .img-blur,
+.gallery-main.img-ready .img-blur{opacity:0}
+
+/* ---------- صور الكارت: بتقلب لوحدها بتلاشي ناعم، والهوفر يوقفها ---------- */
+.card-media .card-frame{
+  position:absolute;inset:0;width:100%;height:100%;
+  opacity:0;z-index:1;transition:opacity .75s ease;
+  -webkit-touch-callout:none;
+}
+.card-media .card-frame.on{opacity:1}
+.card-media.hover .card-frame.on{opacity:0}
+.card-media.hover .card-frame[data-i="1"]{opacity:1}
+/* الهوفر بيتحدد بالماوس نفسه (pointerType) عشان الموبايل ميعملش hover وهمي */
+.card.hover .card-badge,.card.hover .card-off{opacity:0;transition:opacity .3s ease}
+
+/* ---------- بارالاكس خفيف على صورة صفحة المنتج ---------- */
+.gpar{width:100%;height:100%;transform:translate3d(0,var(--py,0px),0) scale(1.045);will-change:transform}
+.gallery-main.zoomed .gpar{--py:0px}
+
+
+/* ---------- الشريط اللي بيتحرك على صورة كل منتج ---------- */
+.card-media .card-band{
+  position:absolute;inset-inline:0;bottom:0;height:46px;
+  padding-top:20px;overflow:hidden;pointer-events:none;z-index:4;
+  background:linear-gradient(to top,rgba(12,12,12,.72),rgba(12,12,12,.34) 55%,rgba(12,12,12,0));
+  transition:opacity .35s ease;
+}
+.card-media .card-band-track{
+  display:flex;width:max-content;
+  animation:bandMarquee 24s linear infinite;
+  animation-play-state:paused;will-change:transform;
+}
+.card-media.in-view .card-band-track{animation-play-state:running}
+.band-set{display:flex;flex:0 0 auto}
+.band-tag{
+  flex:0 0 auto;margin:0 4px;padding:3px 10px;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);
+  color:#fff;font-size:11.5px;line-height:1.45;font-weight:500;white-space:nowrap;
+}
+@keyframes bandMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.card-media.hover .card-band{opacity:0}

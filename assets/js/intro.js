@@ -7,12 +7,9 @@
   var el = document.getElementById('intro');
   if (!el) { html.classList.remove('intro-on'); return; }
 
-  var reduced = false;
-  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-
   /* الأنيميشن بيخلص عند 2.05 ثانية، والقفل بيتشال بعد الفيد بـ 0.56 ثانية */
-  var outAt = reduced ? 700 : 2100;
-  var goneAfter = reduced ? 280 : 560;
+  var outAt = 2100;
+  var goneAfter = 560;
   var done = false;
 
   function finish() {

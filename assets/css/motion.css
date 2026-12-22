@@ -50,15 +50,6 @@ html.motion .card-media{transition:box-shadow .3s ease}
 .gallery-main .swipe-hint i{width:6px;height:6px;border-radius:50%;background:rgba(17,17,17,.22)}
 .gallery-main .swipe-hint i.on{background:var(--red)}
 
-/* ===== احترام إعداد "حركة أقل" ===== */
-@media (prefers-reduced-motion: reduce){
-  .hero-media::before{animation:none;transform:none}
-  .hero-mark{display:none}
-  .offer-media img{animation:none;transform:none}
-  html.motion .card,html.motion .cat{opacity:1;transform:none;transition:none}
-  html.motion .card:hover .card-media img,html.motion .card:active .card-media img{transform:none}
-  .gallery-main img{transition:none}
-}
 
 /* على الموبايل الشريط السفلي بيلبس آخر الصورة، فنرفع النقاط فوقه */
 @media(max-width:759px){.gallery-main .swipe-hint{bottom:78px}}

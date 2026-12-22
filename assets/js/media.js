@@ -1,0 +1,161 @@
+/* صور المنتجات: ظهور ناعم بعد التحميل، الصورة التانية بالهوفر أو بالضغط المطوّل،
+   وبارالاكس خفيف على صورة صفحة المنتج. */
+(function () {
+  "use strict";
+
+  /* ---------- ١) البلور يختفي لما الصورة الحقيقية توصل ---------- */
+  function fade() {
+    var imgs = document.querySelectorAll(".card-frame.on, #pd-main");
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      if (im.getAttribute("data-fade") === "1") continue;
+      im.setAttribute("data-fade", "1");
+      var box = im.closest(".card-media, .gallery-main");
+      if (!box || !box.querySelector(".img-blur")) continue;
+      (function (b, el) {
+        var done = function () { b.classList.add("img-ready"); };
+        if (el.complete && el.naturalWidth) { done(); return; }
+        el.addEventListener("load", done, { once: true });
+        el.addEventListener("error", done, { once: true });
+      })(box, im);
+    }
+  }
+
+  /* ---------- ٢) الصورة التانية: ضغط مطوّل على الموبايل ---------- */
+  function peek() {
+    var list = document.querySelectorAll(".card-media");
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (m.getAttribute("data-peek") === "1") continue;
+      m.setAttribute("data-peek", "1");
+      if (!m.querySelector(".card-alt")) continue;
+      (function (box) {
+        var t = null, held = false, x0 = 0, y0 = 0;
+        function stop() { clearTimeout(t); box.classList.remove("peek"); }
+        box.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1) return;
+          held = false; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+          clearTimeout(t);
+          t = setTimeout(function () { held = true; box.classList.add("peek"); }, 280);
+        }, { passive: true });
+        box.addEventListener("touchmove", function (e) {
+          if (e.touches.length !== 1) return;
+          if (Math.abs(e.touches[0].clientX - x0) > 10 || Math.abs(e.touches[0].clientY - y0) > 10) stop();
+        }, { passive: true });
+        box.addEventListener("touchend", stop, { passive: true });
+        box.addEventListener("touchcancel", stop, { passive: true });
+        /* لو ضغط مطوّل، منروحش لصفحة المنتج بالغلط */
+        box.addEventListener("click", function (e) {
+          if (!held) return;
+          held = false;
+          e.preventDefault();
+          e.stopPropagation();
+        }, true);
+      })(m);
+    }
+  }
+
+  /* ---------- ٣) بارالاكس خفيف على صورة صفحة المنتج ---------- */
+  function parallax() {
+    var box = document.querySelector(".gallery-main");
+    if (!box || box.getAttribute("data-par") === "1") return;
+    var img = box.querySelector("#pd-main") || box.querySelector("img:not(.img-blur)");
+    if (!img) return;
+    box.setAttribute("data-par", "1");
+    var wrap = document.createElement("div");
+    wrap.className = "gpar";
+    box.insertBefore(wrap, img);
+    wrap.appendChild(img);
+    var blur = box.querySelector(".pd-blur");
+    if (blur) wrap.appendChild(blur);
+
+    var ticking = false;
+    function frame() {
+      ticking = false;
+      if (box.classList.contains("zoomed")) { wrap.style.setProperty("--py", "0px"); return; }
+      var r = box.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      if (r.bottom < -80 || r.top > vh + 80) return;
+      var mid = r.top + r.height / 2 - vh / 2;
+      var py = -mid * 0.045;
+      if (py > 10) py = 10; else if (py < -10) py = -10;
+      wrap.style.setProperty("--py", py.toFixed(1) + "px");
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    frame();
+  }
+
+  /* ---------- ٣ب) هوفر بالماوس: الصورة التانية تظهر والشريط يختفي ---------- */
+  function hoverFx() {
+    var list = document.querySelectorAll(".card-media");
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (m.getAttribute("data-hover") === "1") continue;
+      m.setAttribute("data-hover", "1");
+      (function (box) {
+        var card = box.closest(".card");
+        box.addEventListener("pointerenter", function (e) {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          box.classList.add("hover");
+          if (card) card.classList.add("hover");
+        });
+        box.addEventListener("pointerleave", function (e) {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          box.classList.remove("hover");
+          if (card) card.classList.remove("hover");
+        });
+      })(m);
+    }
+  }
+
+  /* ---------- ٤) شريط الكارت بيتحرك بس وهو ظاهر على الشاشة ---------- */
+  var bandIO = null;
+  if ("IntersectionObserver" in window) {
+    bandIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle("in-view", en.isIntersecting); });
+    }, { rootMargin: "120px 0px" });
+  }
+  function bands() {
+    var list = document.querySelectorAll(".card-media");
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (b.getAttribute("data-band") === "1") continue;
+      b.setAttribute("data-band", "1");
+      if (bandIO) bandIO.observe(b); else b.classList.add("in-view");
+      (function (box) {
+        box.addEventListener("touchstart", function () { box.classList.add("touch"); }, { passive: true });
+        box.addEventListener("touchend", function () { setTimeout(function () { box.classList.remove("touch"); }, 1200); }, { passive: true });
+      })(b);
+    }
+  }
+
+  /* ---------- ٥) الكروت بتقلب صورها لوحدها: بس اللي على الشاشة، وبتمهل ---------- */
+  var beat = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    beat++;
+    var list = document.querySelectorAll(".card-media.in-view");
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (m.classList.contains("hover") || m.classList.contains("touch")) continue;
+      if ((beat + i) % 4 !== 0) continue;
+      var fr = m.querySelectorAll(".card-frame");
+      if (fr.length < 2) continue;
+      var cur = 0;
+      for (var k = 0; k < fr.length; k++) if (fr[k].classList.contains("on")) cur = k;
+      fr[cur].classList.remove("on");
+      fr[(cur + 1) % fr.length].classList.add("on");
+    }
+  }, 1000);
+
+  function run() { fade(); peek(); parallax(); hoverFx(); bands(); }
+  run();
+  document.addEventListener("DOMContentLoaded", run);
+  window.addEventListener("load", run);
+  var n = 0, t = setInterval(function () { run(); if (++n > 24) clearInterval(t); }, 250);
+  if ("MutationObserver" in window) {
+    try { new MutationObserver(run).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  }
+})();
