@@ -741,17 +741,17 @@
           return { id: l.id, name: pp.name, size: l.size || "", price: pp.price || 0, qty: l.qty };
         })
       };
-      // الطلب بيتسجل في Supabase — ولو فشل، الطلب بيكمل على واتساب عادي
-      fetch(SB.url + "/rest/v1/orders", {
+      // الطلب بيتسجل عن طريق Edge Function بتراجع الطلب قبل ما تكتبه — المفتاح العام مش بيكتب في orders خلاص
+      // لو الفحص رفض الطلب أو الخدمة وقعت، الطلب بيكمل على واتساب عادي
+      fetch(SB.url + "/functions/v1/place-order", {
         method: "POST",
-        headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+        headers: sbHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({
           customer_name: payload.customer.name,
           phone: payload.customer.phone,
           address: payload.customer.address + (payload.customer.notes ? " — " + payload.customer.notes : ""),
           items: payload.items,
-          total: Math.round(payload.total),
-          status: "new"
+          total: Math.round(payload.total)
         })
       }).catch(function () {});
       if (CFG.apiBase) {
