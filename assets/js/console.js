@@ -550,8 +550,9 @@
     var host = $("#cat-chips");
     if (!host) return;
     var counts = {};
-    STATE.products.forEach(function (p) { counts[p.cat || ""] = (counts[p.cat || ""] || 0) + 1; });
-    var chips = [{ id: "", name: "الكل", n: STATE.products.length }];
+    var shown = storeProducts();
+    shown.forEach(function (p) { counts[p.cat || ""] = (counts[p.cat || ""] || 0) + 1; });
+    var chips = [{ id: "", name: "الكل", n: shown.length }];
     CATS.forEach(function (c) {
       if (!counts[c.id]) return;                     /* الأقسام اللي فيها منتجات بس */
       chips.push({ id: c.id, name: c.name, n: counts[c.id] });
