@@ -1,5 +1,5 @@
-/* تكبير صورة المنتج: دوس على الصورة تفتحها مكبرة، وبعدها اعصر بإصبعين أو
-   دوس مرتين أو لف بعجلة الماوس، واسحب بصباعك تتحرك جوه الصورة. */
+/* تكبير صورة المنتج: دوس على الصورة تفتحها مكبرة، وبعدها اعصر بإصبعين
+   (أو لف بعجلة الماوس على الديسكتوب)، واسحب بصباعك تتحرك جوه الصورة. */
 (function () {
   "use strict";
   var box = document.querySelector(".gallery-main");
@@ -10,7 +10,6 @@
   var MAX = 5;
   var pts = new Map();
   var startDist = 0, startScale = 1, startMid = null, startTx = 0, startTy = 0;
-  var lastTapAt = 0, lastTapX = 0, lastTapY = 0;
   var downAt = 0, downX = 0, downY = 0, movedFar = false;
 
   function src() {
@@ -28,7 +27,7 @@
     ov.innerHTML =
       '<button class="pd-zoom-x" type="button" aria-label="اقفل الصورة">✕</button>' +
       '<div class="pd-zoom-stage"><img alt=""></div>' +
-      '<div class="pd-zoom-tip">اعصر بإصبعين للتكبير · دوس مرتين تكبّر · اسحب تتحرك</div>';
+      '<div class="pd-zoom-tip">اعصر بإصبعين للتكبير · اسحب بإيدك تتحرك جوه الصورة</div>';
     document.body.appendChild(ov);
     stage = ov.querySelector(".pd-zoom-stage");
     pic = ov.querySelector("img");
@@ -122,18 +121,6 @@
     if (pts.size === 1) {
       var a = Array.from(pts.values())[0];
       downX = a.x; downY = a.y; startTx = tx; startTy = ty;
-    }
-    if (pts.size) return;
-    var quick = Date.now() - downAt < 280 && !movedFar;
-    if (quick) {
-      var now = Date.now();
-      if (now - lastTapAt < 320 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 30) {
-        if (scale > 1.05) { scale = 1; tx = 0; ty = 0; } else { zoomAt(e.clientX, e.clientY, 2.6); }
-        apply();
-        lastTapAt = 0;
-      } else {
-        lastTapAt = now; lastTapX = e.clientX; lastTapY = e.clientY;
-      }
     }
   }
 
