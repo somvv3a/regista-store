@@ -108,3 +108,20 @@
   .hero-cta .btn{flex:1 1 0;padding:13px 12px;font-size:12.5px}
   .offer-body{padding:24px 18px 26px}
 }
+
+/* ---------- الشريط الأحمر اللي بيمشي تحت الهيرو ---------- */
+.ticker{background:var(--red);color:#fff;overflow:hidden;padding:11px 0}
+.ticker-track{
+  display:flex;width:max-content;animation:tickerRun 30s linear infinite;will-change:transform;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);
+}
+.ticker-set{display:flex;flex:0 0 auto}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:12px;padding:0 15px;
+  font-size:13.5px;font-weight:700;white-space:nowrap;letter-spacing:.1px;
+}
+.ticker-item i{display:block;width:5px;height:5px;background:rgba(255,255,255,.8);transform:rotate(45deg)}
+@keyframes tickerRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+html.motion-off .ticker-track{animation:none!important;transform:none!important}
+@media(max-width:400px){.ticker-item{font-size:12.5px;padding:0 12px;gap:10px}}
