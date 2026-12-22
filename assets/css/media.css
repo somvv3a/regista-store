@@ -56,20 +56,20 @@ body[data-page="home"] #home-featured.row > .card{flex:0 0 auto;width:min(46vw,2
 
 /* ---------- شريط التفاصيل بيفضل ماشي على الكارت ---------- */
 .card-media .card-band{
-  display:block;flex-wrap:nowrap;overflow:hidden;padding:8px 0 7px;
+  display:flex;flex-wrap:nowrap;overflow:hidden;padding:8px 0 7px;
+  direction:ltr;
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
   mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
 }
 .card-band .band-set{
-  display:flex;flex-wrap:nowrap;gap:4px;align-items:center;width:max-content;
-  padding-inline-end:4px;
+  display:flex;flex-wrap:nowrap;gap:4px;align-items:center;
+  flex:0 0 auto;width:max-content;padding-inline-end:4px;
 }
 .card-media .card-band > .band-set:only-child{
   animation:none;margin-inline:auto;justify-content:center;
 }
-.card-media .card-band > .band-set:first-child:nth-last-child(2),
+.card-media .card-band > .band-set:first-child:nth-last-child(n+2),
 .card-media .card-band > .band-set + .band-set{
   animation:bandRun 11s linear infinite;will-change:transform;
 }
-.card-media .card-band{display:flex;width:auto;max-width:100%}
-@keyframes bandRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes bandRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}
