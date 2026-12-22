@@ -795,6 +795,7 @@
 
   function fillForm(p) {
     var dn = $("#form-done"); if (dn) dn.hidden = true;
+    var db = $("#del-product"); if (db) { db.hidden = !(p && p.id); db.removeAttribute("data-armed"); db.textContent = "حذف المنتج"; }
     var fm = $("#product-form"); if (fm) fm.hidden = false;
     $("#f-id").value = p ? p.id : "";
     $("#f-name").value = p ? p.name : "";
@@ -909,6 +910,35 @@
   });
 
   $("#reset-btn").addEventListener("click", resetForm);
+
+  /* حذف منتج — بخطوتين، مفيش نافذة تأكيد بتوقف الصفحه */
+  var delBtn = $("#del-product");
+  if (delBtn) delBtn.addEventListener("click", function () {
+    var id = $("#f-id").value;
+    if (!id) return;
+    if (delBtn.getAttribute("data-armed") !== "1") {
+      delBtn.setAttribute("data-armed", "1");
+      delBtn.textContent = "متأكد؟ دوس تاني";
+      setTimeout(function () { if (delBtn.getAttribute("data-armed") === "1") { delBtn.removeAttribute("data-armed"); delBtn.textContent = "حذف المنتج"; } }, 4000);
+      return;
+    }
+    delBtn.disabled = true;
+    sb("/rest/v1/products?id=eq." + encodeURIComponent(id), { method: "DELETE", headers: { "Prefer": "return=minimal" } })
+      .then(function () {
+        STATE.products = STATE.products.filter(function (x) { return x.id !== id; });
+        renderProducts(); renderStats();
+        savedToast("المنتج اتحذف");
+        goProducts();
+        delBtn.disabled = false;
+        delBtn.removeAttribute("data-armed");
+        delBtn.textContent = "حذف المنتج";
+      })
+      .catch(function (err) {
+        delBtn.disabled = false;
+        if (err && err.status === 401) return sessionLost();
+        note("المنتج ماتحذفش — جرّب تاني.");
+      });
+  });
 
   $("#product-form").addEventListener("submit", function (e) {
     e.preventDefault();
