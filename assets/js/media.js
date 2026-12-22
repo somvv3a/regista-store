@@ -131,24 +131,6 @@
     }
   }
 
-  /* ---------- ٥) الكروت بتقلب صورها لوحدها: بس اللي على الشاشة، وبتمهل ---------- */
-  var beat = 0;
-  setInterval(function () {
-    if (document.hidden) return;
-    beat++;
-    var list = document.querySelectorAll(".card-media.in-view");
-    for (var i = 0; i < list.length; i++) {
-      var m = list[i];
-      if (m.classList.contains("hover") || m.classList.contains("touch")) continue;
-      if ((beat + i) % 4 !== 0) continue;
-      var fr = m.querySelectorAll(".card-frame");
-      if (fr.length < 2) continue;
-      var cur = 0;
-      for (var k = 0; k < fr.length; k++) if (fr[k].classList.contains("on")) cur = k;
-      fr[cur].classList.remove("on");
-      fr[(cur + 1) % fr.length].classList.add("on");
-    }
-  }, 1000);
 
   function run() { fade(); peek(); parallax(); hoverFx(); bands(); }
   run();
