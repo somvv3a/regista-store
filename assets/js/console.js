@@ -404,7 +404,9 @@
       t.classList.add("active");
       $$(".c-panel").forEach(function (p) { p.hidden = true; });
       $("#tab-" + t.getAttribute("data-tab")).hidden = false;
-      if (t.getAttribute("data-tab") === "add") resetForm();
+      var con = document.getElementById("console");
+      if (con) con.classList.toggle("form-open", t.getAttribute("data-tab") === "add");
+      if (t.getAttribute("data-tab") === "add") { resetForm(); showForm(false); pushFormHistory(); }
       if (t.getAttribute("data-tab") === "orders") loadOrders();
       if (t.getAttribute("data-tab") === "account") openAccount();
       if (t.getAttribute("data-tab") === "sizes") loadSizes();
@@ -673,7 +675,11 @@
       $$('.c-tab[data-tab="add"]')[0].classList.add("active");
       $$(".c-panel").forEach(function (x) { x.hidden = true; });
       $("#tab-add").hidden = false;
+      var con2 = document.getElementById("console");
+      if (con2) con2.classList.add("form-open");
       fillForm(p4);
+      showForm(false);
+      pushFormHistory();
     }
   });
 
@@ -750,6 +756,8 @@
   var photoData = "";
 
   function fillForm(p) {
+    var dn = $("#form-done"); if (dn) dn.hidden = true;
+    var fm = $("#product-form"); if (fm) fm.hidden = false;
     $("#f-id").value = p ? p.id : "";
     $("#f-name").value = p ? p.name : "";
     $("#f-cat").value = p ? p.cat : (CATS[0] || {}).id;
@@ -771,6 +779,35 @@
   }
 
   function resetForm() { fillForm(null); }
+
+  /* ---------- الفورم: عنوانه، زر الرجوع، ورسالة بعد الحفظ ---------- */
+  function showForm(isDone, title) {
+    var form = $("#product-form"), done = $("#form-done"), head = $("#form-title");
+    if (form) form.hidden = !!isDone;
+    if (done) done.hidden = !isDone;
+    if (head) head.textContent = title || (isDone ? "تم الحفظ" : ($("#f-id") && $("#f-id").value ? "تعديل منتج" : "منتج جديد"));
+    if (!isDone && $("#f-id")) {
+      var h = $("#form-title");
+      if (h) h.textContent = $("#f-id").value ? "تعديل منتج" : "منتج جديد";
+    }
+  }
+  function goProducts() {
+    var t = document.querySelector('.c-tab[data-tab="products"]');
+    if (t) t.click();
+  }
+  function pushFormHistory() {
+    try { if (!history.state || history.state.panel !== "add") history.pushState({ panel: "add" }, "", location.pathname + location.search + "#add"); } catch (e) {}
+  }
+  var backBtn = $("#form-back");
+  if (backBtn) backBtn.addEventListener("click", goProducts);
+  var doneBack = $("#done-back");
+  if (doneBack) doneBack.addEventListener("click", goProducts);
+  var doneAgain = $("#done-again");
+  if (doneAgain) doneAgain.addEventListener("click", function () { resetForm(); showForm(false); });
+  window.addEventListener("popstate", function () {
+    var p = document.getElementById("tab-add");
+    if (p && !p.hidden) goProducts();
+  });
 
   function showPreview(src) {
     var box = $("#photo-preview");
@@ -873,9 +910,11 @@
       var i = STATE.products.findIndex(function (x) { return x.id === saved.id; });
       if (i >= 0) STATE.products[i] = saved; else STATE.products.unshift(saved);
       renderProducts(); renderStats();
-      note("اتحفظ ✓");
-      resetForm();
-      setTimeout(function () { note(""); }, 2500);
+      var doneTitle = $("#form-done-title");
+      if (doneTitle) doneTitle.textContent = isNew ? "المنتج اتحفظ ✓" : "التعديل اتحفظ ✓";
+      showForm(true, "تم الحفظ");
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+      savedToast(isNew ? "المنتج اتحفظ ✓" : "التعديل اتحفظ ✓");
       btn.disabled = false;
     }).catch(function (err) {
       if (err && err.status === 401) return sessionLost();

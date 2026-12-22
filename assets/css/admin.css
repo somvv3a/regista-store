@@ -552,3 +552,46 @@ html:not([data-theme="dark"]) body.console .c-chip.on{background:var(--red);bord
 html:not([data-theme="dark"]) body.console .c-chip.on b{color:#fff}
 /* رسالة التنبيه والحالة الفاضيه: صندوق بحد */
 html:not([data-theme="dark"]) body.console .empty{border:1px solid var(--edge);background:var(--surface-2)}
+
+/* ============================================================
+   فورم المنتج: عنوان لوحده، زر رجوع، وحالة «اتحفظ» فيها طريق للرجوع
+   ============================================================ */
+.c-formhead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.c-formhead h2{margin:0;font-size:17px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+.back-btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;font-size:13px;font-weight:700;
+  border-radius:999px;border:1.5px solid var(--line-2);background:#fff;color:#242424;cursor:pointer;font-family:inherit}
+.back-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back-btn:hover{background:#f5f5f7;border-color:#a8a8b0}
+#console.form-open .c-tabs{display:none}
+#console.form-open .c-formhead{position:sticky;top:var(--c-top-h,57px);z-index:25;background:var(--paper);padding:8px 0;margin:-4px 0 6px}
+html[data-theme="dark"] .c-formhead h2{color:#f1f2f6}
+html[data-theme="dark"] .back-btn{background:#1b1c21;border-color:#3d3e46;color:#e8e9ef}
+html[data-theme="dark"] .back-btn:hover{background:#23242a;border-color:#565863}
+html[data-theme="dark"] #console.form-open .c-formhead{background:#0e0f11}
+
+/* كل حقول الفورم تتبع الثيم — مفيش حقل بيسيب لون المتصفح الافتراضي */
+.c-form input:not([type="checkbox"]):not([type="file"]),
+.c-form select,.c-form textarea{background:#fff;color:#242424;border:1.5px solid #c4c4ce;min-height:48px}
+.c-form input:not([type="checkbox"]):not([type="file"]):focus,
+.c-form select:focus,.c-form textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(221,51,51,.13)}
+.c-form .field>label{font-size:13.5px;font-weight:600;color:#4a4a52;line-height:1.55}
+.c-form input[type="file"]{background:#f6f6f8;border:1.5px dashed #c4c4ce;color:#242424;min-height:46px}
+html[data-theme="dark"] .c-form input:not([type="checkbox"]):not([type="file"]),
+html[data-theme="dark"] .c-form select,
+html[data-theme="dark"] .c-form textarea{background:#0c0d0f;color:#eceef3;border-color:#3b3d45}
+html[data-theme="dark"] .c-form .field>label{color:#b7b8c0}
+html[data-theme="dark"] .c-form input[type="file"]{background:#151619;border-color:#3b3d45;color:#c9cad1}
+
+/* حالة ما بعد الحفظ */
+.form-done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+  background:#fff;border:1px solid #e2e2e8;border-radius:12px;padding:26px 18px;margin:0 0 12px}
+.form-done .done-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:999px;background:#eefaf3;border:1px solid #bfe7d2;color:#0f6c40;font-size:22px;font-weight:700}
+.form-done b{font-size:16px;color:#111}
+.form-done p{margin:0;font-size:13px;color:#5c5c5c}
+.form-done-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px;width:100%}
+.form-done-actions .btn{min-height:48px;flex:1 1 150px}
+html[data-theme="dark"] .form-done{background:#151619;border-color:#2c2d33}
+html[data-theme="dark"] .form-done .done-ic{background:#12251b;border-color:#2f6a48;color:#8fe8b4}
+html[data-theme="dark"] .form-done b{color:#f1f2f6}
+html[data-theme="dark"] .form-done p{color:#b7b8c0}
+#console.form-open .c-stats,#console.form-open .c-pagehead{display:none}

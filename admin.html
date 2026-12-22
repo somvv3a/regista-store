@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/admin.css?v=33">
+<link rel="stylesheet" href="/assets/css/admin.css?v=35">
 <link rel="icon" href="/assets/img/favicon-v2.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192-v2.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/img/icon-512-v2.png">
@@ -88,24 +88,37 @@
     </section>
 
     <section id="tab-add" class="c-panel" hidden>
+      <div class="c-formhead">
+        <button class="mini back-btn" id="form-back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></button>
+        <h2 id="form-title">منتج جديد</h2>
+      </div>
+      <div class="form-done" id="form-done" hidden>
+        <span class="done-ic" aria-hidden="true">✓</span>
+        <b id="form-done-title">المنتج اتحفظ</b>
+        <p>تقدر ترجع للمنتجات، أو تضيف منتج تاني.</p>
+        <div class="form-done-actions">
+          <button class="btn btn-primary" type="button" id="done-back">رجوع للمنتجات</button>
+          <button class="btn btn-ghost" type="button" id="done-again">ضيف منتج تاني</button>
+        </div>
+      </div>
       <form id="product-form" class="c-form">
         <input type="hidden" id="f-id">
-        <div class="field"><label>اسم المنتج *</label><input id="f-name" required placeholder="مثال: تراك إسبانيا أبيض"></div>
+        <div class="field"><label>اسم المنتج *</label><input id="f-name" type="text" required placeholder="مثال: تراك إسبانيا أبيض"></div>
         <div class="two">
           <div class="field"><label>القسم</label><select id="f-cat"></select></div>
-          <div class="field"><label>السعر (ج.م) — سيبه فاضي لو على واتساب</label><input id="f-price" inputmode="numeric"></div>
+          <div class="field"><label>السعر (ج.م) — سيبه فاضي لو على واتساب</label><input id="f-price" type="text" inputmode="numeric"></div>
         </div>
         <div class="two">
-          <div class="field"><label>السعر قبل الخصم (يحط المنتج في «عروض وخصومات»)</label><input id="f-old" inputmode="numeric" placeholder="مثال: 550 — سيبه فاضي لو مفيش خصم"></div>
-          <div class="field"><label>شارة (جديد / عرض)</label><input id="f-badge" placeholder="عرض"></div>
+          <div class="field"><label>السعر قبل الخصم (يحط المنتج في «عروض وخصومات»)</label><input id="f-old" type="text" inputmode="numeric" placeholder="مثال: 550 — سيبه فاضي لو مفيش خصم"></div>
+          <div class="field"><label>شارة (جديد / عرض)</label><input id="f-badge" type="text" placeholder="عرض"></div>
         </div>
         <small class="c-hint">لو كتبت «السعر قبل الخصم» أكبر من السعر، المنتج يظهر في قسم «عروض وخصومات» في الرئيسية بالسعر القديم مشطوب وشارة الخصم والنسبة. لو مسحت الرقم، المنتج يخرج من القسم.</small>
         <div class="two">
-          <div class="field"><label>المقاسات (بينهم مسافة)</label><input id="f-sizes" placeholder="M L XL 2XL"></div>
-          <div class="field"><label>الألوان (بينهم فاصلة)</label><input id="f-colors" placeholder="أسود، أبيض، أحمر"></div>
+          <div class="field"><label>المقاسات (بينهم مسافة)</label><input id="f-sizes" type="text" placeholder="M L XL 2XL"></div>
+          <div class="field"><label>الألوان (بينهم فاصلة)</label><input id="f-colors" type="text" placeholder="أسود، أبيض، أحمر"></div>
         </div>
         <small class="c-hint">أي خانة من المقاسات أو الألوان تسيبها فاضية، صفحة المنتج بتقول للزبون «اسأل على واتساب» — مش بنكتب مقاسات أو ألوان من عندنا.</small>
-        <div class="field"><label>الخامة / التفاصيل</label><input id="f-details" placeholder="قطن مستورد — يلبس لحد 100 كيلو"></div>
+        <div class="field"><label>الخامة / التفاصيل</label><input id="f-details" type="text" placeholder="قطن مستورد — يلبس لحد 100 كيلو"></div>
         <div class="field"><label>وصف المنتج — كل نقطة في سطر</label><textarea id="f-desc" rows="6" placeholder="• التصميم والألوان&#10;• الشعارات والراعي&#10;• رقم اللاعب أو اسمه لو موجود&#10;• المقاسات المتاحة"></textarea><small class="c-hint">الوصف بيظهر في صفحة المنتج تحت الاسم وفوق زراير الطلب، وكل سطر بيطلع نقطة لوحده.</small></div>
         <div class="field">
           <label>صور المنتج — أول صورة هي الأساسية</label>
@@ -113,7 +126,7 @@
           <small class="c-hint">تقدر تختار أكتر من صورة مرة واحدة — كلهم بيتصغروا ويتحفظوا مع المنتج.</small>
           <div id="photo-preview" class="photo-preview" hidden><img alt="معاينة"><button type="button" class="mini" id="photo-clear">شيل الصورة الأساسية</button></div>
           <div id="extra-previews" class="photo-grid"></div>
-          <input id="f-image-url" placeholder="أو رابط صورة (اختياري)">
+          <input id="f-image-url" type="text" placeholder="أو رابط صورة (اختياري)">
         </div>
         <label class="c-check"><input type="checkbox" id="f-featured"> منتج مميز في الرئيسية</label>
         <label class="c-check"><input type="checkbox" id="f-instock" checked> متوفر في المحل</label>
@@ -189,7 +202,7 @@
 </div>
 
 <script src="/assets/js/i18n.js?v=8"></script>
-<script src="/assets/js/console.js?v=22"></script>
+<script src="/assets/js/console.js?v=24"></script>
 <script src="assets/js/theme.js?v=2"></script>
 <script>
 /* ارتفاع الشريط العلوي بيتقاس فعليًا، عشان التابات الثابتة متغطيش المحتوى */
