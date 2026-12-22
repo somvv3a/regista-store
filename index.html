@@ -127,7 +127,7 @@
  ]
 }
 </script>
-<script>(function(){try{var t=localStorage.getItem("regista_theme");if(!t){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<script>(function(){try{if(localStorage.getItem("regista_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/css/theme-dark.css?v=1">
 </head>
 <body data-page="home">
@@ -391,6 +391,6 @@
 <script src="assets/js/app.js?v=21"></script>
 <script src="assets/js/motion.js?v=1"></script>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
-<script src="assets/js/theme.js?v=1"></script>
+<script src="assets/js/theme.js?v=2"></script>
 </body>
 </html>

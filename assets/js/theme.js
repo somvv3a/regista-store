@@ -1,4 +1,4 @@
-/* تبديل الوضع الفاتح/الداكن — الاختيار محفوظ، وأول زيارة بتتبع إعداد الجهاز. */
+/* تبديل الوضع الفاتح/الداكن — الفاتح هو الافتراضي، والاختيار محفوظ بعد كده. */
 (function () {
   "use strict";
   var KEY = "regista_theme";
@@ -6,9 +6,6 @@
 
   function stored() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
-  }
-  function systemDark() {
-    try { return window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) { return false; }
   }
   function apply(mode, save) {
     if (mode === "dark") html.setAttribute("data-theme", "dark");
@@ -24,9 +21,8 @@
   }
   function current() { return html.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
 
-  /* أول زيارة: إعداد الجهاز */
-  if (!stored()) apply(systemDark() ? "dark" : "light", false);
-  else apply(stored(), false);
+  /* الفاتح هو الافتراضي دايمًا، والداكن بس لما العميل يختاره بنفسه */
+  apply(stored() === "dark" ? "dark" : "light", false);
 
   function wire() {
     var btns = document.querySelectorAll(".theme-toggle");
@@ -43,10 +39,4 @@
   else wire();
   window.addEventListener("pageshow", wire);
 
-  /* لو المستخدم لسه ما اختارش بنفسه، نتبع تغيير إعداد الجهاز */
-  try {
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
-      if (!stored()) apply(e.matches ? "dark" : "light", false);
-    });
-  } catch (e) {}
 })();
