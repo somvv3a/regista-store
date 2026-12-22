@@ -73,3 +73,28 @@ body[data-page="home"] #home-featured.row > .card{flex:0 0 auto;width:min(46vw,2
   animation:bandRun 11s linear infinite;will-change:transform;
 }
 @keyframes bandRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}
+
+/* ---------- لودينج سينمائي لصورة المنتج: علامة R وخط تقدم، من غير ما الحجم يتنطط ---------- */
+.pd-skel{
+  position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background:linear-gradient(180deg,#fbfbfb,#f1f1f1);overflow:hidden;
+  transition:opacity .45s ease,visibility .45s ease;
+}
+.pd-skel::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 22%,rgba(255,255,255,.9) 50%,transparent 78%);
+  transform:translateX(-100%);animation:pdShine 2.1s ease-in-out infinite;
+}
+.pd-skel-mark{font:700 clamp(34px,9vw,46px)/1 "Segoe UI",system-ui,Arial,sans-serif;color:#141414;letter-spacing:-1px}
+.pd-skel-mark i{color:#dd3333;font-style:normal}
+.pd-skel-line{position:relative;width:118px;height:2px;border-radius:2px;background:rgba(17,17,17,.10);overflow:hidden}
+.pd-skel-line span{position:absolute;top:0;bottom:0;left:0;width:42%;border-radius:2px;background:#dd3333;animation:pdLine 1.5s cubic-bezier(.5,0,.5,1) infinite}
+.gallery-main.img-ready .pd-skel{opacity:0;visibility:hidden}
+#pd-main{opacity:0;transition:opacity .5s ease}
+.gallery-main.img-ready #pd-main{opacity:1}
+@keyframes pdShine{0%{transform:translateX(-100%)}58%,100%{transform:translateX(100%)}}
+@keyframes pdLine{0%{left:-42%}62%,100%{left:100%}}
+@media (prefers-reduced-motion: reduce){
+  .pd-skel::after,.pd-skel-line span{animation:none}
+  #pd-main{transition:none}
+}

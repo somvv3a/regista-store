@@ -556,6 +556,11 @@
       else { main.removeAttribute("srcset"); main.removeAttribute("sizes"); }
       var bl = el(".gallery-main .pd-blur");
       if (bl) { var b2 = imgBlur(src); if (b2) bl.src = b2; }
+      /* الشكل بيتشال أول ما الصورة الحقيقية توصل، حتى لو مفيش طبقة بلور */
+      var gm0 = el(".gallery-main");
+      var ready = function () { if (gm0) gm0.classList.add("img-ready"); };
+      if (main.complete && main.naturalWidth) ready();
+      else { main.addEventListener("load", ready, { once: true }); main.addEventListener("error", ready, { once: true }); }
     }
     var hasImg = p.images && p.images.length;
     if (main && hasImg) {

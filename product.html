@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon-v2.png">
 <script>(function(){try{if(localStorage.getItem("regista_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/css/theme-dark.css?v=1">
-<link rel="stylesheet" href="assets/css/media.css?v=7">
+<link rel="stylesheet" href="assets/css/media.css?v=8">
 </head>
 <body data-page="product">
 </div>
@@ -97,7 +97,13 @@
   <div class="crumbs"><a href="index.html">الرئيسية</a> / <a href="shop.html">المتجر</a> / <span id="pd-cat">—</span></div>
   <div class="pd">
     <div>
-      <div class="gallery-main"><img id="pd-main" src="assets/img/cover-900.jpg" alt=""></div>
+      <div class="gallery-main">
+        <div class="pd-skel" aria-hidden="true">
+          <span class="pd-skel-mark">R<i>.</i></span>
+          <span class="pd-skel-line"><span></span></span>
+        </div>
+        <img id="pd-main" alt="">
+      </div>
       <div class="gallery-thumbs" id="pd-thumbs"></div>
     </div>
     <div class="pd-info">
@@ -168,7 +174,7 @@
   <a class="btn btn-wa" href="https://wa.me/201025534429" data-store="wa" target="_blank" rel="noopener noreferrer">واتساب</a>
 </div>
 <script src="assets/js/i18n.js?v=9"></script>
-<script src="assets/js/app.js?v=34"></script>
+<script src="assets/js/app.js?v=35"></script>
 <script src="assets/js/motion.js?v=1"></script>
 <script src="assets/js/chat.js?v=1"></script>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
