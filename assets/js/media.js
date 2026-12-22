@@ -4,20 +4,31 @@
   "use strict";
 
   /* ---------- ١) البلور يختفي لما الصورة الحقيقية توصل ---------- */
+  /* بنسجّل الصور في WeakSet بدل ما نحط attribute، لأن صف الرئيسية بيتنسخ
+     والنسخة الجديدة بترث أي attribute — وده كان بيسيب البلور فوق الصورة. */
+  var wired = typeof WeakSet === "function" ? new WeakSet() : null;
   function fade() {
     var imgs = document.querySelectorAll(".card-frame.on, #pd-main");
     for (var i = 0; i < imgs.length; i++) {
       var im = imgs[i];
-      if (im.getAttribute("data-fade") === "1") continue;
-      im.setAttribute("data-fade", "1");
+      if (wired) { if (wired.has(im)) continue; wired.add(im); }
       var box = im.closest(".card-media, .gallery-main");
-      if (!box || !box.querySelector(".img-blur")) continue;
+      if (!box || box.classList.contains("img-ready")) continue;
+      if (!box.querySelector(".img-blur")) continue;
       (function (b, el) {
         var done = function () { b.classList.add("img-ready"); };
         if (el.complete && el.naturalWidth) { done(); return; }
         el.addEventListener("load", done, { once: true });
         el.addEventListener("error", done, { once: true });
       })(box, im);
+    }
+    /* شبكة أمان: أي صورة خلصت تحميل ومعاها بلور لسه ظاهر، نشيله */
+    var boxes = document.querySelectorAll(".card-media, .gallery-main");
+    for (var j = 0; j < boxes.length; j++) {
+      var bx = boxes[j];
+      if (bx.classList.contains("img-ready")) continue;
+      var sharp = bx.querySelector(".card-frame.on, #pd-main");
+      if (sharp && sharp.complete && sharp.naturalWidth) bx.classList.add("img-ready");
     }
   }
 
