@@ -519,3 +519,36 @@ html[data-theme="dark"] .c-stats .stat{background:#151619;border-color:#2a2b31}
 html[data-theme="dark"] .c-sort-label{color:#b7b8c0}
 html[data-theme="dark"] .c-sort .mini{background:#1b1c21;border-color:#3d3e46;color:#e8e9ef}
 html[data-theme="dark"] .c-sort .mini.is-on{background:#dd3333;border-color:#dd3333;color:#fff}
+
+/* ============================================================
+   الوضع الفاتح: نفس الاحتواء اللي في الغامق، بألوان تبان على الأبيض
+   (الصفحة بيضا والزراير كانت بيضا، فكانت بتقرا كلام حر مش صناديق)
+   ============================================================ */
+html:not([data-theme="dark"]) body.console{--edge:#d7d7de;--edge-2:#c4c4ce;--surface-2:#f6f6f8}
+/* الشريط العلوي: كل زرار صندوق بحد باين */
+html:not([data-theme="dark"]) body.console .c-top{border-bottom:1px solid var(--edge)}
+html:not([data-theme="dark"]) body.console .c-top-actions .mini,
+html:not([data-theme="dark"]) body.console .c-top-actions .theme-toggle{
+  border:1px solid var(--edge);background:#fff;box-shadow:0 1px 1px rgba(18,18,22,.06)}
+html:not([data-theme="dark"]) body.console .c-top-actions .mini:hover{border-color:var(--edge-2);background:#f7f7f9}
+html:not([data-theme="dark"]) body.console .c-top-actions .add-btn{border-color:var(--red);background:var(--red);color:#fff;box-shadow:0 2px 6px -3px rgba(221,51,51,.55)}
+/* شريط الأرقام: بلاطة ليها سطح وحد */
+html:not([data-theme="dark"]) body.console .c-stats .stat{background:var(--surface-2);border:1px solid var(--edge)}
+/* الترتيب: حقل حوالين التلات اختيارات */
+html:not([data-theme="dark"]) body.console .c-sort{background:var(--surface-2);border:1px solid var(--edge);border-radius:999px;padding:3px 8px;gap:5px}
+html:not([data-theme="dark"]) body.console .c-sort .mini{border:1px solid var(--edge);background:#fff;box-shadow:none}
+html:not([data-theme="dark"]) body.console .c-sort .mini.is-on{border-color:var(--red);background:var(--red);color:#fff}
+/* البحث: حد باين مش شعرة */
+html:not([data-theme="dark"]) body.console .c-search input{border:1px solid var(--edge-2);background:#fff;box-shadow:inset 0 1px 2px rgba(18,18,22,.05)}
+html:not([data-theme="dark"]) body.console .c-search input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(221,51,51,.12)}
+/* التابات والشرايط: فصل واضح عن اللي تحتها */
+html:not([data-theme="dark"]) body.console .c-tabs{border-bottom:1px solid var(--edge);margin-bottom:12px}
+html:not([data-theme="dark"]) body.console .c-tab{border:1px solid var(--edge);border-bottom:0;background:#fff}
+html:not([data-theme="dark"]) body.console .c-tab.active{background:var(--red);border-color:var(--red);color:#fff}
+html:not([data-theme="dark"]) body.console .c-chips{border-bottom:1px solid #ececf1;padding-bottom:10px;margin-bottom:10px}
+html:not([data-theme="dark"]) body.console .c-chip{border:1px solid var(--edge);background:#fff}
+html:not([data-theme="dark"]) body.console .c-chip b{color:#4a4a52}
+html:not([data-theme="dark"]) body.console .c-chip.on{background:var(--red);border-color:var(--red);color:#fff}
+html:not([data-theme="dark"]) body.console .c-chip.on b{color:#fff}
+/* رسالة التنبيه والحالة الفاضيه: صندوق بحد */
+html:not([data-theme="dark"]) body.console .empty{border:1px solid var(--edge);background:var(--surface-2)}
