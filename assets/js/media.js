@@ -159,19 +159,20 @@
       host.scrollLeft = sl - (e.clientX - sx);
     });
     window.addEventListener("pointerup", function () { dragging = false; paused = Date.now() + 1800; });
-    var acc = 0;
-    function frame() {
-      requestAnimationFrame(frame);
+    /* خطوة كل ٥ ثواني: يوقف على المنتج عشان يتقري، وبعدها يتحرك للي بعده */
+    function step() {
       if (document.hidden || !inView || dragging || off() || Date.now() < paused) return;
-      acc += 0.42;
-      if (acc < 1) return;
-      var step = Math.floor(acc); acc -= step;
-      host.scrollLeft += (rtl ? -1 : 1) * step;
+      var card = host.querySelector(".card");
+      var w = (card ? card.getBoundingClientRect().width : 200) + 14;
       var half = host.scrollWidth / 2;
-      if (rtl) { if (host.scrollLeft <= -half + 1) host.scrollLeft += half; }
-      else { if (host.scrollLeft >= half - 1) host.scrollLeft -= half; }
+      if (rtl && host.scrollLeft <= -half + 2) host.scrollLeft += half;
+      if (!rtl && host.scrollLeft >= half - 2) host.scrollLeft -= half;
+      var target = host.scrollLeft + (rtl ? -w : w);
+      try { host.scrollTo({ left: target, behavior: "smooth" }); }
+      catch (e) { host.scrollLeft = target; }
     }
-    requestAnimationFrame(frame);
+    setInterval(step, 5000);
+    setTimeout(step, 2500);
   }
 
   /* ---------- ٧) زرار إيقاف الحركة ---------- */
