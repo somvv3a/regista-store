@@ -28,29 +28,19 @@
 .gallery-main.zoomed .gpar{--py:0px}
 
 
-/* ---------- الشريط اللي بيتحرك على صورة كل منتج ---------- */
+/* ---------- شريط تفاصيل المنتج على الصورة: كله جوه الكارت، سطرين بالكتير ---------- */
 .card-media .card-band{
-  position:absolute;inset-inline:0;bottom:0;height:46px;
-  padding-top:20px;overflow:hidden;pointer-events:none;z-index:4;
-  /* الحافة بتتلاشى بدل ما تقطع الحبة في نصها */
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
-  mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
-  background:linear-gradient(to top,rgba(12,12,12,.72),rgba(12,12,12,.34) 55%,rgba(12,12,12,0));
+  position:absolute;inset-inline:0;bottom:0;
+  display:flex;flex-wrap:wrap;gap:4px;align-content:flex-end;
+  padding:8px 7px 7px;overflow:hidden;pointer-events:none;z-index:4;
+  background:linear-gradient(to top,rgba(12,12,12,.74),rgba(12,12,12,.32) 62%,rgba(12,12,12,0));
   transition:opacity .35s ease;
 }
-.card-media .card-band-track{
-  display:flex;width:max-content;
-  animation:bandMarquee 24s linear infinite;
-  animation-play-state:paused;will-change:transform;
-}
-.card-media.in-view .card-band-track{animation-play-state:running}
-.band-set{display:flex;flex:0 0 auto}
 .band-tag{
-  flex:0 0 auto;margin:0 4px;padding:3px 10px;border-radius:999px;
-  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);
-  color:#fff;font-size:11.5px;line-height:1.45;font-weight:500;white-space:nowrap;
+  flex:0 0 auto;padding:2px 9px;border-radius:999px;
+  background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.24);
+  color:#fff;font-size:11px;line-height:1.5;font-weight:500;white-space:nowrap;
 }
-@keyframes bandMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .card-media.hover .card-band{opacity:0}
 
 /* ---------- صف المنتجات اللي بيتحرك لوحده في الرئيسية ---------- */
@@ -78,5 +68,4 @@ footer .motion-toggle.is-off i{background:#767676}
 html.motion-off *,html.motion-off *::before,html.motion-off *::after{
   animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;
 }
-html.motion-off .card-media .card-band-track{animation:none!important;transform:none!important}
 html.motion-off .gpar{transform:none!important}

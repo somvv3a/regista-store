@@ -263,8 +263,7 @@
   function bandHTML(p) {
     var tags = bandTags(p).map(function (t) { return '<span class="band-tag">' + esc(t) + "</span>"; }).join("");
     if (!tags) return "";
-    return '<div class="card-band" aria-hidden="true"><div class="card-band-track">' +
-      '<span class="band-set">' + tags + '</span><span class="band-set">' + tags + "</span></div></div>";
+    return '<div class="card-band" aria-hidden="true">' + tags + "</div>";
   }
   function cardHTML(p) {
     var off = p.old && p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
