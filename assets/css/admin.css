@@ -409,3 +409,102 @@ html[data-theme="dark"] .p-card .p-actions .edit-btn:hover{background:#22232a;bo
 .saved-toast.show{opacity:1;transform:translate(-50%,0)}
 html[data-theme="dark"] .c-totals span{background:#151619;border-color:#2a2b31;color:#b7b8c0}
 html[data-theme="dark"] .c-totals b{color:#f0f1f5}
+
+/* ============================================================
+   كارت المنتج: صندوق ثابت — كل صف في نفس مكانه في كل كارت
+   (الصورة بمقاس واحد، الاسم سطرين بالكتير، السعر والزراير على خط واحد)
+   ============================================================ */
+.c-list{align-items:stretch}
+.p-card{
+  position:relative;background:#fff;border:1px solid #e2e2e8;border-radius:12px;
+  box-shadow:0 1px 2px rgba(20,20,25,.05);
+}
+.p-card-media{aspect-ratio:4/5;background:#ececec;border-bottom:1px solid #ededf1}
+.p-card-media img{padding:4%}
+.p-card-body{padding:10px 10px 12px;gap:6px}
+.p-card-cat{line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-card-body h4{
+  min-height:2.9em;max-height:2.9em;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  word-break:break-word;
+}
+.p-card-flags{min-height:20px;flex-wrap:nowrap;overflow:hidden;align-items:center}
+.p-card .p-price{
+  height:44px;min-height:44px;padding:0 8px;
+  display:flex;align-items:center;justify-content:center;
+  white-space:nowrap;overflow:hidden;
+}
+.p-card-pills{height:21px;min-height:21px;flex-wrap:nowrap;overflow:hidden}
+.p-card .p-actions{margin-top:auto;height:44px;min-height:44px}
+.p-card .p-actions .mini{height:44px;min-height:44px;padding:0 6px}
+
+html[data-theme="dark"] .p-card{background:#151619;border-color:#2c2d33;box-shadow:0 1px 2px rgba(0,0,0,.5)}
+html[data-theme="dark"] .p-card-media{border-bottom-color:#26272c}
+
+/* صف الشرايط في الكارت بارتفاع ثابت — الشريط لو كبر بيزق السعر لتحت */
+.p-card-flags{height:22px;min-height:22px;align-items:center}
+.p-card .stock-pill{font-size:10px;line-height:16px;padding:0 7px;height:18px;display:inline-flex;align-items:center}
+
+/* ---------- شريط اللوحة على الموبايل: سطر واحد، مفيش كلمة بتتكسر ---------- */
+.c-top-actions{flex-wrap:nowrap}
+.c-top-actions .mini,.c-top-actions .theme-toggle{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.c-brand b{white-space:nowrap}
+.add-short,.sl-short{display:none}
+@media(max-width:600px){
+  .c-top{padding:9px 12px;gap:8px}
+  .c-top-actions{gap:5px}
+  .c-top-actions .mini{min-height:36px;padding:0 9px;font-size:12px}
+  .c-top-actions .add-btn{padding:0 11px;font-size:12.5px}
+  .add-long,.sl-long{display:none}
+  .add-short,.sl-short{display:inline}
+  .c-brand b{font-size:12.5px}
+  .c-brand small{font-size:10px}
+  .c-brand .brand-mark{width:30px;height:30px}
+}
+
+/* ---------- شبكة الكارت: صفوف ثابتة، الشرايط جنب القسم مش سطر لوحده ---------- */
+.p-card-body{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto 1fr;gap:6px 5px}
+.p-card-cat{grid-column:1;grid-row:1}
+.p-card-flags{grid-column:2;grid-row:1;justify-self:end;height:auto;min-height:0;max-height:20px}
+.p-card-body h4{grid-column:1/-1;grid-row:2}
+.p-card .p-price,.p-card .p-price-edit{grid-column:1/-1;grid-row:3}
+.p-card-pills{grid-column:1/-1;grid-row:4}
+.p-card .p-actions{grid-column:1/-1;grid-row:5;align-self:end;margin-top:0}
+.p-card .p-pill{white-space:nowrap}
+.p-card .p-price-edit{height:44px;align-items:center}
+.p-card .p-price-edit input{height:44px;min-height:44px}
+.p-card .p-price-edit .mini{height:44px;min-height:44px;flex:0 0 auto;min-width:70px}
+
+/* ---------- عنوان الصفحه تحت الشريط، والشريط سطر واحد ---------- */
+.c-pagehead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.c-pagehead h1{margin:0;font-size:19px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em;line-height:1.3}
+.c-pagehead span{font-size:12px;font-weight:600;color:var(--muted)}
+html[data-theme="dark"] .c-pagehead h1{color:#f1f2f6}
+html[data-theme="dark"] .c-pagehead span{color:#b7b8c0}
+@media(max-width:600px){.c-pagehead h1{font-size:17px}.c-pagehead{margin:0 0 10px}}
+.c-brand .brand-mark{width:36px;height:36px}
+
+/* ---------- منتج من غير صورة: مكان واضح وزرار يوديك للإضافة ---------- */
+.p-card-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  width:100%;height:100%;background:#f6f6f7;color:var(--muted);opacity:1}
+.p-card-ph .ph-ic{width:30px;height:30px;fill:none;stroke:#c3c3cb;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.p-card-ph em{font-style:normal;font-size:11.5px;font-weight:600;color:#6b6b73}
+.p-card-ph .ph-add{min-height:34px;padding:0 12px;font-size:12px;font-weight:700;border-radius:8px;
+  border:1.5px solid #cfcfd6;background:#fff;color:#242424}
+.p-card-ph .ph-add:hover{background:#f2f2f4;border-color:#a8a8b0}
+html[data-theme="dark"] .p-card-ph{background:#111214}
+html[data-theme="dark"] .p-card-ph .ph-ic{stroke:#4a4b55}
+html[data-theme="dark"] .p-card-ph em{color:#b7b8c0}
+html[data-theme="dark"] .p-card-ph .ph-add{background:#1b1c21;border-color:#3d3e46;color:#e8e9ef}
+
+/* ---------- شريط الأرقام: صف صغير مضغوط بدل ٤ صناديق كبار ---------- */
+.c-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.c-stats .stat{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.c-stats .stat small{display:block;font-size:10.5px;line-height:1.4;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-stats .stat b{font-size:16px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+@media(min-width:700px){.c-stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}}
+html[data-theme="dark"] .c-stats .stat{background:#151619;border-color:#2a2b31}
+.c-top-actions .lang-btn{order:9}
+.c-top-actions .add-btn{order:-1}
+/* الشرايط في الكارت: اتنين بالكتير، ولو زاد حرف بيتلاشى بدل ما يتقطع */
+.p-card-pills{mask-image:linear-gradient(to left,#000 82%,transparent);-webkit-mask-image:linear-gradient(to left,#000 82%,transparent)}
