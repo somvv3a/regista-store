@@ -508,25 +508,6 @@
   /* نفس شرط المتجر: المنتج من غير صورة مش بيتعرض للزبون */
   function hasImage(p) { return !!(p && p.images && p.images.length); }
   function storeProducts() { return STATE.products.filter(hasImage); }
-  function hiddenProducts() { return STATE.products.filter(function (p) { return !hasImage(p); }); }
-
-  function renderHidden() {
-    var hid = hiddenProducts();
-    var note = $("#hidden-note"), list = $("#hidden-list"), cnt = $("#hidden-count");
-    var sub = $("#st-hidden");
-    if (sub) sub.textContent = hid.length ? (hid.length + (isEn() ? " hidden" : " مش ظاهرين")) : "";
-    if (!note) return;
-    if (!hid.length) { note.hidden = true; if (list) list.hidden = true; return; }
-    note.hidden = false;
-    if (cnt) cnt.textContent = hid.length;
-    if (!list) return;
-    if (list.hidden) return;
-    list.innerHTML = hid.map(function (p) {
-      return '<div class="c-hrow"><span class="c-hrow-n">' + esc(p.name) + '</span>' +
-        '<small>' + esc(catName(p.cat)) + '</small>' +
-        '<button class="mini" type="button" data-edit="' + esc(p.id) + '">ضيف صورة</button></div>';
-    }).join("");
-  }
 
   function renderStats() {
     var today = new Date().toISOString().slice(0, 10);
@@ -567,7 +548,6 @@
   function renderProducts() {
     renderChips();
     var q = STATE.filter.trim();
-    renderHidden();
     var list = storeProducts().filter(function (p) {
       if (STATE.cat && (p.cat || "") !== STATE.cat) return false;
       return !q || (p.name + " " + catName(p.cat)).indexOf(q) > -1;
@@ -719,7 +699,6 @@
   if (hiddenToggle && hiddenList) hiddenToggle.addEventListener("click", function () {
     hiddenList.hidden = !hiddenList.hidden;
     hiddenToggle.textContent = hiddenList.hidden ? (isEn() ? "Show them" : "اعرضهم") : (isEn() ? "Hide" : "اخفيهم");
-    renderHidden();
   });
 
   $("#q").addEventListener("input", function () { STATE.filter = $("#q").value; renderProducts(); });

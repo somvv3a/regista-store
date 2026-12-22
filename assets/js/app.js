@@ -261,9 +261,12 @@
     return out;
   }
   function bandHTML(p) {
-    var tags = bandTags(p).map(function (t) { return '<span class="band-tag">' + esc(t) + "</span>"; }).join("");
-    if (!tags) return "";
-    return '<div class="card-band" aria-hidden="true">' + tags + "</div>";
+    var list = bandTags(p);
+    if (!list.length) return "";
+    var tags = list.map(function (t) { return '<span class="band-tag">' + esc(t) + "</span>"; }).join("");
+    /* أقل من تلات: يفضل واقف زي ما هو. تلات أو أكتر: يمشي في شريط متواصل */
+    if (list.length < 3) return '<div class="card-band" aria-hidden="true"><span class="band-set">' + tags + "</span></div>";
+    return '<div class="card-band" aria-hidden="true"><span class="band-set">' + tags + '</span><span class="band-set">' + tags + "</span></div>";
   }
   function cardHTML(p) {
     var off = p.old && p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
