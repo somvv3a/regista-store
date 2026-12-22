@@ -1,0 +1,99 @@
+/* الوضع الداكن + زرار التبديل في الهيدر.
+   بيشتغل على متغيرات الألوان نفسها اللي المتجر مبني عليها، وبعد كده بيصلّح
+   الأماكن القليلة اللي فيها لون ثابت. */
+
+/* ===== زرار التبديل ===== */
+.theme-toggle{
+  display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;
+  background:transparent;border:1px solid var(--line);border-radius:var(--radius);
+  color:var(--ink);cursor:pointer;padding:0;transition:border-color .18s ease,color .18s ease,background .18s ease;
+}
+.theme-toggle:hover{border-color:var(--line-2);background:var(--panel)}
+.theme-toggle svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.theme-toggle .ic-sun{display:none}
+html[data-theme="dark"] .theme-toggle .ic-sun{display:block}
+html[data-theme="dark"] .theme-toggle .ic-moon{display:none}
+.c-top-actions .theme-toggle{width:34px;height:34px;border-color:var(--line-2)}
+
+/* ===== الألوان ===== */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0e0f11;
+  --panel:#151619;
+  --panel-2:#1a1b1f;
+  --tile:#1b1c20;
+  --black:#000000;
+  --black-2:#0a0a0b;
+  --ink:#d8d9de;
+  --ink-2:#f3f3f5;
+  --muted:#9b9ca3;
+  --muted-2:#74757d;
+  --on-dark:#f6f6f6;
+  --on-dark-muted:#a6a6a6;
+  --line:#25262b;
+  --line-2:#35363d;
+  --red:#ee4a4a;
+  --red-2:#ff6060;
+  --red-wash:#2a1416;
+  --ok:#3ecf8e;
+  --shadow:0 14px 34px -22px rgba(0,0,0,.95);
+}
+
+/* أسطح فيها لون ثابت في الستايل الأساسي */
+html[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="dark"] .site-header{background:rgba(14,15,17,.97)}
+html[data-theme="dark"] .head-search input{background:var(--panel)}
+html[data-theme="dark"] .mobile-bar{background:rgba(14,15,17,.97)}
+html[data-theme="dark"] .drawer-panel{background:var(--panel)}
+html[data-theme="dark"] .topbar{background:var(--paper)}
+html[data-theme="dark"] .site-footer{background:#08090a}
+html[data-theme="dark"] .hero{background:#08090a}
+html[data-theme="dark"] .offer{background:#0a0b0c}
+
+/* الصور: بلاطة فاتحة عشان المنتجات تفضل واضحة زي ما هي */
+html[data-theme="dark"] .card-media,
+html[data-theme="dark"] .gallery-main,
+html[data-theme="dark"] .gallery-thumbs button,
+html[data-theme="dark"] .cat img{background:#ededed}
+html[data-theme="dark"] .card-media{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+html[data-theme="dark"] .card-media img,
+html[data-theme="dark"] .gallery-main img,
+html[data-theme="dark"] .gallery-thumbs img{mix-blend-mode:multiply}
+
+/* تلميحات وأشرطة على خلفية داكنة */
+html[data-theme="dark"] .card-off{background:rgba(255,255,255,.16);color:#fff}
+html[data-theme="dark"] .card-add{background:#f2f2f4;color:#0e0f11;border-color:#f2f2f4}
+html[data-theme="dark"] .card-add:hover{background:var(--red);border-color:var(--red);color:#fff}
+html[data-theme="dark"] .card-add[href]{background:transparent;color:var(--ink);border-color:var(--line-2)}
+html[data-theme="dark"] .card-add[href]:hover{background:var(--panel);color:var(--ink-2);border-color:var(--line-2)}
+html[data-theme="dark"] .btn-wa{color:var(--ink);border-color:var(--line-2)}
+html[data-theme="dark"] .btn-wa:hover{background:var(--ink-2);color:#0e0f11;border-color:var(--ink-2)}
+html[data-theme="dark"] .btn-ghost{color:var(--ink)}
+html[data-theme="dark"] .btn-ghost:hover{background:var(--panel)}
+html[data-theme="dark"] .contact-card{background:var(--panel)}
+html[data-theme="dark"] .note{background:var(--panel)}
+html[data-theme="dark"] .toast{background:#f2f2f4;color:#0e0f11}
+html[data-theme="dark"] ::selection{background:#3a1c1f;color:#ffb3b3}
+html[data-theme="dark"] .swipe-hint{background:rgba(255,255,255,.82)}
+
+/* ===== لوحة التحكم ===== */
+html[data-theme="dark"] .c-top{background:rgba(14,15,17,.96)}
+html[data-theme="dark"] .login-card{background:var(--panel)}
+html[data-theme="dark"] #login-screen{background:var(--paper)}
+html[data-theme="dark"] .login-err:not(:empty){background:#2a1416;border-color:#4a2427;color:#ff9c9c}
+html[data-theme="dark"] .login-err.ok:not(:empty){background:#10241b;border-color:#1f4a37;color:#6fe3ac}
+html[data-theme="dark"] .c-note{background:var(--panel)}
+html[data-theme="dark"] .c-note.err{background:#2a1416;border-color:#4a2427;color:#ff9c9c}
+html[data-theme="dark"] .c-note.ok{background:#10241b;border-color:#1f4a37;color:#6fe3ac}
+html[data-theme="dark"] .stock-pill{background:#10241b;border-color:#1f4a37;color:#6fe3ac}
+html[data-theme="dark"] .stock-pill.out{background:#2a1416;border-color:#4a2427;color:#ff9c9c}
+html[data-theme="dark"] .o-status.delivered{background:#10241b;border-color:#1f4a37;color:#6fe3ac}
+html[data-theme="dark"] .o-status.cancelled{background:#2a1416;border-color:#4a2427;color:#ff9c9c}
+html[data-theme="dark"] .mini.danger{color:#ff9c9c;border-color:#4a2427}
+html[data-theme="dark"] .mini.danger:hover{background:#2a1416;border-color:var(--red)}
+html[data-theme="dark"] .stat,html[data-theme="dark"] .p-row,html[data-theme="dark"] .o-card,
+html[data-theme="dark"] .c-form,html[data-theme="dark"] .size-edit,html[data-theme="dark"] .photo-thumb{background:var(--panel)}
+html[data-theme="dark"] .c-tab{background:transparent;color:var(--muted)}
+html[data-theme="dark"] .c-tab.active{background:var(--red);border-color:var(--red);color:#fff}
+html[data-theme="dark"] .acc-mail{background:var(--panel-2)}
+html[data-theme="dark"] .p-row img,html[data-theme="dark"] .p-row .thumb-ph{background:#ededed}
