@@ -184,6 +184,41 @@
     setTimeout(step, 1500);
   }
 
+  /* ---------- ٨) ضبط الشريط: مفيش حبة تتقطع على حافة الكارت ---------- */
+  function fitBands() {
+    var list = document.querySelectorAll(".card-band");
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (b.getAttribute("data-fit") === "1") continue;
+      if (!b.clientWidth) continue;
+      b.setAttribute("data-fit", "1");
+      var tags = [].slice.call(b.querySelectorAll(".band-tag"));
+      if (!tags.length) continue;
+      var inner = b.clientWidth - 16;
+      var lh = tags[0].offsetHeight || 18;
+      /* حبة أعرض من الكارت لوحدها: تتشال */
+      for (var k = 0; k < tags.length; k++) if (tags[k].offsetWidth > inner) tags[k].style.display = "none";
+      /* سطرين بالكتير: أي حبة بتنزل لسطر تالت تتشال */
+      var base = null;
+      for (var m = 0; m < tags.length; m++) {
+        var t = tags[m];
+        if (t.style.display === "none") continue;
+        if (base === null) base = t.offsetTop;
+        else if (t.offsetTop - base > lh * 1.4) t.style.display = "none";
+      }
+    }
+  }
+  function refitBands() {
+    var list = document.querySelectorAll(".card-band");
+    for (var i = 0; i < list.length; i++) {
+      list[i].removeAttribute("data-fit");
+      var tags = list[i].querySelectorAll(".band-tag");
+      for (var j = 0; j < tags.length; j++) tags[j].style.display = "";
+    }
+    fitBands();
+  }
+  window.addEventListener("resize", refitBands, { passive: true });
+
   function run() { fade(); peek(); parallax(); hoverFx(); bands(); fitBands(); row(); }
   run();
   document.addEventListener("DOMContentLoaded", run);
