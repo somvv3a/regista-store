@@ -120,24 +120,7 @@
       if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
     }, { passive: true });
 
-    /* لمسة واحدة = زوم خفيف، ولمسة تانية ترجّع */
-    var t0 = 0, tx = 0, ty = 0;
-    box.addEventListener("touchstart", function (e) {
-      if (e.touches.length !== 1) return;
-      t0 = Date.now(); tx = e.touches[0].clientX; ty = e.touches[0].clientY;
-    }, { passive: true });
-    box.addEventListener("touchend", function (e) {
-      if (Date.now() - t0 > 260) return;
-      var dx = Math.abs(e.changedTouches[0].clientX - tx), dy = Math.abs(e.changedTouches[0].clientY - ty);
-      if (dx > 10 || dy > 10) return;
-      box.classList.toggle("zoomed");
-    }, { passive: true });
-
-    /* على الديسكتوب: دوسة بالماوس */
-    box.addEventListener("click", function (e) {
-      if (e.target.closest("a,button")) return;
-      if (window.matchMedia("(hover:hover)").matches) box.classList.toggle("zoomed");
-    });
+    /* الزوم بقى في zoom.js: دوسة على الصورة بتفتحها مكبرة */
 
     document.addEventListener("click", function (e) {
       if (e.target.closest("#pd-thumbs")) setTimeout(syncHint, 30);

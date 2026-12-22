@@ -53,3 +53,23 @@ html.motion .card-media{transition:box-shadow .3s ease}
 
 /* على الموبايل الشريط السفلي بيلبس آخر الصورة، فنرفع النقاط فوقه */
 @media(max-width:759px){.gallery-main .swipe-hint{bottom:78px}}
+
+/* ---------- تكبير صورة المنتج (دوس على الصورة) ---------- */
+.pd-zoom{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+  background:rgba(10,10,10,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  touch-action:none;overscroll-behavior:contain}
+.pd-zoom.on{display:flex}
+.pd-zoom-stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pd-zoom-stage img{max-width:96vw;max-height:92vh;width:auto;height:auto;object-fit:contain;
+  transform-origin:center center;transition:transform .18s cubic-bezier(.2,.7,.2,1);will-change:transform;
+  -webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.pd-zoom-stage.drag img{transition:none}
+.pd-zoom-x{position:absolute;top:14px;inset-inline-end:14px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.14);color:#fff;font-size:17px;line-height:1;cursor:pointer;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pd-zoom-x:hover{background:rgba(255,255,255,.26)}
+.pd-zoom-tip{position:absolute;bottom:22px;inset-inline:0;text-align:center;color:rgba(255,255,255,.72);
+  font-size:12.5px;transition:opacity .3s ease;pointer-events:none}
+.pd-zoom-tip.off{opacity:0}
+html.pd-zoom-open{overflow:hidden}
+@media (prefers-reduced-motion: reduce){.pd-zoom-stage img{transition:none}}
