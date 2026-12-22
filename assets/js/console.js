@@ -412,6 +412,15 @@
   });
 
   /* ---------- تحويل بين شكل الموقع وأعمدة قاعدة البيانات ---------- */
+  function galleryList(v) {
+    if (Array.isArray(v)) return v;
+    if (typeof v === "string" && v) {
+      var t = v.trim();
+      if (t.charAt(0) === "[") { try { var j = JSON.parse(t); if (Array.isArray(j)) return j; } catch (e) {} }
+      else return t.split(",");
+    }
+    return [];
+  }
   function rowToProduct(r) {
     return {
       id: r.id,
@@ -422,7 +431,7 @@
       badge: r.badge || "",
       sizes: r.sizes ? String(r.sizes).split(/[\s,]+/).filter(Boolean) : [],
       colors: r.colors ? String(r.colors).split(/[,،\n]+/).map(function (x) { return x.trim(); }).filter(Boolean) : [],
-      images: [r.image_url].concat(Array.isArray(r.gallery) ? r.gallery : []).filter(function (x) { return x && String(x).trim().length > 3 && String(x).charAt(0) !== "["; }),
+      images: [r.image_url].concat(galleryList(r.gallery)).filter(function (x) { return x && String(x).trim().length > 3 && String(x).charAt(0) !== "["; }),
       desc: r.description || "",
       price_note: r.price_note || "",
       in_stock: r.stock !== false
