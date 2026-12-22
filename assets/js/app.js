@@ -636,7 +636,7 @@
       window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
     });
     el("#pd-wa").addEventListener("click", function () {
-      var txt = T("استفسار عن: ") + p.name + T("\nالسعر: ") + money(p.price) + (chosen.size ? T("\nالمقاس: ") + chosen.size : "") + (chosen.color ? T("\nاللون: ") + chosen.color : "") + T("\nالكمية: ") + chosen.qty + "\n\n" + location.href;
+      var txt = T("استفسار عن: ") + p.name + (p.price ? T("\nالسعر: ") + money(p.price) : "") + (chosen.size ? T("\nالمقاس: ") + chosen.size : "") + (chosen.color ? T("\nاللون: ") + chosen.color : "") + T("\nالكمية: ") + chosen.qty + "\n\n" + location.href;
       window.open("https://wa.me/" + CFG.store.whatsapp + "?text=" + encodeURIComponent(txt), "_blank");
     });
     try {
@@ -718,13 +718,16 @@
       if (!/^0?1[0-9]{9}$/.test(phone.replace(/\s|-/g, ""))) { toast(T("رقم الموبايل مش مظبوط")); return; }
       var c = getCart();
       if (!c.length) { toast(T("السلة فاضية")); return; }
+      var unpricedLines = 0;
       var lines = c.map(function (l, i) {
         var p = productById(l.id) || { name: l.id, price: 0 };
         var opts = [l.size, l.color].filter(Boolean).join(" / ");
-        return (i + 1) + ") " + p.name + (opts ? " — " + opts : "") + " × " + l.qty + " = " + money(p.price * l.qty);
+        var hasPrice = p.price !== null && p.price !== undefined && p.price !== "" && !isNaN(Number(p.price));
+        if (!hasPrice) unpricedLines++;
+        return (i + 1) + ") " + p.name + (opts ? " — " + opts : "") + " × " + l.qty + " = " + (hasPrice ? money(Number(p.price) * l.qty) : T("السعر على واتساب"));
       });
-      var total = c.reduce(function (n, l) { var p = productById(l.id) || { price: 0 }; return n + p.price * l.qty; }, 0);
-      var msg = T("طلب جديد من موقع ") + (CFG.store.nameEn || CFG.store.name || "ريجستا ستور") + "\n\n" + lines.join("\n") + T("\n\nالإجمالي: ") + money(total) +
+      var total = c.reduce(function (n, l) { var p = productById(l.id) || { price: 0 }; return n + (Number(p.price) || 0) * l.qty; }, 0);
+      var msg = T("طلب جديد من موقع ") + (CFG.store.nameEn || CFG.store.name || "ريجستا ستور") + "\n\n" + lines.join("\n") + T("\n\nالإجمالي: ") + money(total) + (unpricedLines ? T(" + سعر على واتساب") : "") +
         T("\n\nالاسم: ") + name + T("\nالموبايل: ") + phone + T("\nالعنوان: ") + addr + (notes ? T("\nملاحظات: ") + notes : "") + "\n\n" + location.origin + location.pathname;
       var order = { id: "ORD-" + Date.now().toString().slice(-6), ts: new Date().toISOString(), items: c, total: total, customer: { name: name, phone: phone, address: addr, notes: notes }, status: "new" };
       try { var o = JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; o.unshift(order); localStorage.setItem(ORDERS_KEY, JSON.stringify(o)); } catch (err) {}
