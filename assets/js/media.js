@@ -68,7 +68,6 @@
 
   /* ---------- ٣) بارالاكس خفيف على صورة صفحة المنتج ---------- */
   function parallax() {
-    if (off()) return;
     var box = document.querySelector(".gallery-main");
     if (!box || box.getAttribute("data-par") === "1") return;
     var img = box.querySelector("#pd-main") || box.querySelector("img:not(.img-blur)");
@@ -145,7 +144,6 @@
 
 
   /* ---------- ٦) صف المنتجات في الرئيسية: بيمشي لوحده، ويقف تحت الإصبع ---------- */
-  function off() { return document.documentElement.classList.contains("motion-off"); }
   function row() {
     var host = document.getElementById("home-featured");
     if (!host || host.getAttribute("data-row") === "1") return;
@@ -172,7 +170,7 @@
     window.addEventListener("pointerup", function () { dragging = false; paused = Date.now() + 1800; });
     /* خطوة كل ٥ ثواني: يوقف على المنتج عشان يتقري، وبعدها يتحرك للي بعده */
     function step() {
-      if (document.hidden || !inView || dragging || off() || Date.now() < paused) return;
+      if (document.hidden || !inView || dragging || Date.now() < paused) return;
       var card = host.querySelector(".card");
       var w = (card ? card.getBoundingClientRect().width : 200) + 14;
       var half = host.scrollWidth / 2;
@@ -186,60 +184,7 @@
     setTimeout(step, 1500);
   }
 
-  /* ---------- ٧) زرار إيقاف الحركة ---------- */
-  function motionToggle() {
-    var foot = document.querySelector("footer");
-    if (!foot || document.getElementById("motion-toggle")) return;
-    var b = document.createElement("button");
-    b.id = "motion-toggle";
-    b.type = "button";
-    b.className = "motion-toggle" + (off() ? " is-off" : "");
-    b.innerHTML = "<i></i><span>" + (off() ? "تشغيل الحركة" : "إيقاف الحركة") + "</span>";
-    b.addEventListener("click", function () {
-      var isOff = document.documentElement.classList.toggle("motion-off");
-      try { localStorage.setItem("regista_motion", isOff ? "off" : "on"); } catch (e) {}
-      b.className = "motion-toggle" + (isOff ? " is-off" : "");
-      b.querySelector("span").textContent = isOff ? "تشغيل الحركة" : "إيقاف الحركة";
-    });
-    foot.appendChild(b);
-  }
-
-  /* ---------- ٨) ضبط الشريط: مفيش حبة تتقطع على حافة الكارت ---------- */
-  function fitBands() {
-    var list = document.querySelectorAll(".card-band");
-    for (var i = 0; i < list.length; i++) {
-      var b = list[i];
-      if (b.getAttribute("data-fit") === "1") continue;
-      if (!b.clientWidth) continue;
-      b.setAttribute("data-fit", "1");
-      var tags = [].slice.call(b.querySelectorAll(".band-tag"));
-      if (!tags.length) continue;
-      var inner = b.clientWidth - 16;
-      var lh = tags[0].offsetHeight || 18;
-      /* حبة أعرض من الكارت لوحدها: تتشال */
-      for (var k = 0; k < tags.length; k++) if (tags[k].offsetWidth > inner) tags[k].style.display = "none";
-      /* سطرين بالكتير: أي حبة بتنزل لسطر تالت تتشال */
-      var base = null;
-      for (var m = 0; m < tags.length; m++) {
-        var t = tags[m];
-        if (t.style.display === "none") continue;
-        if (base === null) base = t.offsetTop;
-        else if (t.offsetTop - base > lh * 1.4) t.style.display = "none";
-      }
-    }
-  }
-  function refitBands() {
-    var list = document.querySelectorAll(".card-band");
-    for (var i = 0; i < list.length; i++) {
-      list[i].removeAttribute("data-fit");
-      var tags = list[i].querySelectorAll(".band-tag");
-      for (var j = 0; j < tags.length; j++) tags[j].style.display = "";
-    }
-    fitBands();
-  }
-  window.addEventListener("resize", refitBands, { passive: true });
-
-  function run() { fade(); peek(); parallax(); hoverFx(); bands(); fitBands(); row(); motionToggle(); }
+  function run() { fade(); peek(); parallax(); hoverFx(); bands(); fitBands(); row(); }
   run();
   document.addEventListener("DOMContentLoaded", run);
   window.addEventListener("load", run);
