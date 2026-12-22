@@ -156,14 +156,14 @@ body.console{background:var(--paper);color:var(--ink);padding-bottom:30px}
 /* ---------- خانة الباسورد في شاشة الدخول: لازم تبان خانة ---------- */
 #login-form .pw-wrap{position:relative}
 #login-form #password{
-  height:54px;padding:0 16px 0 56px;font-size:16px;text-align:start;
+  height:54px;padding:0;padding-inline-start:16px;padding-inline-end:54px;font-size:16px;text-align:start;
   background:#ffffff;border:1.5px solid #c9c9cf;border-radius:8px;color:var(--ink);
   box-shadow:inset 0 1px 2px rgba(0,0,0,.04);
 }
 #login-form #password::placeholder{color:#9a9a9a}
 #login-form #password:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(221,51,51,.16)}
 .pw-eye{
-  position:absolute;inset-inline-start:5px;top:50%;transform:translateY(-50%);
+  position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);
   width:44px;height:44px;display:grid;place-items:center;padding:0;
   background:transparent;border:0;border-radius:8px;color:#8b8b93;cursor:pointer;
 }
