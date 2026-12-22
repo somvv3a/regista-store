@@ -520,21 +520,54 @@
     var host = $("#products-list");
     if (!list.length) { host.innerHTML = '<div class="empty">مفيش منتجات بالبحث ده</div>'; return; }
     host.innerHTML = list.map(function (p) {
-      var thumb = p.images && p.images.length
+      var img = p.images && p.images.length
         ? '<img src="' + esc(p.images[0]) + '" alt="" loading="lazy">'
-        : '<div class="thumb-ph">📦</div>';
-      var stock = p.in_stock === false ? '<span class="stock-pill out">خلص</span>' : '<span class="stock-pill">متوفر</span>';
-      var photo = (!p.images || !p.images.length) ? '<span class="stock-pill out" title="' + T("صورة المنتج دي مبدئية") + '">' + T("ناقصة صورة") + '</span>' : '';
-      var deal = (p.old && p.price && p.old > p.price) ? '<span class="stock-pill deal" title="' + T("ظاهر في عروض وخصومات") + '">' + T("عرض") + '</span>' : '';
-      return '<div class="p-row" data-id="' + esc(p.id) + '">' + thumb +
-        '<div><h4>' + esc(p.name) + '</h4><small>' + esc(catName(p.cat)) + ' ' + stock + deal + photo + '</small></div>' +
-        '<div class="p-price-wrap"><button class="p-price' + (p.price ? "" : " ask") + '" data-price="' + esc(p.id) + '">' + money(p.price) + '</button></div>' +
-        '<div class="p-views"><b>' + (STATE.views[p.id] || 0) + '</b> مشاهدة</div>' +
-        '<div class="p-actions">' +
-          '<button class="mini" data-stock="' + esc(p.id) + '">' + (p.in_stock === false ? "متوفر" : "خلص") + '</button>' +
-          '<button class="mini" data-edit="' + esc(p.id) + '">تعديل</button>' +
-        '</div></div>';
+        : '<span class="p-card-ph">📦</span>';
+      var flags = (p.in_stock === false ? '<span class="stock-pill out">خلص</span>' : '') +
+        ((p.old && p.price && p.old > p.price) ? '<span class="stock-pill deal">عرض</span>' : '') +
+        ((!p.images || !p.images.length) ? '<span class="stock-pill out">ناقصة صورة</span>' : '');
+      var pills = detailPills(p).map(function (t) { return '<span class="p-pill">' + esc(t) + "</span>"; }).join("");
+      return '<article class="p-card" data-id="' + esc(p.id) + '">' +
+        '<div class="p-card-media">' + img +
+          '<span class="p-card-views" title="عدد المشاهدات">👁 <b>' + (STATE.views[p.id] || 0) + '</b></span>' +
+        '</div>' +
+        '<div class="p-card-body">' +
+          '<span class="p-card-cat">' + esc(catName(p.cat)) + '</span>' +
+          '<h4>' + esc(p.name) + '</h4>' +
+          (flags ? '<div class="p-card-flags">' + flags + '</div>' : '') +
+          '<button class="p-price' + (p.price ? "" : " ask") + '" data-price="' + esc(p.id) + '">' + money(p.price) + '</button>' +
+          (pills ? '<div class="p-card-pills">' + pills + '</div>' : '') +
+          '<div class="p-actions">' +
+            '<button class="mini" data-stock="' + esc(p.id) + '">' + (p.in_stock === false ? "متوفر" : "خلص") + '</button>' +
+            '<button class="mini" data-edit="' + esc(p.id) + '">تعديل</button>' +
+          '</div>' +
+        '</div></article>';
     }).join("");
+  }
+
+  /* نفس تفاصيل الشريط اللي على كروت المتجر، من وصف المنتج */
+  var PILLS = [
+    [/نص سوستة|نصف سوستة|نص سحاب/, "نص سوستة"],
+    [/سوستة كاملة|سحاب كامل|بسوستة|بسحاب/, "سوستة كاملة"],
+    [/سوستة|سحاب/, "سوستة"],
+    [/تطريز/, "تطريز"], [/مطبوع|طبع/, "مطبوع"], [/كامو/, "نقشة كامو"], [/نقشة/, "نقشة"],
+    [/شبك/, "شبك"], [/وتر بروف|مقاوم للماء|مضاد للماء/, "وتر بروف"], [/قطن/, "قطن"],
+    [/بوليستر/, "بوليستر"], [/أوفر سايز|اوفر سايز|واسع/, "أوفر سايز"], [/حزام مطاطي/, "حزام مطاطي"],
+    [/ياقة واقفة/, "ياقة واقفة"], [/أكمام مطاطية|اساور مطاطية/, "أكمام مطاطية"], [/جيوب/, "جيوب"],
+    [/سنون/, "نعل بسنون"], [/مبطن/, "مبطن"], [/دراي|dry/i, "دراي فيت"], [/خطوط/, "خطوط"]
+  ];
+  function detailPills(p) {
+    if (!p || p.cat === "shoes") return [];
+    var text = String(p.desc || "") + " " + String(p.name || "");
+    var out = [];
+    for (var i = 0; i < PILLS.length && out.length < 3; i++) {
+      if (out.indexOf(PILLS[i][1]) > -1) continue;
+      if (PILLS[i][0].test(text)) out.push(PILLS[i][1]);
+    }
+    if (out.indexOf("سوستة كاملة") > -1 || out.indexOf("نص سوستة") > -1) {
+      out = out.filter(function (x) { return x !== "سوستة"; });
+    }
+    return out;
   }
 
   $("#products-list").addEventListener("click", function (e) {

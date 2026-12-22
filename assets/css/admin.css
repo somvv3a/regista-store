@@ -152,3 +152,124 @@ body.console{background:var(--paper);color:var(--ink);padding-bottom:30px}
   .stat b{font-size:18px}
 }
 @media(max-width:380px){.c-wrap{padding:0 12px}}
+
+/* ---------- خانة الباسورد في شاشة الدخول: لازم تبان خانة ---------- */
+#login-form .pw-wrap{position:relative}
+#login-form #password{
+  height:54px;padding:0 16px 0 56px;font-size:16px;text-align:start;
+  background:#ffffff;border:1.5px solid #c9c9cf;border-radius:8px;color:var(--ink);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.04);
+}
+#login-form #password::placeholder{color:#9a9a9a}
+#login-form #password:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(221,51,51,.16)}
+.pw-eye{
+  position:absolute;inset-inline-start:5px;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;display:grid;place-items:center;padding:0;
+  background:transparent;border:0;border-radius:8px;color:#8b8b93;cursor:pointer;
+}
+.pw-eye:hover{color:#333;background:rgba(0,0,0,.05)}
+.pw-eye.on{color:var(--red)}
+.pw-eye svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+html[data-theme="dark"] #login-form #password{background:#0c0d0f;border-color:#3b3d45;color:#eceef3;box-shadow:none}
+html[data-theme="dark"] #login-form #password::placeholder{color:#7d7f88}
+html[data-theme="dark"] #login-form #password:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(221,51,51,.22)}
+html[data-theme="dark"] .pw-eye{color:#9b9ca3}
+html[data-theme="dark"] .pw-eye:hover{color:#fff;background:rgba(255,255,255,.08)}
+
+/* ============================================================
+   لوحة الإدارة — صقل نهائي: كل خانة بتبان خانة، وكل زرار بتبان قابلة للضغط
+   ============================================================ */
+
+/* ---------- حقول الفورم ---------- */
+.c-form .field{display:grid;gap:6px}
+.c-form .field>label{font-size:12.5px;font-weight:600;color:var(--muted)}
+.c-form input[type="text"],.c-form input[type="number"],.c-form input[type="search"],
+.c-form select,.c-form textarea{
+  width:100%;min-height:48px;padding:11px 13px;font-family:inherit;font-size:15px;line-height:1.6;
+  color:var(--ink);background:var(--paper);border:1.5px solid var(--line-2);border-radius:8px;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.c-form textarea{min-height:96px;resize:vertical}
+.c-form input::placeholder,.c-form textarea::placeholder{color:var(--muted-2)}
+.c-form input:focus,.c-form select:focus,.c-form textarea:focus{
+  outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(221,51,51,.15);
+}
+.c-form input:disabled,.c-form select:disabled,.c-form textarea:disabled{opacity:.55;cursor:not-allowed}
+.c-form input[type="file"]{min-height:auto;padding:10px 12px;font-size:13px;background:var(--panel);border-style:dashed;cursor:pointer}
+.c-form input[type="file"]:hover{border-color:var(--muted-2)}
+.c-form input[type="checkbox"]{width:20px;height:20px;min-height:0;accent-color:var(--red);cursor:pointer}
+.c-check{min-height:44px;padding:6px 2px;font-size:13.5px;cursor:pointer}
+
+/* ---------- أزرار الفورم ---------- */
+.c-form-actions{position:sticky;bottom:0;z-index:20;margin:4px -15px -15px;padding:12px 15px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,var(--paper) 72%,rgba(255,255,255,0));border-top:1px solid var(--line);gap:10px}
+.c-form-actions .btn{min-height:50px;font-size:15px;flex:1 1 140px}
+.c-form-actions .btn.ghost{background:var(--paper);border:1.5px solid var(--line-2);color:var(--ink)}
+.c-form-actions .btn.ghost:hover{border-color:var(--muted-2)}
+
+/* ---------- التابات ثابتة فوق ---------- */
+@media(max-width:700px){
+  .c-tabs{position:sticky;top:57px;z-index:30;background:var(--paper);padding-top:6px;margin-top:-6px}
+  .c-tab{min-height:44px}
+}
+
+/* ---------- أزرار صغيرة ---------- */
+.mini{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.mini:active{transform:translateY(1px)}
+.mini:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------- حالات: تحميل وفاضي ---------- */
+.c-loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:26px 10px;color:var(--muted);font-size:13px}
+.c-loading::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--line-2);border-top-color:var(--red);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{background:var(--panel);border:1px dashed var(--line-2);border-radius:8px;padding:30px 16px;color:var(--muted);font-size:13.5px;line-height:1.8}
+.empty b{display:block;color:var(--ink-2);font-size:14.5px;margin-bottom:4px}
+
+/* ---------- الوضع الداكن ---------- */
+html[data-theme="dark"] .c-form input[type="text"],html[data-theme="dark"] .c-form input[type="number"],
+html[data-theme="dark"] .c-form input[type="search"],html[data-theme="dark"] .c-form select,
+html[data-theme="dark"] .c-form textarea{
+  background:#0c0d0f;border-color:#3b3d45;color:#eceef3;
+}
+html[data-theme="dark"] .c-form input[type="file"]{background:#151619;border-color:#3b3d45;color:#c9cad1}
+html[data-theme="dark"] .c-form-actions{background:linear-gradient(to top,#121316 72%,rgba(18,19,22,0));border-top-color:#26272c}
+html[data-theme="dark"] .c-form-actions .btn.ghost{background:#151619;border-color:#3b3d45;color:#e6e7ec}
+html[data-theme="dark"] .empty{background:#151619;border-color:#2f3037;color:#9b9ca3}
+html[data-theme="dark"] .empty b{color:#e6e7ec}
+html[data-theme="dark"] .c-tabs{background:#0e0f11;border-bottom-color:#26272c}
+
+/* ---------- شبكة المنتجات في اللوحة: نفس شكل كروت المتجر ---------- */
+.c-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.c-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:1000px){.c-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.p-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.p-card-media{position:relative;aspect-ratio:4/5;background:var(--tile);display:grid;place-items:center;overflow:hidden}
+.p-card-media img{width:100%;height:100%;object-fit:contain;padding:6%;mix-blend-mode:multiply}
+.p-card-ph{font-size:26px;opacity:.4}
+.p-card-views{position:absolute;top:7px;inset-inline-start:7px;display:inline-flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--muted)}
+.p-card-views b{color:var(--ink-2)}
+.p-card-body{padding:10px 10px 11px;display:flex;flex-direction:column;gap:7px;flex:1}
+.p-card-cat{font-size:11px;color:var(--muted)}
+.p-card-body h4{margin:0;font-size:13px;font-weight:700;line-height:1.45;color:var(--ink-2);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.p-card-flags{display:flex;gap:4px;flex-wrap:wrap}
+.p-card .p-price{width:100%;min-height:40px;font-size:13.5px;border-radius:8px}
+.p-card-pills{display:flex;gap:4px;flex-wrap:wrap}
+.p-pill{font-size:10.5px;line-height:1.5;padding:2px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line-2);color:var(--muted)}
+.p-card .p-actions{flex-direction:row;gap:7px;align-items:stretch;margin-top:auto}
+.p-card .p-actions .mini{flex:1;min-height:44px;font-size:13px}
+.p-card .p-price-edit{display:flex;gap:6px;width:100%}
+.p-card .p-price-edit input{flex:1;min-height:40px;font-size:15px}
+
+html[data-theme="dark"] .p-card{background:#151619;border-color:#26272c}
+html[data-theme="dark"] .p-card-media{background:#ededed}
+html[data-theme="dark"] .p-card-views{background:rgba(20,21,24,.86);border-color:#33343a;color:#b9bac1}
+html[data-theme="dark"] .p-card-views b{color:#fff}
+html[data-theme="dark"] .p-card-body h4{color:#e6e7ec}
+html[data-theme="dark"] .p-card-cat{color:#9b9ca3}
+html[data-theme="dark"] .p-pill{background:#1c1d21;border-color:#33343a;color:#a9aab1}
+html[data-theme="dark"] .p-card .p-price{background:#0c0d0f;border-color:#3b3d45;color:#eceef3}
+html[data-theme="dark"] .p-card .p-price.ask{color:#ff6b6b;border-color:#5a2a2a}
