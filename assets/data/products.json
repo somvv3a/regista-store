@@ -44,6 +44,16 @@
       "id": "kids",
       "name": "أطفال",
       "name_en": "Kids"
+    },
+    {
+      "id": "ball",
+      "name": "كرة",
+      "name_en": "Football"
+    },
+    {
+      "id": "bags",
+      "name": "شنط",
+      "name_en": "Bags"
     }
   ],
   "products": [
