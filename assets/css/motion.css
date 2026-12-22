@@ -1,0 +1,64 @@
+/* حركة خفيفة للرئيسية وصفحة المنتج — transform و opacity بس، وبتتوقف لو الجهاز طالب حركة أقل */
+
+/* ===== ١) الهيرو: زوم بطيء جداً على صورة المحل ===== */
+.hero-media::before{
+  content:"";position:absolute;inset:-6%;background:inherit;background-size:cover;background-position:center 38%;
+  transform:scale(1);transform-origin:center 45%;will-change:transform;
+  animation:heroZoom 28s cubic-bezier(.16,.62,.24,1) forwards;
+}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.14)}}
+
+/* لوجو R بيظهر مرة واحدة مع فتح الصفحة */
+.hero-mark{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}
+.hero-mark img{width:84px;height:84px;border-radius:16px;opacity:0;transform:scale(1.35);
+  animation:markOnce 2.6s cubic-bezier(.2,.7,.2,1) .15s forwards;box-shadow:0 20px 50px -18px rgba(0,0,0,.65)}
+@keyframes markOnce{
+  0%{opacity:0;transform:scale(1.35)}
+  22%{opacity:1;transform:scale(1)}
+  62%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(.96)}
+}
+
+/* ===== ٢) كروت المنتجات: تطلع من تحت بهدوء، والصورة تكبر لمسة ===== */
+html.motion .card{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+html.motion .card.in{opacity:1;transform:none}
+html.motion .cat{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+html.motion .cat.in{opacity:1;transform:none}
+html.motion .card-media img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+html.motion .card:hover .card-media img{transform:scale(1.035)}
+html.motion .card:active .card-media img{transform:scale(1.05)}
+html.motion .card-media{transition:box-shadow .3s ease}
+
+/* ===== ٣) شريط أطقم الأندية: بيتحرك أفقي لوحده ببطء ===== */
+.offer-media{overflow:hidden}
+.offer-media img{animation:bandDrift 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes bandDrift{from{transform:translateX(-2.5%) scale(1.06)}to{transform:translateX(2.5%) scale(1.06)}}
+
+/* ===== ٤) صفحة المنتج: صورة كاملة العرض، سحب بين الصور، وزوم خفيف ===== */
+@media(max-width:759px){
+  .pd > div:first-child .gallery-main{
+    aspect-ratio:auto;height:min(72vh,620px);max-height:none;border:0;border-radius:0;
+    margin-inline:calc(var(--gut) * -1);background:#ececec;
+  }
+}
+.gallery-main{touch-action:pan-y}
+.gallery-main img{transition:transform .35s cubic-bezier(.2,.7,.2,1);transform-origin:center center;will-change:transform}
+.gallery-main.zoomed img{transform:scale(1.7);cursor:zoom-out}
+.gallery-main{overflow:hidden}
+.gallery-main .swipe-hint{position:absolute;inset-inline:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.gallery-main .swipe-hint{width:fit-content;margin:0 auto;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(4px);box-shadow:0 4px 14px -8px rgba(0,0,0,.5)}
+.gallery-main .swipe-hint i{width:6px;height:6px;border-radius:50%;background:rgba(17,17,17,.22)}
+.gallery-main .swipe-hint i.on{background:var(--red)}
+
+/* ===== احترام إعداد "حركة أقل" ===== */
+@media (prefers-reduced-motion: reduce){
+  .hero-media::before{animation:none;transform:none}
+  .hero-mark{display:none}
+  .offer-media img{animation:none;transform:none}
+  html.motion .card,html.motion .cat{opacity:1;transform:none;transition:none}
+  html.motion .card:hover .card-media img,html.motion .card:active .card-media img{transform:none}
+  .gallery-main img{transition:none}
+}
+
+/* على الموبايل الشريط السفلي بيلبس آخر الصورة، فنرفع النقاط فوقه */
+@media(max-width:759px){.gallery-main .swipe-hint{bottom:78px}}
