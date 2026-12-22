@@ -505,18 +505,41 @@
     t._h = setTimeout(function () { t.classList.remove("show"); }, 2200);
   }
 
+  /* نفس شرط المتجر: المنتج من غير صورة مش بيتعرض للزبون */
+  function hasImage(p) { return !!(p && p.images && p.images.length); }
+  function storeProducts() { return STATE.products.filter(hasImage); }
+  function hiddenProducts() { return STATE.products.filter(function (p) { return !hasImage(p); }); }
+
+  function renderHidden() {
+    var hid = hiddenProducts();
+    var note = $("#hidden-note"), list = $("#hidden-list"), cnt = $("#hidden-count");
+    var sub = $("#st-hidden");
+    if (sub) sub.textContent = hid.length ? (hid.length + (isEn() ? " hidden" : " مش ظاهرين")) : "";
+    if (!note) return;
+    if (!hid.length) { note.hidden = true; if (list) list.hidden = true; return; }
+    note.hidden = false;
+    if (cnt) cnt.textContent = hid.length;
+    if (!list) return;
+    if (list.hidden) return;
+    list.innerHTML = hid.map(function (p) {
+      return '<div class="c-hrow"><span class="c-hrow-n">' + esc(p.name) + '</span>' +
+        '<small>' + esc(catName(p.cat)) + '</small>' +
+        '<button class="mini" type="button" data-edit="' + esc(p.id) + '">ضيف صورة</button></div>';
+    }).join("");
+  }
+
   function renderStats() {
     var today = new Date().toISOString().slice(0, 10);
     var todays = STATE.orders.filter(function (o) { return String(o.created_at).slice(0, 10) === today && o.status !== "cancelled"; });
     var waiting = STATE.orders.filter(function (o) { return !o.status || o.status === "new"; });
-    var out = STATE.products.filter(function (p) { return p.in_stock === false; });
+    var out = storeProducts().filter(function (p) { return p.in_stock === false; });
     var sales = todays.reduce(function (n, o) { return n + (Number(o.total) || 0); }, 0);
     $("#st-today").textContent = todays.length;
     $("#st-new").textContent = waiting.length;
     $("#st-out").textContent = out.length;
     $("#st-sales").textContent = sales.toLocaleString("en-US") + (isEn() ? " EGP" : " ج.م");
     var tp = $("#st-products"), tv = $("#st-views");
-    if (tp) tp.textContent = STATE.products.length;
+    if (tp) tp.textContent = storeProducts().length;
     if (tv) { var tvTotal = 0; Object.keys(STATE.views || {}).forEach(function (k) { tvTotal += Number(STATE.views[k]) || 0; }); tv.textContent = tvTotal.toLocaleString("en-US"); }
     $("#orders-dot").hidden = waiting.length === 0;
   }
@@ -543,7 +566,8 @@
   function renderProducts() {
     renderChips();
     var q = STATE.filter.trim();
-    var list = STATE.products.filter(function (p) {
+    renderHidden();
+    var list = storeProducts().filter(function (p) {
       if (STATE.cat && (p.cat || "") !== STATE.cat) return false;
       return !q || (p.name + " " + catName(p.cat)).indexOf(q) > -1;
     });
@@ -627,6 +651,20 @@
     if (host) { try { host.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (err) { host.scrollIntoView(); } }
   });
 
+  function openEdit(id) {
+    var p4 = STATE.products.filter(function (x) { return x.id === id; })[0];
+    if (!p4) return;
+    $$(".c-tab").forEach(function (x) { x.classList.remove("active"); });
+    $$('.c-tab[data-tab="add"]')[0].classList.add("active");
+    $$(".c-panel").forEach(function (x) { x.hidden = true; });
+    $("#tab-add").hidden = false;
+    var con2 = document.getElementById("console");
+    if (con2) con2.classList.add("form-open");
+    fillForm(p4);
+    showForm(false);
+    pushFormHistory();
+  }
+
   $("#products-list").addEventListener("click", function (e) {
     var priceBtn = e.target.closest("[data-price]");
     var stockBtn = e.target.closest("[data-stock]");
@@ -668,19 +706,19 @@
       }).catch(function () { note("حالة المخزون ماتحفظتش — جرّب تاني."); });
       return;
     }
-    if (editBtn) {
-      var eid = editBtn.getAttribute("data-edit");
-      var p4 = STATE.products.filter(function (x) { return x.id === eid; })[0];
-      $$(".c-tab").forEach(function (x) { x.classList.remove("active"); });
-      $$('.c-tab[data-tab="add"]')[0].classList.add("active");
-      $$(".c-panel").forEach(function (x) { x.hidden = true; });
-      $("#tab-add").hidden = false;
-      var con2 = document.getElementById("console");
-      if (con2) con2.classList.add("form-open");
-      fillForm(p4);
-      showForm(false);
-      pushFormHistory();
-    }
+    if (editBtn) { openEdit(editBtn.getAttribute("data-edit")); }
+  });
+
+  var hiddenList = $("#hidden-list");
+  if (hiddenList) hiddenList.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-edit]");
+    if (b) openEdit(b.getAttribute("data-edit"));
+  });
+  var hiddenToggle = $("#hidden-toggle");
+  if (hiddenToggle && hiddenList) hiddenToggle.addEventListener("click", function () {
+    hiddenList.hidden = !hiddenList.hidden;
+    hiddenToggle.textContent = hiddenList.hidden ? (isEn() ? "Show them" : "اعرضهم") : (isEn() ? "Hide" : "اخفيهم");
+    renderHidden();
   });
 
   $("#q").addEventListener("input", function () { STATE.filter = $("#q").value; renderProducts(); });

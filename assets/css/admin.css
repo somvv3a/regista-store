@@ -595,3 +595,24 @@ html[data-theme="dark"] .form-done .done-ic{background:#12251b;border-color:#2f6
 html[data-theme="dark"] .form-done b{color:#f1f2f6}
 html[data-theme="dark"] .form-done p{color:#b7b8c0}
 #console.form-open .c-stats,#console.form-open .c-pagehead{display:none}
+
+/* ---------- اللي مش ظاهر في المتجر: سطر هادي + ليستة صغيرة ---------- */
+.stat-note{display:block;margin-top:2px;font-style:normal;font-size:10.5px;font-weight:600;color:#a05a00}
+html[data-theme="dark"] .stat-note{color:#e0a44a}
+.c-hidden{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:9px 12px;
+  background:#fff8ec;border:1px solid #f0dcb4;border-radius:10px;font-size:12.5px;color:#6b4a12;font-weight:600}
+.c-hidden b{color:#8a5a00}
+.c-hidden .mini{margin-inline-start:auto;min-height:34px;padding:0 12px;font-size:12px;border-radius:999px;border:1.5px solid #e2c48c;background:#fff;color:#6b4a12;font-weight:700}
+.c-hidden .mini:hover{background:#fff2dc}
+.c-hidden-list{display:grid;gap:6px;margin:0 0 12px}
+.c-hrow{display:flex;align-items:center;gap:8px;padding:9px 11px;background:#fff;border:1px solid #e2e2e8;border-radius:10px;font-size:12.5px}
+.c-hrow-n{flex:1;min-width:0;font-weight:700;color:#242424;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-hrow small{color:#5c5c5c;font-size:11.5px;flex:0 0 auto}
+.c-hrow .mini{flex:0 0 auto;min-height:34px;padding:0 11px;font-size:12px;border-radius:8px;border:1.5px solid #cfcfd6;background:#fff;color:#242424;font-weight:700}
+html[data-theme="dark"] .c-hidden{background:#221a0d;border-color:#4a3a1a;color:#e8d3a8}
+html[data-theme="dark"] .c-hidden b{color:#f0c274}
+html[data-theme="dark"] .c-hidden .mini{background:#2a2011;border-color:#5a4520;color:#f0c274}
+html[data-theme="dark"] .c-hrow{background:#151619;border-color:#2c2d33}
+html[data-theme="dark"] .c-hrow-n{color:#e8e9ef}
+html[data-theme="dark"] .c-hrow small{color:#b7b8c0}
+html[data-theme="dark"] .c-hrow .mini{background:#1b1c21;border-color:#3d3e46;color:#e8e9ef}
