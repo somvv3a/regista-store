@@ -6,7 +6,7 @@
   var ADMIN_EMAIL = "eslammosaad583@gmail.com";
   var SESSION_KEY = "regista_admin_session";
 
-  var STATE = { products: [], categories: [], orders: [], filter: "", token: null, views: {}, sortViews: "" };
+  var STATE = { products: [], categories: [], orders: [], filter: "", token: null, views: {}, sortViews: "", cat: "" };
 
   var CATS = [
     { id: "tarngat", name: "ترنجات" },
@@ -508,9 +508,30 @@
 
   function catName(id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.name : (id || "من غير قسم"); }
 
+  function renderChips() {
+    var host = $("#cat-chips");
+    if (!host) return;
+    var counts = {};
+    STATE.products.forEach(function (p) { counts[p.cat || ""] = (counts[p.cat || ""] || 0) + 1; });
+    var chips = [{ id: "", name: "الكل", n: STATE.products.length }];
+    CATS.forEach(function (c) {
+      if (!counts[c.id]) return;                     /* الأقسام اللي فيها منتجات بس */
+      chips.push({ id: c.id, name: c.name, n: counts[c.id] });
+    });
+    host.innerHTML = chips.map(function (c) {
+      var on = (STATE.cat || "") === c.id;
+      return '<button type="button" class="c-chip' + (on ? " on" : "") + '" role="tab" aria-selected="' + (on ? "true" : "false") +
+        '" data-cat="' + esc(c.id) + '">' + esc(c.name) + '<b>' + c.n + "</b></button>";
+    }).join("");
+  }
+
   function renderProducts() {
+    renderChips();
     var q = STATE.filter.trim();
-    var list = STATE.products.filter(function (p) { return !q || (p.name + " " + catName(p.cat)).indexOf(q) > -1; });
+    var list = STATE.products.filter(function (p) {
+      if (STATE.cat && (p.cat || "") !== STATE.cat) return false;
+      return !q || (p.name + " " + catName(p.cat)).indexOf(q) > -1;
+    });
     if (STATE.sortViews) {
       list = list.slice().sort(function (a, b) {
         var av = STATE.views[a.id] || 0, bv = STATE.views[b.id] || 0;
@@ -518,7 +539,7 @@
       });
     }
     var host = $("#products-list");
-    if (!list.length) { host.innerHTML = '<div class="empty">مفيش منتجات بالبحث ده</div>'; return; }
+    if (!list.length) { host.innerHTML = '<div class="empty"><b>مفيش منتجات هنا</b>' + (STATE.cat ? "جرّب قسم تاني أو امسح البحث." : "مفيش منتج بالبحث ده.") + "</div>"; return; }
     host.innerHTML = list.map(function (p) {
       var img = p.images && p.images.length
         ? '<img src="' + esc(p.images[0]) + '" alt="" loading="lazy">'
@@ -569,6 +590,16 @@
     }
     return out;
   }
+
+  var chipsHost = $("#cat-chips");
+  if (chipsHost) chipsHost.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cat]");
+    if (!b) return;
+    STATE.cat = b.getAttribute("data-cat") || "";
+    renderProducts();
+    var host = $("#products-list");
+    if (host) { try { host.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (err) { host.scrollIntoView(); } }
+  });
 
   $("#products-list").addEventListener("click", function (e) {
     var priceBtn = e.target.closest("[data-price]");

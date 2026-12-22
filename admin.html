@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/admin.css?v=14">
+<link rel="stylesheet" href="/assets/css/admin.css?v=17">
 <link rel="icon" href="/assets/img/favicon-v2.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192-v2.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/img/icon-512-v2.png">
@@ -73,6 +73,7 @@
     </nav>
 
     <section id="tab-products" class="c-panel">
+      <div class="c-chips" id="cat-chips" role="tablist" aria-label="أقسام المتجر"></div>
       <div class="c-search"><input id="q" placeholder="دوّر على منتج…" autocomplete="off"></div>
       <div class="c-sort"><button class="mini" id="sort-views" type="button">ترتيب: الاسم</button></div>
       <p class="c-hint">دوس على السعر عشان تعدله — بيتحفظ لوحده. عمود «مشاهدات» بيزيد كل مرة حد يفتح صفحة المنتج.</p>
@@ -185,9 +186,21 @@
 </div>
 
 <script src="/assets/js/i18n.js?v=8"></script>
-<script src="/assets/js/console.js?v=15"></script>
+<script src="/assets/js/console.js?v=16"></script>
 <script src="assets/js/theme.js?v=2"></script>
 <script>
+/* ارتفاع الشريط العلوي بيتقاس فعليًا، عشان التابات الثابتة متغطيش المحتوى */
+(function () {
+  function setTopH() {
+    var t = document.querySelector(".c-top");
+    var h = t && t.offsetHeight ? t.offsetHeight : 57;
+    document.documentElement.style.setProperty("--c-top-h", h + "px");
+  }
+  setTopH();
+  window.addEventListener("resize", setTopH);
+  window.addEventListener("load", setTopH);
+  setTimeout(setTopH, 600);
+})();
 (function () {
   var i = document.getElementById("password"), b = document.getElementById("pw-eye");
   if (!i || !b) return;
