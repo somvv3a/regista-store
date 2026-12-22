@@ -6,7 +6,7 @@
   var ADMIN_EMAIL = "eslammosaad583@gmail.com";
   var SESSION_KEY = "regista_admin_session";
 
-  var STATE = { products: [], categories: [], orders: [], filter: "", token: null, views: {}, sortViews: "", cat: "" };
+  var STATE = { products: [], categories: [], orders: [], filter: "", token: null, views: {}, sort: "name", sortViews: "", cat: "" };
 
   var CATS = [
     { id: "tarngat", name: "ترنجات" },
@@ -545,19 +545,22 @@
       if (STATE.cat && (p.cat || "") !== STATE.cat) return false;
       return !q || (p.name + " " + catName(p.cat)).indexOf(q) > -1;
     });
-    if (STATE.sortViews) {
-      list = list.slice().sort(function (a, b) {
-        var av = STATE.views[a.id] || 0, bv = STATE.views[b.id] || 0;
-        return STATE.sortViews === "desc" ? bv - av : av - bv;
-      });
-    }
+    var mode = STATE.sort || "name";
+    list = list.slice().sort(function (a, b) {
+      if (mode === "views") return (STATE.views[b.id] || 0) - (STATE.views[a.id] || 0);
+      if (mode === "cat") {
+        var c = catName(a.cat).localeCompare(catName(b.cat), "ar");
+        if (c) return c;
+      }
+      return String(a.name || "").localeCompare(String(b.name || ""), "ar");
+    });
     var host = $("#products-list");
     if (!list.length) { host.innerHTML = '<div class="empty"><b>مفيش منتجات هنا</b>' + (STATE.cat ? "جرّب قسم تاني أو امسح البحث." : "مفيش منتج بالبحث ده.") + "</div>"; return; }
     host.innerHTML = list.map(function (p) {
       var img = p.images && p.images.length
         ? '<img src="' + esc(p.images[0]) + '" alt="" loading="lazy">'
         : '<span class="p-card-ph"><svg class="ph-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M4 16.2l4.4-4.4 3.6 3.6 3-3L20 15.6"/><circle cx="9.2" cy="9.2" r="1.3"/></svg><em>مفيش صورة</em><button type="button" class="mini ph-add" data-edit="' + esc(p.id) + '">ضيف صورة</button></span>';
-      var flags = (p.in_stock === false ? '<span class="stock-pill out">خلص</span>' : '') +
+      var flags = (p.in_stock === false ? '<span class="stock-pill out">نفد</span>' : '') +
         ((p.old && p.price && p.old > p.price) ? '<span class="stock-pill deal">عرض</span>' : '') +
         ((!p.images || !p.images.length) ? '<span class="stock-pill out">ناقصة صورة</span>' : '');
       var pills = detailPills(p).slice(0, 2).map(function (t) { return '<span class="p-pill">' + esc(t) + "</span>"; }).join("");
@@ -676,11 +679,15 @@
 
   $("#q").addEventListener("input", function () { STATE.filter = $("#q").value; renderProducts(); });
 
-  var sortBtn = $("#sort-views");
-  if (sortBtn) sortBtn.addEventListener("click", function () {
-    STATE.sortViews = STATE.sortViews === "" ? "desc" : (STATE.sortViews === "desc" ? "asc" : "");
-    sortBtn.textContent = STATE.sortViews === "desc" ? "ترتيب: الأكتر مشاهدة"
-      : STATE.sortViews === "asc" ? "ترتيب: الأقل مشاهدة" : "ترتيب: الاسم";
+  var sortBar = $("#c-sort");
+  if (sortBar) sortBar.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sort]");
+    if (!b) return;
+    STATE.sort = b.getAttribute("data-sort") || "name";
+    sortBar.querySelectorAll("[data-sort]").forEach(function (x) {
+      x.classList.toggle("is-on", x === b);
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
     renderProducts();
   });
 

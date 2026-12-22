@@ -508,3 +508,14 @@ html[data-theme="dark"] .c-stats .stat{background:#151619;border-color:#2a2b31}
 .c-top-actions .add-btn{order:-1}
 /* الشرايط في الكارت: اتنين بالكتير، ولو زاد حرف بيتلاشى بدل ما يتقطع */
 .p-card-pills{mask-image:linear-gradient(to left,#000 82%,transparent);-webkit-mask-image:linear-gradient(to left,#000 82%,transparent)}
+
+/* ---------- ترتيب المنتجات: تلات اختيارات باينه ---------- */
+.c-sort{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.c-sort-label{font-size:12px;color:var(--muted);font-weight:600}
+.c-sort .mini{min-height:34px;padding:0 12px;font-size:12.5px;border-radius:999px;border:1.5px solid var(--line-2);background:#fff;color:#242424;font-weight:600}
+.c-sort .mini:hover{background:#f5f5f7;border-color:#b9b9c1}
+.c-sort .mini.is-on{background:var(--red);border-color:var(--red);color:#fff}
+.c-sort .mini.is-on:hover{background:var(--red-2);border-color:var(--red-2)}
+html[data-theme="dark"] .c-sort-label{color:#b7b8c0}
+html[data-theme="dark"] .c-sort .mini{background:#1b1c21;border-color:#3d3e46;color:#e8e9ef}
+html[data-theme="dark"] .c-sort .mini.is-on{background:#dd3333;border-color:#dd3333;color:#fff}
