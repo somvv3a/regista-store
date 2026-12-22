@@ -57,6 +57,7 @@
 
   /* ---------- ٣) بارالاكس خفيف على صورة صفحة المنتج ---------- */
   function parallax() {
+    if (off()) return;
     var box = document.querySelector(".gallery-main");
     if (!box || box.getAttribute("data-par") === "1") return;
     var img = box.querySelector("#pd-main") || box.querySelector("img:not(.img-blur)");
@@ -132,7 +133,66 @@
   }
 
 
-  function run() { fade(); peek(); parallax(); hoverFx(); bands(); }
+  /* ---------- ٦) صف المنتجات في الرئيسية: بيمشي لوحده، ويقف تحت الإصبع ---------- */
+  function off() { return document.documentElement.classList.contains("motion-off"); }
+  function row() {
+    var host = document.getElementById("home-featured");
+    if (!host || host.getAttribute("data-row") === "1") return;
+    if (!host.querySelector(".card")) return;
+    host.setAttribute("data-row", "1");
+    host.classList.add("row");
+    host.innerHTML = host.innerHTML + host.innerHTML;
+    var rtl = true;
+    try { rtl = getComputedStyle(host).direction === "rtl"; } catch (e) {}
+    var paused = 0, dragging = false, sx = 0, sl = 0, inView = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { rootMargin: "80px 0px" }).observe(host);
+    }
+    host.addEventListener("touchstart", function () { paused = Date.now() + 2600; }, { passive: true });
+    host.addEventListener("touchmove", function () { paused = Date.now() + 2600; }, { passive: true });
+    host.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse") return;
+      dragging = true; sx = e.clientX; sl = host.scrollLeft;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      host.scrollLeft = sl - (e.clientX - sx);
+    });
+    window.addEventListener("pointerup", function () { dragging = false; paused = Date.now() + 1800; });
+    var acc = 0;
+    function frame() {
+      requestAnimationFrame(frame);
+      if (document.hidden || !inView || dragging || off() || Date.now() < paused) return;
+      acc += 0.42;
+      if (acc < 1) return;
+      var step = Math.floor(acc); acc -= step;
+      host.scrollLeft += (rtl ? -1 : 1) * step;
+      var half = host.scrollWidth / 2;
+      if (rtl) { if (host.scrollLeft <= -half + 1) host.scrollLeft += half; }
+      else { if (host.scrollLeft >= half - 1) host.scrollLeft -= half; }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- ٧) زرار إيقاف الحركة ---------- */
+  function motionToggle() {
+    var foot = document.querySelector("footer");
+    if (!foot || document.getElementById("motion-toggle")) return;
+    var b = document.createElement("button");
+    b.id = "motion-toggle";
+    b.type = "button";
+    b.className = "motion-toggle" + (off() ? " is-off" : "");
+    b.innerHTML = "<i></i><span>" + (off() ? "تشغيل الحركة" : "إيقاف الحركة") + "</span>";
+    b.addEventListener("click", function () {
+      var isOff = document.documentElement.classList.toggle("motion-off");
+      try { localStorage.setItem("regista_motion", isOff ? "off" : "on"); } catch (e) {}
+      b.className = "motion-toggle" + (isOff ? " is-off" : "");
+      b.querySelector("span").textContent = isOff ? "تشغيل الحركة" : "إيقاف الحركة";
+    });
+    foot.appendChild(b);
+  }
+
+  function run() { fade(); peek(); parallax(); hoverFx(); bands(); row(); motionToggle(); }
   run();
   document.addEventListener("DOMContentLoaded", run);
   window.addEventListener("load", run);

@@ -52,3 +52,31 @@
 }
 @keyframes bandMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .card-media.hover .card-band{opacity:0}
+
+/* ---------- صف المنتجات اللي بيتحرك لوحده في الرئيسية ---------- */
+body[data-page="home"] #home-featured.row{
+  display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);padding-bottom:4px;
+}
+body[data-page="home"] #home-featured.row::-webkit-scrollbar{display:none}
+body[data-page="home"] #home-featured.row > .card{flex:0 0 auto;width:min(46vw,230px)}
+@media(min-width:760px){body[data-page="home"] #home-featured.row > .card{width:250px}}
+
+/* ---------- زرار إيقاف الحركة ---------- */
+footer .motion-toggle{
+  display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+  background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:999px;
+  padding:7px 15px;font-size:12px;color:rgba(255,255,255,.72);cursor:pointer;
+  transition:border-color .25s ease,color .25s ease;
+}
+footer .motion-toggle:hover{border-color:rgba(255,255,255,.45);color:#fff}
+footer .motion-toggle i{width:7px;height:7px;border-radius:50%;background:#dd3333;display:block}
+footer .motion-toggle.is-off i{background:#767676}
+
+/* ---------- الحركة اتوقفت ---------- */
+html.motion-off *,html.motion-off *::before,html.motion-off *::after{
+  animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;
+}
+html.motion-off .card-media .card-band-track{animation:none!important;transform:none!important}
+html.motion-off .gpar{transform:none!important}

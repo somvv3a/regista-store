@@ -222,14 +222,42 @@
       '<small>' + (small || "الصورة قريباً من المحل") + '</small></div>';
   }
   function waLink(text) { return "https://wa.me/" + CFG.store.whatsapp + "?text=" + encodeURIComponent(text); }
-  /* شريط صغير بيتحرك على صورة كل كارت — زي المرجع اللي العميل بعته */
+  /* شريط صغير بيتحرك على صورة كل كارت — بيعرض تفاصيل المنتج نفسها من وصفه */
+  var DETAILS = [
+    [/نص سوستة|نصف سوستة|نص سحاب/, "نص سوستة"],
+    [/سوستة كاملة|سحاب كامل|بسوستة|بسحاب/, "سوستة كاملة"],
+    [/سوستة|سحاب/, "سوستة"],
+    [/تطريز/, "تطريز"],
+    [/مطبوع|طبع/, "مطبوع"],
+    [/كامو/, "نقشة كامو"],
+    [/نقشة/, "نقشة"],
+    [/شبك/, "شبك"],
+    [/وتر بروف|مقاوم للماء|مضاد للماء/, "وتر بروف"],
+    [/قطن/, "قطن"],
+    [/بوليستر/, "بوليستر"],
+    [/أوفر سايز|اوفر سايز|واسع/, "أوفر سايز"],
+    [/حزام مطاطي/, "حزام مطاطي"],
+    [/ياقة واقفة/, "ياقة واقفة"],
+    [/أكمام مطاطية|اساور مطاطية/, "أكمام مطاطية"],
+    [/جيوب/, "جيوب"],
+    [/سنون/, "نعل بسنون"],
+    [/مبطن/, "مبطن"],
+    [/دراي|dry/i, "دراي فيت"],
+    [/خطوط/, "خطوط"]
+  ];
   function bandTags(p) {
+    if (!p || p.cat === "shoes") return [];           /* الأحذية من غير شريط */
+    var text = String(p.desc || "") + " " + String(p.details || "") + " " + String(p.name || "");
     var out = [];
-    var cn = catName(p.cat); if (cn) out.push(cn);
-    if (p.sizes && p.sizes.length) out.push("مقاسات " + p.sizes.slice(0, 4).join(" · "));
-    if (!p.price) out.push("السعر على واتساب");
-    if (p.badge) out.push(p.badge);
-    if (out.length < 2) out.push("ريجستا ستور");
+    for (var i = 0; i < DETAILS.length && out.length < 4; i++) {
+      var re = DETAILS[i][0], label = DETAILS[i][1];
+      if (out.indexOf(label) > -1) continue;
+      if (re.test(text)) out.push(label);
+    }
+    /* لو السوستة اتقالت بتفصيلها، مش محتاجين الكلمة العامة */
+    if (out.indexOf("سوستة كاملة") > -1 || out.indexOf("نص سوستة") > -1) {
+      out = out.filter(function (x) { return x !== "سوستة"; });
+    }
     return out;
   }
   function bandHTML(p) {
