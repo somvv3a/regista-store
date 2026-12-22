@@ -193,6 +193,8 @@
   function cartCount() { return getCart().reduce(function (n, l) { return n + (Number(l.qty) || 0); }, 0); }
   function paintCount() { els("[data-cart-count]").forEach(function (n) { n.textContent = cartCount(); }); }
   function addToCart(id, size, color, qty) {
+    var prod = productById(id);
+    if (prod && prod.in_stock === false) { toast(T("المنتج ده خلص دلوقتي — كلمنا نجيبهولك")); return; }
     var c = getCart();
     var key = [id, size || "", color || ""].join("|");
     var line = c.filter(function (l) { return [l.id, l.size || "", l.color || ""].join("|") === key; })[0];
@@ -286,9 +288,11 @@
     var priceHtml = p.price
       ? '<div class="card-price"><b>' + money(p.price) + '</b>' + (p.old ? '<s>' + money(p.old) + '</s>' : '') + '</div>'
       : '<div class="card-price"><b class="ask">السعر على واتساب</b></div>';
-    var action = p.price
-      ? '<button class="card-add" data-add="' + esc(p.id) + '">أضف للسلة</button>'
-      : '<a class="card-add" href="' + waLink(T("استفسار عن: ") + p.name) + '" target="_blank" rel="noopener noreferrer">اسأل على واتساب</a>';
+    var action = (p.price && p.in_stock === false)
+      ? '<a class="card-add" href="' + waLink(T("استفسار عن: ") + p.name) + '" target="_blank" rel="noopener noreferrer">خلص دلوقتي — اسأل على واتساب</a>'
+      : (p.price
+        ? '<button class="card-add" data-add="' + esc(p.id) + '">أضف للسلة</button>'
+        : '<a class="card-add" href="' + waLink(T("استفسار عن: ") + p.name) + '" target="_blank" rel="noopener noreferrer">اسأل على واتساب</a>');
     return '<article class="card">' + media +
         '<div class="card-body">' +
           '<span class="card-cat">' + esc(catName(p.cat)) + '</span>' +
@@ -591,10 +595,15 @@
     if (!p.details) { var dr = el("#pd-details-row"); if (dr) dr.style.display = "none"; }
     var pdDate = el("#pd-date");
     if (pdDate) pdDate.textContent = p.date ? p.date : "—";
+    var qtyRow = el("#pd-qty") ? el("#pd-qty").closest(".qty") : null;
     if (!p.price) {
-      var qg = el("#pd-qty-group"), ab = el("#pd-add");
-      if (qg) qg.style.display = "none";
+      var ab = el("#pd-add");
+      if (qtyRow) qtyRow.style.display = "none";
       if (ab) ab.style.display = "none";
+    } else if (p.in_stock === false) {
+      var ab2 = el("#pd-add");
+      if (qtyRow) qtyRow.style.display = "none";
+      if (ab2) { ab2.disabled = true; ab2.textContent = T("خلص دلوقتي — اطلبه على واتساب"); }
     }
     var sizeHost = el("#pd-sizes"), colorHost = el("#pd-colors");
     var chosen = { size: (p.sizes || [])[0] || "", color: (p.colors || [])[0] || "", qty: 1 };
