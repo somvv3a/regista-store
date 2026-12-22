@@ -182,8 +182,8 @@
       try { host.scrollTo({ left: target, behavior: "smooth" }); }
       catch (e) { host.scrollLeft = target; }
     }
-    setInterval(step, 5000);
-    setTimeout(step, 2500);
+    setInterval(step, 3000);
+    setTimeout(step, 1500);
   }
 
   /* ---------- ٧) زرار إيقاف الحركة ---------- */
