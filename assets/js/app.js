@@ -274,6 +274,7 @@
   function cardHTML(p) {
     var off = p.old && p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
     var badge = p.badge || (off ? T("عرض") : "");
+    var stockBadge = p.in_stock === false ? '<span class="card-stock out">' + T("غير متوفر") + '</span>' : '';
     var hasImg = p.images && p.images.length && p.images[0];
     var href = "product.html?id=" + encodeURIComponent(p.id);
     var frames = hasImg ? p.images.slice(0, 4).map(function (src, i) {
@@ -289,13 +290,14 @@
       ? '<div class="card-price"><b>' + money(p.price) + '</b>' + (p.old ? '<s>' + money(p.old) + '</s>' : '') + '</div>'
       : '<div class="card-price"><b class="ask">السعر على واتساب</b></div>';
     var action = (p.price && p.in_stock === false)
-      ? '<a class="card-add" href="' + waLink(T("استفسار عن: ") + p.name) + '" target="_blank" rel="noopener noreferrer">خلص دلوقتي — اسأل على واتساب</a>'
+      ? '<a class="card-add" href="' + waLink(T("استفسار عن: ") + p.name) + '" target="_blank" rel="noopener noreferrer">' + T("اسأل على واتساب") + '</a>'
       : (p.price
         ? '<button class="card-add" data-add="' + esc(p.id) + '">أضف للسلة</button>'
         : '<a class="card-add" href="' + waLink(T("استفسار عن: ") + p.name) + '" target="_blank" rel="noopener noreferrer">اسأل على واتساب</a>');
     return '<article class="card">' + media +
         '<div class="card-body">' +
           '<span class="card-cat">' + esc(catName(p.cat)) + '</span>' +
+          stockBadge +
           '<h3 class="card-title"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
           priceHtml + action +
         '</div></article>';
@@ -584,7 +586,10 @@
     el("#pd-cat").textContent = catName(p.cat);
     el("#pd-title").textContent = p.name;
     var stk = el(".stock");
-    if (stk) stk.innerHTML = p.in_stock === false ? '<i style="background:#c0392b"></i> خلص دلوقتي — كلمنا نجيبهولك' : '<i></i> متوفر في المحل';
+    if (stk) {
+      stk.classList.toggle("out", p.in_stock === false);
+      stk.innerHTML = p.in_stock === false ? '<i></i> ' + T("غير متوفر") : '<i></i> ' + T("متوفر في المحل");
+    }
     el("#pd-price").innerHTML = p.price
       ? '<b>' + money(p.price) + "</b>" + (p.old ? '<s>' + money(p.old) + "</s>" : "") + (p.old ? '<span class="save">' + T("وفّر") + " " + money(p.old - p.price) + "</span>" : "")
       : '<b class="ask">السعر على واتساب</b>';
@@ -608,7 +613,7 @@
     } else if (p.in_stock === false) {
       var ab2 = el("#pd-add");
       if (qtyRow) qtyRow.style.display = "none";
-      if (ab2) { ab2.disabled = true; ab2.textContent = T("خلص دلوقتي — اطلبه على واتساب"); }
+      if (ab2) { ab2.disabled = true; ab2.textContent = T("غير متوفر — اطلبه على واتساب"); }
     }
     var sizeHost = el("#pd-sizes"), colorHost = el("#pd-colors");
     var chosen = { size: (p.sizes || [])[0] || "", color: (p.colors || [])[0] || "", qty: 1 };
