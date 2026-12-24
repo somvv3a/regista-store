@@ -18,11 +18,18 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-v2.png">
 <script>(function(){try{if(localStorage.getItem("regista_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/css/theme-dark.css?v=1">
+<link rel="stylesheet" href="/assets/css/login-bg.css?v=1">
 </head>
 <body class="console">
 
 <!-- شاشة الدخول -->
 <div id="login-screen">
+  <!-- خلفية شاشة الدخول: وهج أحمر خفيف + شعار المحل كعلامة مائية كبيرة -->
+  <div id="login-bg" aria-hidden="true">
+    <div class="lb-glow"></div>
+    <div class="lb-mark"></div>
+  </div>
+
   <div class="login-card">
     <div class="login-logo"><img class="brand-mark" src="/assets/img/icon-192-v2.png" alt="ريجستا ستور" width="42" height="42" loading="eager" decoding="async"></div>
     <h1>ريجستا ستور</h1>
