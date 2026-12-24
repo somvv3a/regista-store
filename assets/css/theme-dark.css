@@ -103,7 +103,7 @@ html[data-theme="dark"] .p-row img,html[data-theme="dark"] .p-row .thumb-ph{back
 html{color-scheme:light}
 html[data-theme="dark"]{color-scheme:dark}
 
-select,.field select,.shop-tools select,.console select{
+select,.field select,.shop-tools select,.c-form select{
   -webkit-appearance:none;appearance:none;
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%231b1d15' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;
@@ -112,12 +112,20 @@ select,.field select,.shop-tools select,.console select{
   padding-inline-start:34px;
   padding-inline-end:14px;
 }
-[dir="ltr"] select,[dir="ltr"] .field select,[dir="ltr"] .shop-tools select{background-position:right 14px center}
-html[data-theme="dark"] select,html[data-theme="dark"] .field select,html[data-theme="dark"] .shop-tools select,html[data-theme="dark"] .console select{
+[dir="ltr"] select,[dir="ltr"] .field select,[dir="ltr"] .shop-tools select,[dir="ltr"] .c-form select{background-position:right 14px center}
+html[data-theme="dark"] select,html[data-theme="dark"] .field select,html[data-theme="dark"] .shop-tools select,html[data-theme="dark"] .c-form select{
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23f4efe4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;
   background-position:left 14px center;
   background-size:12px 8px;
 }
-html[data-theme="dark"][dir="ltr"] select,html[data-theme="dark"][dir="ltr"] .field select,html[data-theme="dark"][dir="ltr"] .shop-tools select{background-position:right 14px center}
+html[data-theme="dark"][dir="ltr"] select,html[data-theme="dark"][dir="ltr"] .field select,html[data-theme="dark"][dir="ltr"] .shop-tools select,html[data-theme="dark"][dir="ltr"] .c-form select{background-position:right 14px center}
 html[data-theme="dark"] select option{background:#16181a;color:#f4efe4}
+/* لوحة الأدمن عندها skin فاتح بـ background مختصر، فمحتاجين أولوية أعلى للسهـم */
+.c-form select{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%231b1d15' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:left 14px center!important;
+  background-size:12px 8px!important;
+}
+[dir="ltr"] .c-form select{background-position:right 14px center!important}
