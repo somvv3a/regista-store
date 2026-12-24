@@ -434,3 +434,94 @@ html[data-theme="dark"] .hero-copy::after{background:#f2f2f4;color:#0e0f11}
   .about,.contact-card,.site-footer .foot-grid{animation:none!important}
   .card,.cat,.card-media img{transition:none!important;transform:none!important}
 }
+
+/* ============================================================
+   لوحة التحكم — نفس اللغة البصرية، بس أداة شغل:
+   صفوف واضحة، فورم واضح، والحمرة للحاجات اللي بتعدّل أو تمسح.
+   ============================================================ */
+body.console{background:var(--cream);color:var(--ink)}
+body.console .c-top{
+  background:var(--night);border-bottom:0;color:#fcf6ea;
+  box-shadow:0 10px 26px -22px rgba(12,14,11,.9);
+}
+body.console .c-brand b{color:#fcf6ea}
+body.console .c-brand small{color:rgba(252,246,234,.55)}
+body.console .c-top .mini{
+  background:rgba(252,246,234,.10);border-color:rgba(252,246,234,.26);color:#fcf6ea;
+}
+body.console .c-top .mini:hover{background:rgba(252,246,234,.2);border-color:rgba(252,246,234,.45);color:#fff}
+body.console .c-top .btn-primary{background:var(--red);border-color:var(--red);color:#fff}
+body.console .c-wrap{max-width:1120px;padding:18px 14px 40px}
+body.console .c-pagehead h1,body.console .c-pagehead b{color:var(--ink-2);font-weight:800;letter-spacing:-.6px}
+
+/* الأرقام */
+body.console .c-stats{gap:10px}
+body.console .stat{
+  background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:14px;
+  box-shadow:0 14px 28px -26px rgba(20,22,15,.7);
+}
+body.console .stat b{font-size:20px;color:var(--ink-2)}
+body.console .stat small{color:var(--muted)}
+
+/* التابات والفلاتر */
+body.console .c-tab{
+  background:#fffdf8;border:1px solid var(--line);border-radius:999px;
+  padding:9px 16px;margin-bottom:0;color:var(--ink);font-weight:600;
+}
+body.console .c-tab:hover{background:var(--cream-3);color:var(--ink-2)}
+body.console .c-tab.active{background:var(--night);border-color:var(--night);color:#fcf6ea;font-weight:700}
+body.console .c-tab.active .dot{background:var(--red)}
+body.console .c-tabs{border-bottom:0;gap:8px;flex-wrap:wrap;padding-bottom:2px}
+body.console .c-chip{
+  background:#fffdf8;border:1px solid var(--line-2);color:var(--ink);border-radius:999px;min-height:38px;
+}
+body.console .c-chip.active,body.console .c-chip[aria-pressed="true"]{
+  background:var(--night);border-color:var(--night);color:#fcf6ea;font-weight:700;
+}
+body.console .c-search input,body.console .c-sort select,
+body.console .c-form input,body.console .c-form textarea,body.console .c-form select,
+body.console .login-card input{
+  background:#fffdf8;border:1px solid var(--line-2);border-radius:12px;color:var(--ink);
+  font-family:inherit;
+}
+body.console .c-form input:focus,body.console .c-form textarea:focus,body.console .c-form select:focus,
+body.console .c-search input:focus,body.console .login-card input:focus{
+  outline:2px solid var(--red);outline-offset:1px;border-color:var(--red);
+}
+body.console .c-form label,body.console .c-form .lbl{color:var(--ink);font-weight:600;font-size:12.5px}
+
+/* الكروت والصفوف */
+body.console .p-card,body.console .p-row,body.console .o-card,body.console .c-form,
+body.console .size-edit,body.console .photo-thumb,body.console .acc-mail,body.console .c-note{
+  background:#fffdf8;border:1px solid var(--line);border-radius:18px;
+}
+body.console .p-card{overflow:hidden;box-shadow:0 16px 32px -30px rgba(20,22,15,.75)}
+body.console .p-card-media{background:var(--cream-3)}
+body.console .p-row{border-radius:14px;box-shadow:none}
+body.console .p-row:nth-child(even){background:#fff9ee}
+body.console .p-card-body,body.console .o-card{padding:12px}
+body.console .o-card+.o-card{margin-top:10px}
+body.console .o-head b{color:var(--ink-2)}
+body.console .o-status{border-radius:999px}
+
+/* الأزرار */
+body.console .mini{border-radius:999px;background:#fffdf8;border:1px solid var(--line-2);color:var(--ink-2);font-weight:600}
+body.console .mini:hover{background:var(--cream-3);border-color:var(--ink-2)}
+body.console .mini.danger{color:var(--red);border-color:rgba(216,56,47,.45);background:#fffdf8}
+body.console .mini.danger:hover{background:var(--red);border-color:var(--red);color:#fff}
+body.console .btn-primary{background:var(--red);border-color:var(--red);border-radius:999px}
+body.console .c-form-actions .btn{border-radius:999px}
+
+/* شاشة الدخول: أرضية داكنة وكارت فاتح */
+body.console #login-screen{background:var(--night)}
+body.console .login-card{
+  background:#fffdf8;border:0;border-radius:24px;box-shadow:0 40px 80px -50px rgba(0,0,0,.9);
+}
+body.console .login-card h1{color:var(--ink-2);font-weight:800}
+body.console .login-card p{color:var(--muted)}
+body.console .login-err:not(:empty){background:var(--red-wash);border:1px solid rgba(216,56,47,.35);color:#a82020;border-radius:12px}
+body.console .forgot a{color:var(--ink)}
+
+/* مفيش حركة جوه لوحة التحكم: أداة شغل مش عرض */
+body.console *,body.console *::before,body.console *::after{animation:none!important}
+body.console .p-card,body.console .p-row,body.console .stat,body.console .mini{transition:background .15s ease,border-color .15s ease,color .15s ease}
