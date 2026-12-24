@@ -99,27 +99,26 @@ html[dir="rtl"] .head-search button{border-radius:999px 0 0 999px}
 .hero-stats div{border-inline-start:1px solid rgba(244,231,197,.18)}
 .hero-stats div b{color:#fcf6ea}
 
-/* فقاعة تعليق صغيرة زي الريل */
+/* فقاعة تعليق مربوطة بزاوية كارت الهيرو زي ما التفاعل بيقع في الريل */
 @media(min-width:900px){
-  .hero-copy::after{
+  .hero-inner::before{
     content:"شكلها تحفة 👌";
-    position:absolute;inset-inline-end:0;top:-4px;
+    position:absolute;top:18px;inset-inline-start:20px;
     background:#fcf6ea;color:var(--night);
-    border-radius:999px;padding:7px 14px;font-size:11.5px;font-weight:700;
-    box-shadow:0 10px 24px -14px rgba(0,0,0,.9);pointer-events:none;
+    border-radius:999px;padding:7px 15px;font-size:11.5px;font-weight:700;
+    box-shadow:0 12px 26px -16px rgba(0,0,0,.95);pointer-events:none;z-index:3;
   }
 }
 
 
-/* سكريم على الصورة عشان الكلام يبان: أغمق ناحية الكلام */
+/* الصورة نفسها تفضل واضحة، والتغميق بس ناحية الكلام */
 @media(min-width:760px){
-  html[dir="rtl"] .hero-media::after{
-    background:linear-gradient(to left,rgba(12,14,11,.95) 0%,rgba(12,14,11,.8) 28%,rgba(12,14,11,.32) 56%,rgba(12,14,11,0) 82%),
-               linear-gradient(180deg,rgba(12,14,11,.4),rgba(12,14,11,0) 42%);
+  .hero-media::before{filter:brightness(1.24) contrast(1.04) saturate(1.06)}
+  html[dir="rtl"] .hero::after{
+    background:linear-gradient(to right,rgba(12,14,11,0) 0%,rgba(12,14,11,.12) 42%,rgba(12,14,11,.74) 64%,rgba(12,14,11,.88) 82%,rgba(12,14,11,.95) 100%);
   }
-  html[dir="ltr"] .hero-media::after{
-    background:linear-gradient(to right,rgba(12,14,11,.95) 0%,rgba(12,14,11,.8) 28%,rgba(12,14,11,.32) 56%,rgba(12,14,11,0) 82%),
-               linear-gradient(180deg,rgba(12,14,11,.4),rgba(12,14,11,0) 42%);
+  html[dir="ltr"] .hero::after{
+    background:linear-gradient(to left,rgba(12,14,11,0) 0%,rgba(12,14,11,.12) 42%,rgba(12,14,11,.74) 64%,rgba(12,14,11,.88) 82%,rgba(12,14,11,.95) 100%);
   }
 }
 
