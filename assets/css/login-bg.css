@@ -1,0 +1,67 @@
+/* ===== خلفية شاشة الدخول =====
+   أرضية غامقة قريبة من السواد، وهج أحمر خفيف من لون المحل في النص،
+   وعلامة ريجستا (الـ R) كبيرة وقاتمة ورا الكارت كعلامة مائية دائرية.
+   الحركة كلها CSS transforms وبطيئة جدًا، ومفيش أي مكتبات.
+   الكارت واللي جواه زي ما هو بالظبط. */
+
+#login-screen{position:relative;background:#050505}
+#login-bg{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(56% 44% at 50% 44%,rgba(206,42,37,.30) 0%,rgba(140,26,23,.20) 34%,rgba(40,12,11,.52) 64%,rgba(6,6,6,.96) 88%),
+    linear-gradient(180deg,#0b0909 0%,#050505 60%,#050505 100%);
+  contain:paint;
+}
+
+/* الوهج الأحمر: طبقة لوحدها عشان تتحرك ببطء */
+#login-bg .lb-glow{
+  position:absolute;inset:-18%;
+  background:radial-gradient(40% 34% at 50% 46%,rgba(216,56,47,.34) 0%,rgba(216,56,47,.14) 45%,rgba(216,56,47,0) 72%);
+  transform:translate3d(0,0,0);
+}
+
+/* العلامة المائية: شعار المحل نفسه، دائري، كبير وقاتم ورا كل حاجة.
+   الصورة متحطة كـbackground (مش img) عشان تتلاشى أطرافها بهدوء من غير mask */
+#login-bg .lb-mark{
+  position:absolute;left:50%;top:46%;
+  width:min(118vmin,1000px);aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  opacity:.13;
+  border-radius:50%;
+  background-image:
+    radial-gradient(circle at 50% 50%,rgba(5,5,5,0) 26%,rgba(5,5,5,.30) 44%,rgba(5,5,5,.80) 58%,#050505 66%),
+    url("/assets/img/icon-512-v2.png");
+  background-size:cover,cover;
+  background-position:center,center;
+  background-repeat:no-repeat,no-repeat;
+}
+
+/* حركة بطيئة جدًا: انزلاق بسيط، مفيش وميض ولا قفزات لون */
+@keyframes lb-glow-drift{
+  from{transform:translate3d(-1.6%,-1.2%,0) scale(1.02)}
+  to{transform:translate3d(1.6%,1.4%,0) scale(1.08)}
+}
+@keyframes lb-mark-drift{
+  from{transform:translate(-50%,-50%) scale(1) rotate(-1.4deg)}
+  to{transform:translate(-50%,-50%) scale(1.05) rotate(1.4deg)}
+}
+/* ref.css بيمنع أي أنيميشن جوه اللوحة بـ!important — السطور دي بتسمح
+   بخلفية شاشة الدخول بس، باختصاص أعلى عشان تغلب القاعدة دي */
+#login-screen #login-bg .lb-glow{animation:lb-glow-drift 84s ease-in-out infinite alternate!important}
+#login-screen #login-bg .lb-mark{animation:lb-mark-drift 112s ease-in-out infinite alternate!important}
+
+/* الكارت فوق الخلفية ويفضل أوضح حاجة على الشاشة */
+#login-screen>.login-card{position:relative;z-index:2}
+
+/* موبايل: نفس الشكل، العلامة أصغر شوية عشان تبان كاملة */
+@media (max-width:640px){
+  #login-bg .lb-mark{width:min(140vmin,680px);top:42%;opacity:.1}
+  #login-bg .lb-glow{background:radial-gradient(58% 30% at 50% 44%,rgba(216,56,47,.30) 0%,rgba(216,56,47,.12) 48%,rgba(216,56,47,0) 74%)}
+}
+
+/* احترام تفضيل تقليل الحركة: نفس الخلفية، واقفة */
+@media (prefers-reduced-motion:reduce){
+  #login-screen #login-bg .lb-glow,#login-screen #login-bg .lb-mark{animation:none!important}
+  #login-bg .lb-mark{transform:translate(-50%,-50%)}
+  #login-bg .lb-glow{transform:none}
+}
