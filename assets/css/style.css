@@ -208,7 +208,9 @@ html.intro-on{overflow:hidden}
 .card-price{display:flex;align-items:baseline;gap:8px;margin-top:4px;flex-wrap:wrap}
 .card-price b{font-size:15.5px;font-weight:700;color:var(--red)}
 .card-price s{font-size:12.5px;color:var(--muted-2);text-decoration:line-through}
-.card-price .ask,.pd-price .ask{font-size:13.5px;font-weight:700;color:var(--red)}
+/* «السعر على واتساب» بنفس أحمر الأسعار بالظبط (نفس المتغير، مش لون جديد).
+   الاختصاص أعلى من قواعد ref.css/home-a.css عشان يغلبها مهما كان ترتيب الملفات */
+.card-price b.ask,.pd-price b.ask{font-size:13.5px;font-weight:700;color:var(--red)}
 .card-add{margin-top:9px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--red);background:var(--red);color:#fff;border-radius:var(--radius-lg);padding:10px 8px;font-size:12.5px;font-weight:700;letter-spacing:.01em;cursor:pointer;width:100%;transition:background .18s ease,border-color .18s ease}
 .card-add:hover{background:var(--red-2);border-color:var(--red-2)}
 .card-add[href]{background:transparent;color:var(--ink-2);border-color:var(--line-2)}
