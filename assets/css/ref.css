@@ -1,0 +1,436 @@
+/* ============================================================
+   ريجستا ستور — نسخة المعاينة (كريمي + كروت مدوّرة + ليدات داكنة)
+   ملف زيادة بس، بيتحمّل آخر حاجة، ومش بيلمس أي منطق أو ماركب في الموقع.
+   الألوان مأخوذة من الريل اللي بعته العميل: كريمي #f4e7c5 وداكن #0c0e0b.
+   ============================================================ */
+
+:root{
+  --cream:#fcf5e8;
+  --cream-2:#fffdf8;
+  --cream-3:#f4e9d6;
+  --night:#0c0e0b;
+  --night-2:#171a13;
+
+  --paper:var(--cream);
+  --panel:var(--cream-2);
+  --panel-2:#f8efdd;
+  --tile:var(--cream-3);
+  --black:var(--night);
+  --black-2:var(--night-2);
+
+  --ink:#1b1d15;
+  --ink-2:#0f110c;
+  --muted:#6d6b57;
+  --muted-2:#8b8770;
+
+  --line:rgba(20,22,15,.13);
+  --line-2:rgba(20,22,15,.24);
+
+  --red:#d8382f;
+  --red-2:#b62d25;
+  --red-wash:#f7d9d2;
+
+  --radius:16px; --radius-sm:11px; --radius-lg:22px;
+  --shadow:0 20px 44px -34px rgba(20,22,15,.6);
+}
+
+html{background:var(--cream)}
+body{background:var(--cream);color:var(--ink)}
+h1,h2,h3,h4{color:var(--ink-2);letter-spacing:-.4px}
+::selection{background:var(--night);color:var(--cream)}
+
+/* ============ الهيدر ============ */
+.topbar{background:transparent;border-bottom:1px solid var(--line);color:var(--muted)}
+.site-header{
+  background:rgba(244,231,197,.93);
+  -webkit-backdrop-filter:saturate(1.2) blur(12px);
+  backdrop-filter:saturate(1.2) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{padding:10px 14px}
+.brand-mark{border-radius:12px;box-shadow:0 6px 16px -10px rgba(20,22,15,.8)}
+.brand-txt small{color:var(--muted-2);letter-spacing:.18em}
+.nav a{border:0;border-radius:999px;padding:8px 13px;color:var(--ink);font-weight:500}
+.nav a:hover{background:rgba(12,14,11,.06);color:var(--ink-2)}
+.nav a.active{background:var(--night);color:var(--cream);font-weight:700;border:0}
+.cart-btn{background:var(--cream-2);border:1px solid var(--line);border-radius:999px;padding:7px 10px}
+.cart-count{background:var(--red);transform:none;margin-inline-start:0}
+.menu-toggle,.theme-toggle{border-radius:999px;background:var(--cream-2);border:1px solid var(--line)}
+.head-search{background:transparent;border-top:1px solid var(--line)}
+.head-search .hs-form{padding:9px 14px}
+.head-search input{background:var(--cream-2);border:1px solid var(--line);border-radius:999px 0 0 999px;height:40px}
+.head-search button{background:var(--night);border-radius:0 999px 999px 0;height:40px}
+html[dir="rtl"] .head-search input{border-radius:0 999px 999px 0}
+html[dir="rtl"] .head-search button{border-radius:999px 0 0 999px}
+
+/* ============ الأزرار ============ */
+.btn{border-radius:999px;padding:13px 24px;font-weight:700}
+.btn-primary{background:var(--red);border-color:var(--red)}
+.btn-primary:hover{background:var(--red-2);border-color:var(--red-2)}
+.btn-wa,.btn-ghost{background:var(--cream-2);border:1px solid var(--line-2);color:var(--ink-2)}
+.btn-wa:hover,.btn-ghost:hover{background:var(--night);color:var(--cream);border-color:var(--night)}
+
+/* ============ الهيرو ============ */
+.hero{
+  background:var(--night);
+  border:0;
+  border-radius:26px;
+  margin:12px 12px 0;
+  overflow:hidden;
+  box-shadow:0 30px 60px -46px rgba(12,14,11,.95);
+}
+.hero-media{background-color:var(--night)}
+.hero-media::after{background:linear-gradient(180deg,rgba(12,14,11,0) 40%,rgba(12,14,11,.55) 72%,var(--night) 100%)}
+.hero-inner{padding:26px 20px 30px}
+.hero-copy{position:relative;max-width:620px}
+.hero-eyebrow{
+  background:rgba(244,231,197,.14);
+  border:1px solid rgba(244,231,197,.34);
+  color:#f4e7c5;border-radius:999px;padding:6px 13px;
+  font-size:11px;letter-spacing:.06em;font-weight:700;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.hero h1{color:#fcf6ea;font-weight:800;font-size:clamp(30px,8vw,58px);line-height:1.1;letter-spacing:-1.2px;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.hero h1 em{color:#f4e7c5;box-shadow:inset 0 -.16em 0 rgba(216,56,47,.9)}
+.hero p{color:rgba(252,246,234,.82);font-size:clamp(13.5px,3.6vw,16px)}
+.hero-cta .btn-wa{background:transparent;border-color:rgba(244,231,197,.5);color:#fcf6ea}
+.hero-cta .btn-wa:hover{background:#f4e7c5;color:var(--night);border-color:#f4e7c5}
+.hero-stats{border-top:1px solid rgba(244,231,197,.18)}
+.hero-stats div{border-inline-start:1px solid rgba(244,231,197,.18)}
+.hero-stats div b{color:#fcf6ea}
+
+/* فقاعة تعليق مربوطة بصف الأزرار في الهيرو — مش عايمة في نص الصورة */
+@media(min-width:900px){
+  .hero-cta::after{
+    content:"شكلها تحفة 👌";
+    align-self:center;margin-inline-start:8px;
+    background:#fcf6ea;color:var(--night);
+    border-radius:999px;padding:8px 15px;font-size:11.5px;font-weight:700;
+    box-shadow:0 12px 26px -16px rgba(0,0,0,.95);pointer-events:none;
+  }
+  html.lang-en .hero-cta::after{content:"Looks great 👌"}
+}
+
+
+/* الصورة نفسها تفضل واضحة، والتغميق بس ناحية الكلام */
+@media(min-width:760px){
+  .hero-media::before{filter:brightness(1.24) contrast(1.04) saturate(1.06)}
+  html[dir="rtl"] .hero::after{
+    background:linear-gradient(to right,rgba(12,14,11,0) 0%,rgba(12,14,11,.12) 42%,rgba(12,14,11,.74) 64%,rgba(12,14,11,.88) 82%,rgba(12,14,11,.95) 100%);
+  }
+  html[dir="ltr"] .hero::after{
+    background:linear-gradient(to left,rgba(12,14,11,0) 0%,rgba(12,14,11,.12) 42%,rgba(12,14,11,.74) 64%,rgba(12,14,11,.88) 82%,rgba(12,14,11,.95) 100%);
+  }
+}
+
+/* ============ الشريط المتحرك ============ */
+.ticker{background:var(--night);color:#f4e7c5;border-radius:999px;margin:14px 12px 0;padding:10px 0}
+.ticker-item{font-size:12px;letter-spacing:.02em}
+.ticker-item i{background:rgba(244,231,197,.7);border-radius:50%;transform:none}
+
+/* ============ شرايط الثقة ============ */
+.features{gap:10px;padding:18px 0 6px}
+.feature{
+  background:var(--cream-2);border:1px solid var(--line);border-radius:18px;
+  padding:14px 14px;gap:12px;align-items:flex-start;
+  box-shadow:0 2px 0 rgba(20,22,15,.03),0 16px 30px -26px rgba(20,22,15,.6);
+}
+.feature svg{width:20px;height:20px;stroke:var(--red);stroke-width:1.8;margin-top:1px}
+.feature b{font-size:12.5px;color:var(--ink-2)}
+.feature small{font-size:11.5px;color:var(--muted);line-height:1.6}
+
+/* ============ الأقسام والليدات ============ */
+.section{padding:clamp(34px,5.5vw,64px) 0}
+.section-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;justify-content:space-between}
+.section-head > div{display:block;min-width:0}
+.section-head > a{margin-inline-start:auto}
+.section-head h2{font-weight:800;letter-spacing:-1px}
+.section-head p{color:var(--muted)}
+.section-head > a{
+  background:var(--cream-2);border:1px solid var(--line-2);border-radius:999px;
+  padding:7px 14px;font-size:11.5px;font-weight:700;letter-spacing:0;
+  color:var(--ink-2);white-space:nowrap;
+}
+.section-head > a:hover{background:var(--night);color:var(--cream);border-color:var(--night)}
+
+/* الليد الداكن الصغير اللي فوق كل عنوان */
+.section-head > div::before{
+  display:none;content:"";width:max-content;
+  background:var(--night);color:#f4e7c5;
+  border-radius:999px;padding:6px 14px;margin-bottom:12px;
+  font-size:11px;font-weight:700;letter-spacing:.02em;
+}
+.section-panel .section-head > div::before{display:inline-flex;content:"أقسام المتجر"}
+section:has(#home-featured) .section-head > div::before{display:inline-flex;content:"الأكثر طلباً"}
+section:has(#home-offers) .section-head > div::before{display:inline-flex;content:"عروض وخصومات"}
+section:has(.about) .section-head > div::before{display:inline-flex;content:"عن المتجر"}
+.section-contact .section-head > div::before{display:inline-flex;content:"تواصل معنا"}
+html.lang-en .section-panel .section-head > div::before{content:"Categories"}
+html.lang-en section:has(#home-featured) .section-head > div::before{content:"Most wanted"}
+html.lang-en section:has(#home-offers) .section-head > div::before{content:"Offers"}
+html.lang-en section:has(.about) .section-head > div::before{content:"About the shop"}
+html.lang-en .section-contact .section-head > div::before{content:"Contact"}
+
+/* فقاعة تعليق على قسم المنتجات */
+section:has(#home-featured) .section-head::after{
+  content:"خدت مقاسي من هنا 🙂";
+  order:1;margin-inline:auto 10px;
+  background:var(--cream-2);border:1px solid var(--line);color:var(--ink);
+  border-radius:999px;padding:6px 13px;font-size:11px;font-weight:600;
+  box-shadow:0 10px 22px -18px rgba(20,22,15,.9);white-space:nowrap;
+}
+@media(max-width:640px){section:has(#home-featured) .section-head::after{display:none}}
+
+/* لوحة الأقسام: كارت كريمي مدوّر حوالين الشبكة */
+.section-panel{background:transparent}
+.section-panel > .wrap{
+  background:var(--cream-3);border:1px solid var(--line);border-radius:26px;
+  padding:22px 14px;box-shadow:0 22px 50px -42px rgba(20,22,15,.8);
+}
+
+/* ============ كروت الأقسام ============ */
+.cats{gap:10px}
+.cat{
+  background:var(--cream-3);border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;padding:0;
+}
+.cat img{border-radius:0;aspect-ratio:4/5}
+.cat::after{height:52%;background:linear-gradient(0deg,rgba(12,14,11,.62),rgba(12,14,11,0))}
+.cat > div{padding:11px 10px}
+.cat b{
+  display:inline-block;background:var(--night);color:#f4e7c5;
+  border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;
+}
+.cat span{display:block;margin-top:5px;color:rgba(252,246,234,.75);font-size:10.5px}
+
+/* ============ كروت المنتجات ============ */
+.grid{gap:12px}
+.card{
+  background:var(--cream-2);border:1px solid var(--line);border-radius:20px;
+  padding:9px 9px 11px;box-shadow:0 18px 34px -30px rgba(20,22,15,.75);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 24px 44px -30px rgba(20,22,15,.8)}
+.card-media{background:var(--cream-3);border-radius:14px;overflow:hidden;border:0}
+.card-media img{mix-blend-mode:multiply;padding:3%}
+.card-body{padding:10px 3px 0}
+.card-title{color:var(--ink-2);font-weight:600;font-size:13px}
+.card-title a:hover{color:var(--red)}
+.card-price b{color:var(--red);font-weight:800;font-size:15.5px}
+.card-price s{color:var(--muted-2)}
+.card-price .ask{color:var(--muted);font-weight:600}
+.card-add{
+  background:var(--night);color:#f4e7c5;border:1px solid var(--night);
+  border-radius:999px;padding:11px 10px;font-size:11.5px;font-weight:700;letter-spacing:0;
+}
+.card-add:hover{background:var(--red);border-color:var(--red);color:#fff}
+.card-add[href]{background:transparent;color:var(--ink-2);border:1px solid var(--line-2)}
+.card-add[href]:hover{background:var(--night);color:var(--cream);border-color:var(--night)}
+.card-badge{background:var(--night);color:#f4e7c5;border-radius:999px;font-size:10px;letter-spacing:.02em;padding:4px 9px}
+.card-off{background:var(--red);color:#fff;border-radius:999px}
+.skel{background:var(--cream-2);border-radius:20px}
+
+/* ============ البانر ============ */
+.offer{
+  background:var(--night);border-radius:26px;overflow:hidden;border:0;
+  box-shadow:0 30px 60px -46px rgba(12,14,11,.95);
+}
+.offer-media{border-radius:0}
+.offer-body{padding:26px 20px 30px}
+.offer-body h3{color:#fcf6ea;font-weight:800;letter-spacing:-.8px}
+.offer-body p{color:rgba(252,246,234,.78)}
+.offer-tag{
+  background:rgba(244,231,197,.14);border:1px solid rgba(244,231,197,.34);
+  color:#f4e7c5;border-radius:999px;letter-spacing:.04em;font-size:10.5px;
+}
+.offer-body .btn-primary{background:var(--red)}
+
+/* ============ عن المتجر ============ */
+.about-media img{border-radius:22px;border:1px solid var(--line)}
+.about h2{font-weight:800}
+.about p{color:var(--ink);opacity:.86}
+.about li{color:var(--ink);opacity:.92}
+.about li svg{stroke:var(--red)}
+.about .btn-ghost{margin-top:6px}
+
+/* ============ التواصل ============ */
+.contact-grid{gap:10px}
+.contact-card{
+  background:var(--cream-2);border:1px solid var(--line);border-radius:18px;
+  padding:16px;box-shadow:0 16px 32px -30px rgba(20,22,15,.8);
+}
+.contact-card .ic{background:var(--night);color:#f4e7c5;border-radius:12px}
+.contact-card b{color:var(--ink-2)}
+.contact-card a,.contact-card span{color:var(--muted)}
+
+/* ============ الفوتر ============ */
+.site-footer{
+  background:var(--night);color:rgba(252,246,234,.72);
+  border-radius:26px 26px 0 0;margin:20px 12px 0;padding:34px 0 96px;
+}
+.site-footer .brand-txt b{color:#fcf6ea}
+.site-footer .brand-txt small{color:rgba(252,246,234,.5)}
+.site-footer .brand-mark{border-radius:12px}
+.site-footer h4{color:#f4e7c5;font-size:12px;letter-spacing:.06em}
+.site-footer a{color:rgba(252,246,234,.8)}
+.site-footer a:hover{color:#f4e7c5}
+.site-footer p{color:rgba(252,246,234,.6)}
+.foot-bottom{border-top:1px solid rgba(252,246,234,.14);color:rgba(252,246,234,.5)}
+
+/* ============ شريط الموبايل ============ */
+.mobile-bar{
+  background:rgba(244,231,197,.94);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+}
+.mobile-bar .btn{padding:12px 14px}
+
+/* ============ صفحة المتجر ============ */
+.page-head{padding:16px 0 2px}
+.page-head h1{font-weight:800;letter-spacing:-1px}
+.page-head--band{
+  background:var(--night);color:#fcf6ea;
+  border-radius:24px;margin:12px 0 6px;padding:24px 20px 26px;
+  box-shadow:none;clip-path:none;
+}
+.page-head--band h1{color:#fcf6ea}
+.page-head--band p{color:rgba(252,246,234,.78)}
+.crumbs{color:var(--muted-2);padding-top:12px}
+.chips{gap:8px}
+.chip{background:var(--cream-2);border:1px solid var(--line-2);border-radius:999px;font-weight:600}
+.chip:hover{border-color:var(--night)}
+.chip.active{background:var(--night);border-color:var(--night);color:var(--cream)}
+.chip.chip-sub{background:transparent;color:var(--muted)}
+.chip.chip-sub.active{background:transparent;border-color:var(--night);color:var(--ink-2)}
+.shop-tools input,.shop-tools select{
+  background:var(--cream-2);border:1px solid var(--line-2);border-radius:999px;color:var(--ink);
+}
+.sort-row{border-color:var(--line);color:var(--muted)}
+
+/* ============ صفحة المنتج ============ */
+.gallery-main,.gallery-thumbs button{border-radius:20px;overflow:hidden}
+.gallery-thumbs button{border:1px solid var(--line)}
+.pd-skel{background:linear-gradient(180deg,var(--cream-2),var(--cream-3))}
+.pd-skel-mark{color:var(--ink-2)}
+.note,.toast{border-radius:16px}
+.swipe-hint{background:rgba(252,246,234,.9);color:var(--ink)}
+
+/* ============ سلة ============ */
+.line,.cart-item,.sum{border-radius:18px}
+
+/* ============ تابلت/ديسكتوب ============ */
+@media(min-width:760px){
+  .hero{margin:16px 16px 0;border-radius:30px}
+  .hero-inner{padding:56px 34px 54px}
+  .ticker{margin:16px 16px 0}
+  .section-panel > .wrap{padding:30px 26px;border-radius:30px}
+  .grid{gap:16px}
+  .card{border-radius:22px;padding:11px 11px 13px}
+  .card-media{border-radius:16px}
+  .offer{border-radius:30px}
+  .offer-body{padding:40px 36px}
+  .site-footer{margin:28px 16px 0;border-radius:30px 30px 0 0;padding-bottom:34px}
+  .section-head > a{font-size:12px;padding:8px 16px}
+}
+@media(min-width:1100px){
+  .grid{gap:18px}
+}
+
+/* ============ الوضع الداكن: يفضل زي ما هو ============ */
+html[data-theme="dark"] .site-header{background:rgba(14,15,17,.94)}
+html[data-theme="dark"] .mobile-bar{background:rgba(14,15,17,.94)}
+html[data-theme="dark"] .head-search input,
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .section-head > a,
+html[data-theme="dark"] .shop-tools input,
+html[data-theme="dark"] .shop-tools select{background:var(--panel);border-color:var(--line-2);color:var(--ink)}
+html[data-theme="dark"] .card{background:var(--panel);border-color:var(--line)}
+html[data-theme="dark"] .card-media{background:#ededed}
+html[data-theme="dark"] .feature{background:var(--panel);border-color:var(--line)}
+html[data-theme="dark"] .contact-card{background:var(--panel)}
+html[data-theme="dark"] .section-panel > .wrap{background:var(--panel);border-color:var(--line)}
+html[data-theme="dark"] .cart-btn{background:var(--panel)}
+html[data-theme="dark"] .cat{background:var(--tile)}
+html[data-theme="dark"] .section-head > div::before{background:#f2f2f4;color:#0e0f11}
+html[data-theme="dark"] .cat b{background:#f2f2f4;color:#0e0f11}
+html[data-theme="dark"] .card-add{background:#f2f2f4;color:#0e0f11;border-color:#f2f2f4}
+html[data-theme="dark"] .card-add:hover{background:var(--red);color:#fff}
+html[data-theme="dark"] .nav a.active{background:#f2f2f4;color:#0e0f11}
+html[data-theme="dark"] .mobile-bar .btn-wa{background:var(--panel);color:var(--ink)}
+html[data-theme="dark"] .section-head::after{background:var(--panel);color:var(--ink)}
+html[data-theme="dark"] .hero-copy::after{background:#f2f2f4;color:#0e0f11}
+
+/* ============================================================
+   الحركة — transform و opacity بس، من غير أي مكتبة.
+   كل حاجة بتبدأ ظاهرة، والحركة بتتضاف بس لو المتصفح بيدعمها
+   أو الجافاسكريبت شغال، فلو الجافاسكريبت مقفول الموقع زي ما هو.
+   ============================================================ */
+@keyframes refRise{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
+@keyframes refPillIn{from{opacity:0;transform:translate3d(0,10px,0) scale(.96)}to{opacity:1;transform:none}}
+@keyframes refBandIn{from{opacity:0;transform:translate3d(0,16px,0) scale(.985)}to{opacity:1;transform:none}}
+
+/* دخول الهيرو: الكلام بيوصل بعد الصورة بشق ثانية */
+@media(prefers-reduced-motion:no-preference){
+  .hero h1{animation:refRise .8s cubic-bezier(.2,.7,.2,1) .08s both}
+  .hero-eyebrow{animation:refPillIn .5s cubic-bezier(.2,.7,.2,1) .02s both}
+  .hero p{animation:refRise .8s cubic-bezier(.2,.7,.2,1) .2s both}
+  .hero-cta{animation:refRise .8s cubic-bezier(.2,.7,.2,1) .3s both}
+  .hero-cta::after{animation:refPillIn .5s cubic-bezier(.2,.7,.2,1) .55s both}
+}
+
+/* العنابر الداكنة وشرايط الأقسام: بتظهر مع الدخول */
+@media(prefers-reduced-motion:no-preference){
+  .page-head--band{animation:refBandIn .6s cubic-bezier(.2,.7,.2,1) both}
+  .chip{animation:refPillIn .4s cubic-bezier(.2,.7,.2,1) both}
+  .chip:nth-child(1){animation-delay:.02s}
+  .chip:nth-child(2){animation-delay:.05s}
+  .chip:nth-child(3){animation-delay:.08s}
+  .chip:nth-child(4){animation-delay:.11s}
+  .chip:nth-child(5){animation-delay:.14s}
+  .chip:nth-child(6){animation-delay:.17s}
+  .chip:nth-child(7){animation-delay:.2s}
+  .chip:nth-child(8){animation-delay:.23s}
+  .chip:nth-child(n+9){animation-delay:.26s}
+}
+
+/* ظهور بالسكرول: تايم لاين المتصفح نفسه، صفر جافاسكريبت */
+@supports (animation-timeline: view()){
+  @media(prefers-reduced-motion:no-preference){
+    .section-head,.section-panel>.wrap,.offer,.about,.contact-card,.site-footer .foot-grid,.section>.wrap>p{
+      animation-name:refRise;
+      animation-duration:1ms;
+      animation-timing-function:linear;
+      animation-fill-mode:both;
+      animation-timeline:view();
+      animation-range:entry 6% cover 30%;
+    }
+    .offer{animation-name:refBandIn;animation-range:entry 4% cover 34%}
+  }
+}
+
+/* هوفر: رفعة صغيرة وظل وصورة بتكبر بهدوء — على الأجهزة اللي فيها ماوس بس */
+@media(hover:hover) and (pointer:fine){
+  .card{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease}
+  .card:hover{transform:translate3d(0,-5px,0);box-shadow:0 30px 54px -30px rgba(20,22,15,.6);border-color:var(--line-2)}
+  html.motion .card:hover .card-media img{transform:scale(1.06);transition-duration:.9s}
+  .cat{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+  .cat:hover{transform:translate3d(0,-4px,0);box-shadow:0 26px 46px -30px rgba(20,22,15,.65)}
+  html.motion .cat:hover img,.cat:hover img{transform:scale(1.05)}
+  .section-head>a{transition:background .2s ease,color .2s ease,border-color .2s ease}
+  .chip{transition:background .2s ease,color .2s ease,border-color .2s ease}
+}
+
+/* تنقّل ناعم بين عناصر الصفحة */
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  body[data-page="shop"] .chips{scroll-behavior:smooth}
+}
+
+/* أي جهاز طالب حركة أقل: مفيش أي حاجة بتتحرك */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero h1,.hero p,.hero-cta,.hero-eyebrow,.hero-cta::after,
+  .page-head--band,.chip,.section-head,.section-panel>.wrap,.offer,
+  .about,.contact-card,.site-footer .foot-grid{animation:none!important}
+  .card,.cat,.card-media img{transition:none!important;transform:none!important}
+}
