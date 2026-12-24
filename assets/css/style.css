@@ -211,6 +211,7 @@ html.intro-on{overflow:hidden}
 /* «السعر على واتساب» بنفس أحمر الأسعار بالظبط (نفس المتغير، مش لون جديد).
    الاختصاص أعلى من قواعد ref.css/home-a.css عشان يغلبها مهما كان ترتيب الملفات */
 .card-price b.ask,.pd-price b.ask{font-size:13.5px;font-weight:700;color:var(--red)}
+.card-stock{display:inline-flex;align-items:center;width:max-content;margin-top:5px;padding:3px 9px;border:1px solid #f0c4c4;border-radius:999px;background:#fdeeee;color:#d8382f;font-size:12px;font-weight:700;line-height:1.4}
 .card-add{margin-top:9px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--red);background:var(--red);color:#fff;border-radius:var(--radius-lg);padding:10px 8px;font-size:12.5px;font-weight:700;letter-spacing:.01em;cursor:pointer;width:100%;transition:background .18s ease,border-color .18s ease}
 .card-add:hover{background:var(--red-2);border-color:var(--red-2)}
 .card-add[href]{background:transparent;color:var(--ink-2);border-color:var(--line-2)}
@@ -313,6 +314,8 @@ select:focus{outline:none;border-color:var(--line-2)}
 .pd-price s{color:var(--muted-2);font-size:15px}
 .pd-price .save{background:var(--red-wash);border:0;color:var(--red-2);font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
 .stock{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ok);margin-bottom:12px}
+.stock.out{color:#d8382f;font-weight:700}
+.stock.out i{background:#d8382f}
 .stock i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
 .pd-desc{color:var(--muted);font-size:14px;margin:12px 0 18px;line-height:1.9}
 .pd-desc p{margin:0}
