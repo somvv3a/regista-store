@@ -5,10 +5,11 @@ name: Weekly database backup
 # Snapshots are committed to the `db-backups` branch, not to main, so they stay
 # out of the deployed site and do not trigger a deploy.
 #
-# Tables: products, settings, product_views (publishable key) plus orders
-# (service role key, kept in the SUPABASE_SERVICE_ROLE_KEY repository secret).
-# Orders are hidden from the publishable key by row level security, which is
-# why they need the service role key.
+# This repository is public, so customer orders are never committed in the clear.
+# orders.json is encrypted to orders.json.enc before the commit and the plain
+# file is deleted; the commit step refuses to run if a plain orders.json is
+# staged. Decrypt with the BACKUP_PASSPHRASE secret - the command is repeated in
+# every snapshot's README.
 
 on:
   schedule:
@@ -111,6 +112,45 @@ jobs:
           done
           echo "orders: $total rows, $(wc -c <"$out/orders.json") bytes"
 
+      - name: Encrypt the orders snapshot
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BACKUP_PASSPHRASE:-}" ]; then
+            echo "BACKUP_PASSPHRASE is missing - refusing to continue" >&2
+            exit 1
+          fi
+          stamp="$(date -u +%Y-%m-%d)"
+          out="backups/$stamp"
+          rows="$(jq length "$out/orders.json")"
+          printf '%s' "$BACKUP_PASSPHRASE" | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass stdin -in "$out/orders.json" -out "$out/orders.json.enc"
+          rm -f "$out/orders.json"
+          echo "$rows" > "$out/orders-rows.txt"
+          echo "orders: $rows rows encrypted into orders.json.enc"
+
+      - name: Guard against plaintext customer data
+        run: |
+          set -euo pipefail
+          stamp="$(date -u +%Y-%m-%d)"
+          out="backups/$stamp"
+          if [ -f "$out/orders.json" ]; then
+            echo "plaintext orders.json is present - refusing to commit" >&2
+            exit 1
+          fi
+          if [ ! -s "$out/orders.json.enc" ]; then
+            echo "orders.json.enc is missing or empty - refusing to commit" >&2
+            exit 1
+          fi
+          if jq -e . "$out/orders.json.enc" >/dev/null 2>&1; then
+            echo "orders.json.enc parses as JSON - it is not encrypted, refusing to commit" >&2
+            exit 1
+          fi
+          if grep -q -a -e 'customer_name' -e '"phone"' "$out/orders.json.enc"; then
+            echo "orders.json.enc contains readable order fields - refusing to commit" >&2
+            exit 1
+          fi
+
       - name: Write the manifest and prune old snapshots
         run: |
           set -euo pipefail
@@ -123,14 +163,23 @@ jobs:
             echo
             echo "| file | rows | bytes |"
             echo "| --- | ---: | ---: |"
-            for f in "$out"/*.json; do
+            for f in "$out"/products.json "$out"/settings.json "$out"/product_views.json; do
               echo "| $(basename "$f") | $(jq length "$f") | $(wc -c <"$f") |"
             done
+            echo "| orders.json.enc | $(cat "$out/orders-rows.txt") | $(wc -c <"$out/orders.json.enc") |"
             echo
             echo "products, settings, product_views: read with the publishable key."
-            echo "orders: read with the service role key from the"
-            echo "SUPABASE_SERVICE_ROLE_KEY repository secret, so row level security"
-            echo "does not hide them. Restoring orders needs that key as well."
+            echo
+            echo "orders.json.enc is the orders table encrypted with AES-256-CBC"
+            echo "(pbkdf2, 200000 iterations, salted) under the passphrase in the"
+            echo "BACKUP_PASSPHRASE repository secret and in the owner's vault."
+            echo "This repository is public, so orders are never stored here in the clear."
+            echo
+            echo "To restore the orders:"
+            echo
+            echo '    openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in orders.json.enc -out orders.json -pass stdin <<< "$BACKUP_PASSPHRASE"'
+            echo
+            echo "Live reads use the SUPABASE_SERVICE_ROLE_KEY repository secret."
           } > "$out/README.md"
           ls -1d backups/*/ | sort | head -n -"$KEEP_SNAPSHOTS" | xargs -r rm -rf
 
@@ -138,6 +187,10 @@ jobs:
         run: |
           set -euo pipefail
           git add -A backups
+          if git diff --cached --name-only | grep -q 'orders\.json$'; then
+            echo "a plaintext orders.json is staged - refusing to commit" >&2
+            exit 1
+          fi
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
