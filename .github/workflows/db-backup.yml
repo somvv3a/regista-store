@@ -125,9 +125,18 @@ jobs:
           out="backups/$stamp"
           rows="$(jq length "$out/orders.json")"
           printf '%s' "$BACKUP_PASSPHRASE" | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass stdin -in "$out/orders.json" -out "$out/orders.json.enc"
+          # Round-trip check: the ciphertext must decrypt back to the same rows,
+          # so a backup is never committed that the passphrase cannot open.
+          printf '%s' "$BACKUP_PASSPHRASE" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass stdin -in "$out/orders.json.enc" -out /tmp/orders.check.json
+          check="$(jq length /tmp/orders.check.json)"
+          if [ "$check" != "$rows" ]; then
+            echo "round-trip check failed: $check rows decrypted, $rows encrypted" >&2
+            exit 1
+          fi
+          rm -f /tmp/orders.check.json
           rm -f "$out/orders.json"
           echo "$rows" > "$out/orders-rows.txt"
-          echo "orders: $rows rows encrypted into orders.json.enc"
+          echo "orders: $rows rows encrypted into orders.json.enc (round-trip check passed)"
 
       - name: Guard against plaintext customer data
         run: |
