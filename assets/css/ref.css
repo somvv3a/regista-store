@@ -525,3 +525,47 @@ body.console .forgot a{color:var(--ink)}
 /* مفيش حركة جوه لوحة التحكم: أداة شغل مش عرض */
 body.console *,body.console *::before,body.console *::after{animation:none!important}
 body.console .p-card,body.console .p-row,body.console .stat,body.console .mini{transition:background .15s ease,border-color .15s ease,color .15s ease}
+
+/* ---------- تثبيت لغة اللوحة فوق سكين «الوضع الفاتح» القديم ---------- */
+html:not([data-theme="dark"]) body.console .c-stats .stat{
+  background:#fffdf8!important;border:1px solid var(--line)!important;border-radius:18px!important;
+}
+html:not([data-theme="dark"]) body.console .c-tab{
+  background:#fffdf8!important;border:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;
+  border-radius:999px!important;color:var(--ink)!important;font-weight:600;
+}
+html:not([data-theme="dark"]) body.console .c-tab.active{
+  background:var(--night)!important;border-color:var(--night)!important;color:#fcf6ea!important;font-weight:700;
+}
+html:not([data-theme="dark"]) body.console .c-tabs{border-bottom:0!important;margin-bottom:6px!important;gap:8px}
+html:not([data-theme="dark"]) body.console .c-chip{
+  background:#fffdf8!important;border:1px solid var(--line-2)!important;color:var(--ink)!important;
+}
+html:not([data-theme="dark"]) body.console .c-chip.on,html:not([data-theme="dark"]) body.console .c-chip.active{
+  background:var(--night)!important;border-color:var(--night)!important;color:#fcf6ea!important;
+}
+html:not([data-theme="dark"]) body.console .c-chip.on b,html:not([data-theme="dark"]) body.console .c-chip.active b{color:#fcf6ea!important}
+html:not([data-theme="dark"]) body.console .c-chips{border-bottom:0!important}
+html:not([data-theme="dark"]) body.console .c-sort{background:#fffdf8!important;border:1px solid var(--line)!important;border-radius:999px!important}
+html:not([data-theme="dark"]) body.console .c-sort .mini{background:#fffdf8!important;border:1px solid var(--line-2)!important;color:var(--ink)!important}
+html:not([data-theme="dark"]) body.console .c-sort .mini.is-on{
+  background:var(--night)!important;border-color:var(--night)!important;color:#fcf6ea!important;
+}
+html:not([data-theme="dark"]) body.console .c-top-actions .mini,
+html:not([data-theme="dark"]) body.console .c-top-actions .theme-toggle{
+  background:rgba(252,246,234,.10)!important;border:1px solid rgba(252,246,234,.26)!important;color:#fcf6ea!important;
+}
+html:not([data-theme="dark"]) body.console .c-top-actions .add-btn{
+  background:var(--red)!important;border-color:var(--red)!important;color:#fff!important;
+}
+html:not([data-theme="dark"]) body.console .c-search input{
+  background:#fffdf8!important;border:1px solid var(--line-2)!important;border-radius:999px!important;
+}
+html:not([data-theme="dark"]) body.console .p-card,
+html:not([data-theme="dark"]) body.console .o-card,
+html:not([data-theme="dark"]) body.console .c-form,
+html:not([data-theme="dark"]) body.console .login-card{background:#fffdf8!important;border:1px solid var(--line)!important}
+html:not([data-theme="dark"]) body.console .p-card{border-radius:18px!important}
+html:not([data-theme="dark"]) body.console .p-row{background:#fffdf8!important;border:1px solid var(--line)!important;border-radius:14px!important}
+html:not([data-theme="dark"]) body.console .p-row:nth-child(even){background:#fff9ee!important}
+html:not([data-theme="dark"]) body.console .empty{background:#fffdf8!important;border:1px dashed var(--line-2)!important}
