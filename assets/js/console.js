@@ -569,7 +569,7 @@
       var img = p.images && p.images.length
         ? '<img src="' + esc(p.images[0]) + '" alt="" loading="lazy">'
         : '<span class="p-card-ph"><svg class="ph-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M4 16.2l4.4-4.4 3.6 3.6 3-3L20 15.6"/><circle cx="9.2" cy="9.2" r="1.3"/></svg><em>مفيش صورة</em><button type="button" class="mini ph-add" data-edit="' + esc(p.id) + '">ضيف صورة</button></span>';
-      var flags = (p.in_stock === false ? '<span class="stock-pill out">نفد</span>' : '') +
+      var flags = (p.in_stock === false ? '<span class="stock-pill out">' + T("غير متوفر") + '</span>' : '') +
         ((p.old && p.price && p.old > p.price) ? '<span class="stock-pill deal">عرض</span>' : '') +
         ((!p.images || !p.images.length) ? '<span class="stock-pill out">ناقصة صورة</span>' : '');
       var pills = detailPills(p).slice(0, 2).map(function (t) { return '<span class="p-pill">' + esc(t) + "</span>"; }).join("");
@@ -584,7 +584,7 @@
           '<button class="p-price' + (p.price ? "" : " ask") + '" data-price="' + esc(p.id) + '">' + money(p.price) + '</button>' +
           (pills ? '<div class="p-card-pills">' + pills + '</div>' : '') +
           '<div class="p-actions">' +
-            '<button class="mini stock-btn ' + (p.in_stock === false ? "is-in" : "is-out") + '" data-stock="' + esc(p.id) + '">' + (p.in_stock === false ? "متوفر" : "خلص") + '</button>' +
+            '<button class="mini stock-btn ' + (p.in_stock === false ? "is-in" : "is-out") + '" data-stock="' + esc(p.id) + '">' + (p.in_stock === false ? T("متوفر") : T("غير متوفر")) + '</button>' +
             '<button class="mini edit-btn" data-edit="' + esc(p.id) + '">تعديل</button>' +
           '</div>' +
         '</div></article>';
