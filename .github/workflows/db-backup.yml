@@ -5,8 +5,10 @@ name: Weekly database backup
 # Snapshots are committed to the `db-backups` branch, not to main, so they stay
 # out of the deployed site and do not trigger a deploy.
 #
-# NOT included: orders. The publishable key cannot read the orders table (row
-# level security). Orders need a service role key and a separate export.
+# Tables: products, settings, product_views (publishable key) plus orders
+# (service role key, kept in the SUPABASE_SERVICE_ROLE_KEY repository secret).
+# Orders are hidden from the publishable key by row level security, which is
+# why they need the service role key.
 
 on:
   schedule:
@@ -22,6 +24,7 @@ env:
   SUPABASE_KEY: sb_publishable_drd89pAg_G5K0pfpJR8AUw_0x2_TvW6
   BACKUP_BRANCH: db-backups
   KEEP_SNAPSHOTS: "26"
+  PAGE_SIZE: "1000"
 
 jobs:
   backup:
@@ -45,7 +48,7 @@ jobs:
             git rm -rf . >/dev/null 2>&1 || true
           fi
 
-      - name: Download the tables
+      - name: Download the public tables
         run: |
           set -euo pipefail
           stamp="$(date -u +%Y-%m-%d)"
@@ -68,6 +71,46 @@ jobs:
           fetch settings
           fetch product_views
 
+      - name: Download orders with the service role key
+        env:
+          SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SERVICE_KEY:-}" ]; then
+            echo "SUPABASE_SERVICE_ROLE_KEY is missing - refusing to save a backup without orders" >&2
+            exit 1
+          fi
+          stamp="$(date -u +%Y-%m-%d)"
+          out="backups/$stamp"
+          mkdir -p "$out"
+          echo "[]" > "$out/orders.json"
+          start=0
+          total=0
+          while :; do
+            end=$((start + PAGE_SIZE - 1))
+            page="$(mktemp)"
+            curl -fsS "$SUPABASE_URL/rest/v1/orders?select=*" \
+              -H "apikey: $SERVICE_KEY" \
+              -H "Authorization: Bearer $SERVICE_KEY" \
+              -H "Range-Unit: items" \
+              -H "Range: $start-$end" \
+              -o "$page"
+            n="$(jq length "$page")"
+            if [ "$n" -eq 0 ]; then
+              rm -f "$page"
+              break
+            fi
+            jq -s 'add' "$out/orders.json" "$page" > "$out/orders.next"
+            mv "$out/orders.next" "$out/orders.json"
+            rm -f "$page"
+            total=$((total + n))
+            if [ "$n" -lt "$PAGE_SIZE" ]; then
+              break
+            fi
+            start=$((start + PAGE_SIZE))
+          done
+          echo "orders: $total rows, $(wc -c <"$out/orders.json") bytes"
+
       - name: Write the manifest and prune old snapshots
         run: |
           set -euo pipefail
@@ -84,9 +127,10 @@ jobs:
               echo "| $(basename "$f") | $(jq length "$f") | $(wc -c <"$f") |"
             done
             echo
-            echo "Orders are not backed up here: the publishable key cannot read the"
-            echo "orders table (row level security). Restoring orders needs a service"
-            echo "role key and a separate export."
+            echo "products, settings, product_views: read with the publishable key."
+            echo "orders: read with the service role key from the"
+            echo "SUPABASE_SERVICE_ROLE_KEY repository secret, so row level security"
+            echo "does not hide them. Restoring orders needs that key as well."
           } > "$out/README.md"
           ls -1d backups/*/ | sort | head -n -"$KEEP_SNAPSHOTS" | xargs -r rm -rf
 
