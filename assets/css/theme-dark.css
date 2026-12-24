@@ -98,3 +98,22 @@ html[data-theme="dark"] .c-tab{background:transparent;color:var(--muted)}
 html[data-theme="dark"] .c-tab.active{background:var(--red);border-color:var(--red);color:#fff}
 html[data-theme="dark"] .acc-mail{background:var(--panel-2)}
 html[data-theme="dark"] .p-row img,html[data-theme="dark"] .p-row .thumb-ph{background:#ededed}
+
+/* ===== 24 Dec: native controls must follow the page's scheme, not the OS ===== */
+html{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+
+select,.field select,.shop-tools select,.console select{
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%231b1d15' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:left 14px center;
+  background-size:12px 8px;
+  padding-inline-start:34px;
+  padding-inline-end:14px;
+}
+[dir="ltr"] select,[dir="ltr"] .field select,[dir="ltr"] .shop-tools select{background-position:right 14px center}
+html[data-theme="dark"] select,html[data-theme="dark"] .field select,html[data-theme="dark"] .shop-tools select{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23f4efe4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] select option{background:#16181a;color:#f4efe4}
