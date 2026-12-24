@@ -1,0 +1,102 @@
+name: Weekly database backup
+
+# Weekly snapshot of the Regista Store data. The Supabase project is on the free
+# plan, so there is no point-in-time recovery: these files are the fallback.
+# Snapshots are committed to the `db-backups` branch, not to main, so they stay
+# out of the deployed site and do not trigger a deploy.
+#
+# NOT included: orders. The publishable key cannot read the orders table (row
+# level security). Orders need a service role key and a separate export.
+
+on:
+  schedule:
+    - cron: "20 3 * * 1" # Mondays 03:20 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  SUPABASE_URL: https://mryslbdmcqzgpeednjuq.supabase.co
+  # Publishable key: already public in the store's own JavaScript.
+  SUPABASE_KEY: sb_publishable_drd89pAg_G5K0pfpJR8AUw_0x2_TvW6
+  BACKUP_BRANCH: db-backups
+  KEEP_SNAPSHOTS: "26"
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Switch to the backup branch
+        run: |
+          set -euo pipefail
+          git config user.name "regista-backup"
+          git config user.email "actions@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BACKUP_BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BACKUP_BRANCH"
+            git checkout -B "$BACKUP_BRANCH" "origin/$BACKUP_BRANCH"
+          else
+            git checkout --orphan "$BACKUP_BRANCH"
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+      - name: Download the tables
+        run: |
+          set -euo pipefail
+          stamp="$(date -u +%Y-%m-%d)"
+          out="backups/$stamp"
+          mkdir -p "$out"
+          fetch() {
+            local table="$1"
+            curl -fsS "$SUPABASE_URL/rest/v1/$table?select=*" \
+              -H "apikey: $SUPABASE_KEY" \
+              -H "Authorization: Bearer $SUPABASE_KEY" \
+              -o "$out/$table.json"
+            rows="$(jq length "$out/$table.json")"
+            echo "$table: $rows rows, $(wc -c <"$out/$table.json") bytes"
+            if [ "$table" = "products" ] && [ "$rows" -lt 1 ]; then
+              echo "products came back empty - refusing to save a useless backup" >&2
+              exit 1
+            fi
+          }
+          fetch products
+          fetch settings
+          fetch product_views
+
+      - name: Write the manifest and prune old snapshots
+        run: |
+          set -euo pipefail
+          stamp="$(date -u +%Y-%m-%d)"
+          out="backups/$stamp"
+          {
+            echo "# Regista Store data backup - $stamp (UTC)"
+            echo
+            echo "Source: $SUPABASE_URL"
+            echo
+            echo "| file | rows | bytes |"
+            echo "| --- | ---: | ---: |"
+            for f in "$out"/*.json; do
+              echo "| $(basename "$f") | $(jq length "$f") | $(wc -c <"$f") |"
+            done
+            echo
+            echo "Orders are not backed up here: the publishable key cannot read the"
+            echo "orders table (row level security). Restoring orders needs a service"
+            echo "role key and a separate export."
+          } > "$out/README.md"
+          ls -1d backups/*/ | sort | head -n -"$KEEP_SNAPSHOTS" | xargs -r rm -rf
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git add -A backups
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "data backup $(date -u +%Y-%m-%d)"
+          git push origin "$BACKUP_BRANCH"
