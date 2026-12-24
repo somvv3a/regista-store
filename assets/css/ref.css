@@ -5,15 +5,15 @@
    ============================================================ */
 
 :root{
-  --cream:#f4e7c5;
-  --cream-2:#fcf6ea;
-  --cream-3:#efe1c0;
+  --cream:#fcf5e8;
+  --cream-2:#fffdf8;
+  --cream-3:#f4e9d6;
   --night:#0c0e0b;
   --night-2:#171a13;
 
   --paper:var(--cream);
   --panel:var(--cream-2);
-  --panel-2:#f8efdb;
+  --panel-2:#f8efdd;
   --tile:var(--cream-3);
   --black:var(--night);
   --black-2:var(--night-2);
@@ -184,7 +184,7 @@ section:has(#home-featured) .section-head::after{
 /* لوحة الأقسام: كارت كريمي مدوّر حوالين الشبكة */
 .section-panel{background:transparent}
 .section-panel > .wrap{
-  background:var(--cream-2);border:1px solid var(--line);border-radius:26px;
+  background:var(--cream-3);border:1px solid var(--line);border-radius:26px;
   padding:22px 14px;box-shadow:0 22px 50px -42px rgba(20,22,15,.8);
 }
 
