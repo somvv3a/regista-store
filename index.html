@@ -130,6 +130,9 @@
 <script>(function(){try{if(localStorage.getItem("regista_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/css/theme-dark.css?v=1">
 <link rel="stylesheet" href="assets/css/media.css?v=7">
+<style>
+.about-media video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;border:0;border-radius:2px;background:var(--tile)}
+</style>
 </head>
 <body data-page="home">
 
@@ -312,11 +315,31 @@
   <div class="wrap">
     <div class="about">
       <div class="about-media">
-        <picture>
-          <source media="(max-width: 759px)" srcset="assets/img/hero-shop-780.webp">
-          <img src="assets/img/hero-shop-1100.webp" alt="واجهة محل ريجستا ستور" loading="lazy" width="1100" height="1100">
-        </picture>
+        <video id="shopVideo" class="about-video" autoplay muted loop playsinline preload="metadata"
+               poster="assets/img/hero-shop-1100.webp" width="1100" height="1100" aria-label="واجهة محل ريجستا ستور"></video>
       </div>
+      <script>
+      (function(){
+        var v=document.getElementById('shopVideo'); if(!v) return;
+        var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+        var small=window.matchMedia('(max-width: 759px)');
+        function apply(){
+          if(reduce.matches){ try{v.pause();}catch(e){} v.removeAttribute('src'); v.innerHTML=''; v.removeAttribute('data-b'); try{v.load();}catch(e){} return; }
+          var base = small.matches ? 'assets/video/shop-loop-780' : 'assets/video/shop-loop-1100';
+          if(small.matches) v.setAttribute('poster','assets/img/hero-shop-780.webp');
+          else v.setAttribute('poster','assets/img/hero-shop-1100.webp');
+          if(v.getAttribute('data-b')!==base){
+            v.setAttribute('data-b',base);
+            v.innerHTML='<source src="'+base+'.mp4" type="video/mp4"><source src="'+base+'.webm" type="video/webm">';
+            try{v.load();}catch(e){}
+          }
+          var p=v.play(); if(p&&p.catch)p.catch(function(){});
+        }
+        apply();
+        if(reduce.addEventListener) reduce.addEventListener('change',apply);
+        if(small.addEventListener) small.addEventListener('change',apply);
+      })();
+      </script>
       <div class="about-copy">
         <h2>عن ريجستا ستور</h2>
         <p>محل ملابس وأدوات رياضية في بنها، كوبري بلتان والصفا. بدأنا بإننا نجهز لاعيبة الكورة بأطقم وأدوات، وكبرنا بعدها لكل حد بيلعب جيم أو بيحب اللبس الرياضي.</p>
