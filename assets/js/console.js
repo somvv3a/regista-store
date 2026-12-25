@@ -299,6 +299,40 @@
     });
   }
 
+  /* ---------- صور المنتج على Supabase Storage (مش base64 جوه صف المنتج) ---------- */
+  var BUCKET = "products";
+  function dataUrlToBlob(dataUrl) {
+    return fetch(dataUrl).then(function (r) { return r.blob(); });
+  }
+  /* بترفع الصورة وبترجع الرابط العام بتاعها */
+  function uploadPhoto(dataUrl, productId, index) {
+    return ensureToken().then(function (tok) {
+      return dataUrlToBlob(dataUrl).then(function (blob) {
+        var ext = blob.type === "image/png" ? "png" : "jpg";
+        var path = productId + "/" + Date.now().toString(36) + "-" + index + "." + ext;
+        return fetch(SB_URL + "/storage/v1/object/" + BUCKET + "/" + path, {
+          method: "POST",
+          headers: {
+            "apikey": SB_KEY,
+            "Authorization": "Bearer " + tok,
+            "Content-Type": blob.type || "image/jpeg",
+            "cache-control": "max-age=31536000",
+            "x-upsert": "true"
+          },
+          body: blob
+        }).then(function (r) {
+          if (!r.ok) {
+            var err = new Error("upload-" + r.status);
+            err.upload = true;
+            err.status = r.status;
+            throw err;
+          }
+          return SB_URL + "/storage/v1/object/public/" + BUCKET + "/" + path;
+        });
+      });
+    });
+  }
+
   function openAccount() {
     var em = $("#acc-email");
     if (em) em.textContent = ADMIN_EMAIL;
@@ -1009,49 +1043,62 @@
     photos.forEach(function (p) { if (p && p.data && images.indexOf(p.data) < 0) images.push(p.data); });
     var urlVal = $("#f-image-url").value.trim();
     if (urlVal && images.indexOf(urlVal) < 0) images.push(urlVal);
-    var product = {
-      id: $("#f-id").value || ("p" + Date.now().toString(36)),
-      name: $("#f-name").value,
-      cat: $("#f-cat").value,
-      price: toNum($("#f-price").value),
-      old: toNum($("#f-old").value),
-      badge: $("#f-badge").value.trim(),
-      sizes: $("#f-sizes").value.split(/[\s,]+/).filter(Boolean),
-      colors: ($("#f-colors") ? $("#f-colors").value : "").split(/[,،\n]+/).map(function (s) { return s.trim(); }).filter(Boolean),
-      desc: $("#f-desc").value,
-      details: $("#f-details").value.trim(),
-      featured: $("#f-featured").checked,
-      images: images,
-      in_stock: $("#f-instock").checked
-    };
+    var isNew = !$("#f-id").value;
+    var pid = $("#f-id").value || ("p" + Date.now().toString(36));
+
+    function buildProduct(imgList) {
+      return {
+        id: pid,
+        name: $("#f-name").value,
+        cat: $("#f-cat").value,
+        price: toNum($("#f-price").value),
+        old: toNum($("#f-old").value),
+        badge: $("#f-badge").value.trim(),
+        sizes: $("#f-sizes").value.split(/[\s,]+/).filter(Boolean),
+        colors: ($("#f-colors") ? $("#f-colors").value : "").split(/[,،\n]+/).map(function (s) { return s.trim(); }).filter(Boolean),
+        desc: $("#f-desc").value,
+        details: $("#f-details").value.trim(),
+        featured: $("#f-featured").checked,
+        images: imgList,
+        in_stock: $("#f-instock").checked
+      };
+    }
+
+    var product = buildProduct(images);
     if (!product.name || !product.name.trim()) { note(T("اكتب اسم المنتج الأول")); return; }
     if (product.old !== null && !(product.old > 0)) { note("السعر قبل الخصم لازم يكون رقم أكبر من صفر — أو سيبه فاضي."); return; }
     if (product.old !== null && (!product.price || !(product.old > product.price))) { note("السعر قبل الخصم لازم يكون أكبر من السعر الحالي، وإلا مفيش خصم يتحسب."); return; }
     if (product.old !== null && !product.badge) product.badge = "عرض";
-    var row = productToRow(product);
-    var isNew = !$("#f-id").value;
+
     var btn = $("#save-btn");
     btn.disabled = true;
-    var req = isNew
-      ? sb("/rest/v1/products", { method: "POST", headers: { "Prefer": "return=representation" }, body: row })
-      : sb("/rest/v1/products?id=eq." + encodeURIComponent(product.id), { method: "PATCH", headers: { "Prefer": "return=representation" }, body: row });
-    req.then(function (rows) {
-      var saved = rowToProduct((rows && rows[0]) || row);
-      return saved;
-    }).then(function (saved) {
-      var i = STATE.products.findIndex(function (x) { return x.id === saved.id; });
-      if (i >= 0) STATE.products[i] = saved; else STATE.products.unshift(saved);
+    note("");
+    /* الصورة اللي لسه data: بتترفع على Storage وبنحفظ رابطها، والصورة اللي رابط أصلًا بتفضل زي ما هي */
+    var uploads = images.map(function (src, i) {
+      return String(src).indexOf("data:") === 0 ? uploadPhoto(src, pid, i) : Promise.resolve(src);
+    });
+    Promise.all(uploads).then(function (urls) {
+      var saved = buildProduct(urls);
+      var row = productToRow(saved);
+      var req = isNew
+        ? sb("/rest/v1/products", { method: "POST", headers: { "Prefer": "return=representation" }, body: row })
+        : sb("/rest/v1/products?id=eq." + encodeURIComponent(saved.id), { method: "PATCH", headers: { "Prefer": "return=representation" }, body: row });
+      return req.then(function (rows) { return rowToProduct((rows && rows[0]) || row); });
+    }).then(function (savedRow) {
+      var i = STATE.products.findIndex(function (x) { return x.id === savedRow.id; });
+      if (i >= 0) STATE.products[i] = savedRow; else STATE.products.unshift(savedRow);
       renderProducts(); renderStats();
       var doneTitle = $("#form-done-title");
       if (doneTitle) doneTitle.textContent = isNew ? "المنتج اتحفظ ✓" : "التعديل اتحفظ ✓";
       showForm(true, "تم الحفظ");
-      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (err2) { window.scrollTo(0, 0); }
       savedToast(isNew ? "المنتج اتحفظ ✓" : "التعديل اتحفظ ✓");
       btn.disabled = false;
     }).catch(function (err) {
-      if (err && err.status === 401) return sessionLost();
-      note("المنتج ماتحفظش — جرّب تاني.");
       btn.disabled = false;
+      if (err && err.status === 401) return sessionLost();
+      if (err && err.upload) { note("الصور ماترفعتش — جرّب تاني (المنتج ما اتحفظش)."); return; }
+      note("المنتج ماتحفظش — جرّب تاني.");
     });
   });
 
