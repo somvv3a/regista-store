@@ -123,8 +123,8 @@
       id: r.id, name: r.name, cat: r.category || "", sec: shoeSection(r), price: r.price,
       old: (r.old_price === null || r.old_price === undefined || !(Number(r.old_price) > 0)) ? null : Number(r.old_price),
       badge: r.badge || null,
-      images: images, sizes: sizes, colors: colors, desc: r.description || "", details: "",
-      price_note: r.price_note || "", in_stock: r.stock !== false, featured: false
+      images: images, sizes: sizes, colors: colors, desc: r.description || "", details: r.details || "",
+      price_note: r.price_note || "", in_stock: r.stock !== false, featured: r.featured === true
     };
   }
   function applyCatalog(products) {
@@ -198,7 +198,8 @@
     var c = getCart();
     var key = [id, size || "", color || ""].join("|");
     var line = c.filter(function (l) { return [l.id, l.size || "", l.color || ""].join("|") === key; })[0];
-    if (line) line.qty += qty; else c.push({ id: id, size: size || "", color: color || "", qty: qty });
+    if (line) { line.qty += qty; if (prod) { line.name = prod.name; line.price = prod.price; } }
+    else c.push({ id: id, size: size || "", color: color || "", qty: qty, name: prod ? prod.name : "", price: prod ? prod.price : null });
     saveCart(c);
   }
   function setQty(idx, qty) {
@@ -289,10 +290,14 @@
     var priceHtml = p.price
       ? '<div class="card-price"><b>' + money(p.price) + '</b>' + (p.old ? '<s>' + money(p.old) + '</s>' : '') + '</div>'
       : '<div class="card-price"><b class="ask">السعر على واتساب</b></div>';
+    /* منتج بأكثر من مقاس: الزبون يختار بنفسه في صفحة المنتج — مش بناخد أول مقاس عنه */
+    var pickSize = (p.sizes || []).length > 1;
     var action = (p.price && p.in_stock === false)
       ? '<a class="card-add" href="' + waLink(T("استفسار عن: ") + p.name) + '" target="_blank" rel="noopener noreferrer">' + T("اسأل على واتساب") + '</a>'
       : (p.price
-        ? '<button class="card-add" data-add="' + esc(p.id) + '">أضف للسلة</button>'
+        ? (pickSize
+          ? '<a class="card-add" href="' + href + '">' + T("اختار المقاس") + '</a>'
+          : '<button class="card-add" data-add="' + esc(p.id) + '">أضف للسلة</button>')
         : '<a class="card-add" href="' + waLink(T("استفسار عن: ") + p.name) + '" target="_blank" rel="noopener noreferrer">اسأل على واتساب</a>');
     return '<article class="card">' + media +
         '<div class="card-body">' +
@@ -690,7 +695,8 @@
       if (form) form.style.display = "grid";
       var total = 0, unpriced = 0;
       host.innerHTML = c.map(function (l, i) {
-        var p = productById(l.id) || { name: l.id, price: 0, images: [] };
+        /* لو المنتج اتشال من المتجر بعد ما اتضاف للسلة، نعرض الاسم والسعر اللي اتسجلوا وقتها */
+        var p = productById(l.id) || { name: l.name || l.id, price: (l.price === undefined ? null : l.price), images: [] };
         var hasPrice = p.price !== null && p.price !== undefined && p.price !== "" && !isNaN(Number(p.price));
         if (!hasPrice) unpriced += l.qty;
         var lineTotal = (Number(p.price) || 0) * l.qty;
@@ -730,13 +736,13 @@
       if (!c.length) { toast(T("السلة فاضية")); return; }
       var unpricedLines = 0;
       var lines = c.map(function (l, i) {
-        var p = productById(l.id) || { name: l.id, price: 0 };
+        var p = productById(l.id) || { name: l.name || l.id, price: (l.price === undefined ? null : l.price) };
         var opts = [l.size, l.color].filter(Boolean).join(" / ");
         var hasPrice = p.price !== null && p.price !== undefined && p.price !== "" && !isNaN(Number(p.price));
         if (!hasPrice) unpricedLines++;
         return (i + 1) + ") " + p.name + (opts ? " — " + opts : "") + " × " + l.qty + " = " + (hasPrice ? money(Number(p.price) * l.qty) : T("السعر على واتساب"));
       });
-      var total = c.reduce(function (n, l) { var p = productById(l.id) || { price: 0 }; return n + (Number(p.price) || 0) * l.qty; }, 0);
+      var total = c.reduce(function (n, l) { var p = productById(l.id) || { price: l.price }; return n + (Number(p.price) || 0) * l.qty; }, 0);
       var msg = T("طلب جديد من موقع ") + (CFG.store.nameEn || CFG.store.name || "ريجستا ستور") + "\n\n" + lines.join("\n") + T("\n\nالإجمالي: ") + money(total) + (unpricedLines ? T(" + سعر على واتساب") : "") +
         T("\n\nالاسم: ") + name + T("\nالموبايل: ") + phone + T("\nالعنوان: ") + addr + (notes ? T("\nملاحظات: ") + notes : "") + "\n\n" + location.origin + location.pathname;
       var order = { id: "ORD-" + Date.now().toString().slice(-6), ts: new Date().toISOString(), items: c, total: total, customer: { name: name, phone: phone, address: addr, notes: notes }, status: "new" };
@@ -747,7 +753,7 @@
         total: total,
         customer: { name: name, phone: phone, address: addr, notes: notes },
         items: c.map(function (l) {
-          var pp = productById(l.id) || { name: l.id, price: 0 };
+          var pp = productById(l.id) || { name: l.name || l.id, price: (l.price === undefined ? null : l.price) };
           return { id: l.id, name: pp.name, size: l.size || "", price: pp.price || 0, qty: l.qty };
         })
       };
