@@ -7,6 +7,8 @@
   var SESSION_KEY = "regista_admin_session";
 
   var STATE = { products: [], categories: [], orders: [], filter: "", token: null, views: {}, sort: "name", sortViews: "", cat: "" };
+  var ORDERS_PAGE = 60;
+  var ordersDone = false;
 
   var CATS = [
     { id: "tarngat", name: "ترنجات" },
@@ -538,9 +540,12 @@
     }).catch(function () {});
   }
 
-  function loadOrders() {
-    sb("/rest/v1/orders?select=*&order=created_at.desc&limit=60").then(function (rows) {
-      STATE.orders = (rows || []).filter(function (o) { return o.status !== "deleted"; });
+  function loadOrders(more) {
+    var from = more ? STATE.orders.length : 0;
+    return sb("/rest/v1/orders?select=*&order=created_at.desc&limit=" + ORDERS_PAGE + "&offset=" + from).then(function (rows) {
+      var list = (rows || []).filter(function (o) { return o.status !== "deleted"; });
+      ordersDone = (rows || []).length < ORDERS_PAGE;
+      STATE.orders = more ? STATE.orders.concat(list) : list;
       renderOrders();
       renderStats();
     }).catch(function (err) {
@@ -563,9 +568,18 @@
   function hasImage(p) { return !!(p && p.images && p.images.length); }
   function storeProducts() { return STATE.products.filter(hasImage); }
 
+  /* تاريخ اليوم بتوقيت القاهرة — الداتابيز بتخزن UTC، فمن غير كده أول ساعتين بعد نص الليل
+     يتحسبوا على اليوم اللي فات في «مبيعات النهاردة» */
+  function cairoDay(d) {
+    var t = d instanceof Date ? d : new Date(d);
+    if (isNaN(t.getTime())) return "";
+    try { return t.toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" }); }
+    catch (e) { return t.toISOString().slice(0, 10); }
+  }
+
   function renderStats() {
-    var today = new Date().toISOString().slice(0, 10);
-    var todays = STATE.orders.filter(function (o) { return String(o.created_at).slice(0, 10) === today && o.status !== "cancelled"; });
+    var today = cairoDay(new Date());
+    var todays = STATE.orders.filter(function (o) { return cairoDay(o.created_at) === today && o.status !== "cancelled"; });
     var waiting = STATE.orders.filter(function (o) { return !o.status || o.status === "new"; });
     var out = storeProducts().filter(function (p) { return p.in_stock === false; });
     var sales = todays.reduce(function (n, o) { return n + (Number(o.total) || 0); }, 0);
@@ -792,9 +806,13 @@
           '<span class="o-status ' + esc(st) + '">' + (st === "delivered" ? "اتسلّم" : st === "cancelled" ? "ملغي" : "جديد") + '</span>' +
         '</div></div>';
     }).join("");
+    /* لو فيه طلبات أقدم من اللي اتحمل، الزرار بيجيب الدفعة اللي بعدها */
+    if (!ordersDone) host.innerHTML += '<button type="button" class="mini" id="orders-more" style="margin:10px auto;display:block">شوف طلبات أقدم</button>';
   }
 
   $("#orders-list").addEventListener("click", function (e) {
+    var more = e.target.closest("#orders-more");
+    if (more) { more.disabled = true; more.textContent = "بيجيب…"; loadOrders(true); return; }
     var del = e.target.closest("[data-delete]");
     if (del) {
       var did = del.getAttribute("data-delete");
