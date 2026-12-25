@@ -25,6 +25,19 @@
   function $(s) { return document.querySelector(s); }
   function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+  /* الأرقام العربية (٠-٩) والفارسية (۰-۹) بتتحوّل ASCII قبل الحساب،
+     وإلا Number() ترجع NaN والسعر بيتحفظ فاضي من غير ما حد ياخد باله */
+  function toNum(v) {
+    if (v === null || v === undefined) return null;
+    var s = String(v)
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); })
+      .replace(/[٬,\s]/g, "")
+      .replace(/٫/g, ".");
+    if (s === "") return null;
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
   function isEn() { return !!(window.I18N && window.I18N.isEn()); }
   function T(x) { return window.I18N ? window.I18N.t(x) : x; }
   function money(n) { return n === null || n === undefined || n === "" ? "على واتساب" : Number(n).toLocaleString("en-US") + (isEn() ? " EGP" : " ج.م"); }
@@ -442,13 +455,14 @@
     };
   }
   function productToRow(p) {
+    var price = toNum(p.price), old = toNum(p.old);
     return {
       id: p.id,
       name: p.name,
       category: p.cat || "",
-      price: p.price === "" || p.price === null || p.price === undefined ? null : Number(p.price),
-      price_note: p.price === "" || p.price === null || p.price === undefined ? "السعر على واتساب" : null,
-      old_price: p.old === "" || p.old === null || p.old === undefined || !(Number(p.old) > 0) ? null : Number(p.old),
+      price: price,
+      price_note: price === null ? "السعر على واتساب" : null,
+      old_price: old !== null && old > 0 ? old : null,
       badge: p.badge ? String(p.badge).trim() : null,
       sizes: (p.sizes || []).join(" ") || null,
       colors: (p.colors || []).join("، ") || null,
@@ -664,7 +678,7 @@
     if (e.target.closest("[data-save]")) {
       var sid = e.target.closest("[data-save]").getAttribute("data-save");
       var val = $('[data-input="' + sid + '"]').value;
-      var price = val === "" ? null : Number(val);
+      var price = toNum(val);
       sb("/rest/v1/products?id=eq." + encodeURIComponent(sid), {
         method: "PATCH",
         headers: { "Prefer": "return=minimal" },
@@ -995,8 +1009,8 @@
       id: $("#f-id").value || ("p" + Date.now().toString(36)),
       name: $("#f-name").value,
       cat: $("#f-cat").value,
-      price: $("#f-price").value === "" ? null : Number($("#f-price").value),
-      old: $("#f-old").value === "" ? null : Number($("#f-old").value),
+      price: toNum($("#f-price").value),
+      old: toNum($("#f-old").value),
       badge: $("#f-badge").value.trim(),
       sizes: $("#f-sizes").value.split(/[\s,]+/).filter(Boolean),
       colors: ($("#f-colors") ? $("#f-colors").value : "").split(/[,،\n]+/).map(function (s) { return s.trim(); }).filter(Boolean),
