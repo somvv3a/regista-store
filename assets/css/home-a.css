@@ -26,10 +26,10 @@
    ومتقصوصة من ناحية الكلام اللي مش باين أصلاً، وحرفها بيدوب في الأسود بنعومة */
 @media(min-width:1101px){
   html[dir="rtl"] .hero-media{
-    background-size:auto;
+    background-size:990px auto;
     background-position:left top;
-    -webkit-mask-image:linear-gradient(to right,#000 0,#000 880px,rgba(0,0,0,.5) 1010px,rgba(0,0,0,0) 1100px);
-    mask-image:linear-gradient(to right,#000 0,#000 880px,rgba(0,0,0,.5) 1010px,rgba(0,0,0,0) 1100px);
+    -webkit-mask-image:linear-gradient(to right,#000 0,#000 792px,rgba(0,0,0,.5) 909px,rgba(0,0,0,0) 990px);
+    mask-image:linear-gradient(to right,#000 0,#000 792px,rgba(0,0,0,.5) 909px,rgba(0,0,0,0) 990px);
   }
 }
 
