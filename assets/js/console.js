@@ -773,7 +773,7 @@
     $("#f-cat").innerHTML = CATS.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join("");
   }
 
-  var photoData = "";
+  var photos = [];  /* [{src, data}] — كل الصور اللي اتاختارت، بالترتيب، وأول واحدة هي الأساسية */
 
   function fillForm(p) {
     var dn = $("#form-done"); if (dn) dn.hidden = true;
@@ -791,11 +791,11 @@
     $("#f-desc").value = p && p.desc ? p.desc : "";
     $("#f-featured").checked = false;
     $("#f-instock").checked = !(p && p.in_stock === false);
-    $("#f-image-url").value = p && p.images && p.images.length && p.images[0].indexOf("data:") !== 0 ? p.images[0] : "";
-    photoData = p && p.images && p.images[0] && p.images[0].indexOf("data:") === 0 ? p.images[0] : "";
-    showPreview(photoData);
-    extraPhotos = p && p.images ? p.images.slice(1).filter(function (x) { return x && String(x).length > 3; }) : [];
-    paintExtras();
+    var pImgs = (p && p.images ? p.images : []).filter(function (x) { return x && String(x).length > 3; });
+    var mainIsUrl = pImgs.length > 0 && String(pImgs[0]).indexOf("data:") !== 0;
+    $("#f-image-url").value = mainIsUrl ? pImgs[0] : "";
+    photos = (mainIsUrl ? pImgs.slice(1) : pImgs).map(function (src) { return { src: src, data: src }; });
+    paintPhotos();
     $("#save-btn").textContent = p ? "حفظ التعديلات" : "إضافة المنتج";
   }
 
@@ -830,66 +830,123 @@
     if (p && !p.hidden) goProducts();
   });
 
-  function showPreview(src) {
-    var box = $("#photo-preview");
-    if (!box) return;
-    var img = box.querySelector("img");
-    if (!src) { box.hidden = true; if (img) img.removeAttribute("src"); return; }
-    if (img) img.src = src;
-    box.hidden = false;
-  }
-
-  var extraPhotos = [];
-
-  function paintExtras() {
+  /* ---------- صور المنتج: كل صورة بتظهر فورًا تحت زرار الاختيار ---------- */
+  function paintPhotos() {
     var box = $("#extra-previews");
     if (!box) return;
-    box.innerHTML = extraPhotos.map(function (src, i) {
-      return '<figure class="photo-thumb"><img src="' + src + '" alt=""><button type="button" class="mini" data-rm="' + i + '">×</button></figure>';
+    if (!photos.length) { box.innerHTML = ""; box.style.display = "none"; return; }
+    box.style.display = "flex";
+    box.innerHTML = photos.map(function (p, i) {
+      var main = i === 0
+        ? '<span style="position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.62);color:#fff;font-size:10px;line-height:1.5;text-align:center">الأساسية</span>'
+        : "";
+      return '<figure class="photo-thumb" style="width:86px;height:100px">' +
+        '<img src="' + p.src + '" alt="">' + main +
+        '<button type="button" class="mini" data-rm="' + i + '" aria-label="شيل الصورة">×</button>' +
+        '</figure>';
     }).join("");
-    box.hidden = !extraPhotos.length;
   }
+
+  function readFileAsDataUrl(f) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(String(r.result || "")); };
+      r.onerror = function () { reject(new Error("read")); };
+      r.readAsDataURL(f);
+    });
+  }
+
+  /* نفس التصغير القديم: أقصى ضلع 640 بكسل وJPEG بجودة 0.72 */
+  function shrinkPhoto(dataUrl) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var max = 640, w = img.width, h = img.height;
+          if (w > max || h > max) { var r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
+          var c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL("image/jpeg", 0.72));
+        } catch (e) { reject(e); }
+      };
+      img.onerror = function () { reject(new Error("decode")); };
+      img.src = dataUrl;
+    });
+  }
+
+  /* نفس الدالة القديمة باسمها — صور دليل المقاسات لسه بتستخدمها */
   function resizeToDataUrl(f, cb) {
-    var img = new Image();
-    var url = URL.createObjectURL(f);
-    img.onload = function () {
-      var max = 640;
-      var w = img.width, h = img.height;
-      if (w > max || h > max) { var r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
-      var c = document.createElement("canvas");
-      c.width = w; c.height = h;
-      c.getContext("2d").drawImage(img, 0, 0, w, h);
-      URL.revokeObjectURL(url);
-      cb(c.toDataURL("image/jpeg", 0.72));
-    };
-    img.onerror = function () { URL.revokeObjectURL(url); note("صورة مش مقروءة — جرّب صورة تانية."); };
-    img.src = url;
+    readFileAsDataUrl(f).then(function (raw) {
+      return shrinkPhoto(raw).then(cb).catch(function () { cb(raw); });
+    }).catch(function () { note("صورة مش مقروءة — جرّب صورة تانية."); });
   }
 
-  $("#photo-clear").addEventListener("click", function () { photoData = ""; showPreview(""); $("#f-photo").value = ""; });
+  function addPhotos(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return Promise.resolve();
+    var bad = [];
+    var chain = Promise.resolve();
+    files.forEach(function (f) {
+      chain = chain.then(function () {
+        return readFileAsDataUrl(f).then(function (raw) {
+          var item = { src: raw, data: raw };
+          photos.push(item);
+          paintPhotos();                 /* الصورة تظهر على طول ببايت الصورة الأصلي */
+          return shrinkPhoto(raw).then(function (small) {
+            item.src = small; item.data = small;
+            paintPhotos();
+          }).catch(function () {
+            /* مقدرناش نصغّرها: نسيب الأصل لو مش ضخمة، وإلا نشيلها ونقول له */
+            if (raw.length > 4000000) {
+              photos = photos.filter(function (x) { return x !== item; });
+              paintPhotos();
+              bad.push(f.name);
+            }
+          });
+        }).catch(function () { bad.push(f.name); });
+      });
+    });
+    return chain.then(function () {
+      if (bad.length) note("الصور دي مش مقروءة: " + bad.join("، ") + " — جرّب صورة تانية (JPG أو PNG).");
+      else note("");
+    });
+  }
 
-  $("#extra-previews").addEventListener("click", function (e) {
+  var photoPreviewBox = $("#photo-preview");
+  if (photoPreviewBox) photoPreviewBox.style.display = "none";
+
+  var photoClearBtn = $("#photo-clear");
+  if (photoClearBtn) photoClearBtn.addEventListener("click", function () {
+    photos = []; paintPhotos();
+    var i = $("#f-photo"); if (i) i.value = "";
+  });
+
+  var extrasBox = $("#extra-previews");
+  if (extrasBox) extrasBox.addEventListener("click", function (e) {
     var b = e.target.closest("[data-rm]");
     if (!b) return;
-    extraPhotos.splice(Number(b.getAttribute("data-rm")), 1);
-    paintExtras();
+    photos.splice(Number(b.getAttribute("data-rm")), 1);
+    paintPhotos();
   });
 
-  $("#f-photo").addEventListener("change", function (e) {
-    var files = Array.prototype.slice.call(e.target.files || []);
-    if (!files.length) return;
-    var queue = files.slice();
-    var first = !photoData ? queue.shift() : null;
-    function step() {
-      if (!queue.length) return;
-      var f = queue.shift();
-      resizeToDataUrl(f, function (data) { extraPhotos.push(data); paintExtras(); step(); });
-    }
-    if (first) {
-      resizeToDataUrl(first, function (data) { photoData = data; showPreview(photoData); step(); });
-    } else { step(); }
-    e.target.value = "";
-  });
+  var photoInput = $("#f-photo");
+  var lastPick = "";
+  function onPhotoPick(e) {
+    var files = e.target && e.target.files;
+    if (!files || !files.length) return;
+    var sig = files.length + "|" + files[0].name + "|" + files[0].size + "|" + files[files.length - 1].name;
+    if (sig === lastPick) return;   /* change و input ممكن يشتغلوا الاتنين لنفس الاختيار */
+    lastPick = sig;
+    addPhotos(files);
+  }
+  if (photoInput) {
+    /* بنفضّي الخانة قبل ما تفتح، عشان تقدر تختار نفس الصور تاني — وبنسيبها بعد الاختيار
+       عشان الخانة تفضل مكتوب فيها عدد الصور اللي اتاختارت */
+    photoInput.addEventListener("click", function () { lastPick = ""; this.value = ""; });
+    photoInput.addEventListener("change", onPhotoPick);
+    photoInput.addEventListener("input", onPhotoPick);
+  }
 
   $("#reset-btn").addEventListener("click", resetForm);
 
@@ -925,10 +982,9 @@
   $("#product-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var images = [];
-    if (photoData) images.push(photoData);
+    photos.forEach(function (p) { if (p && p.data && images.indexOf(p.data) < 0) images.push(p.data); });
     var urlVal = $("#f-image-url").value.trim();
     if (urlVal && images.indexOf(urlVal) < 0) images.push(urlVal);
-    extraPhotos.forEach(function (x) { if (x && images.indexOf(x) < 0) images.push(x); });
     var product = {
       id: $("#f-id").value || ("p" + Date.now().toString(36)),
       name: $("#f-name").value,
