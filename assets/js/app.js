@@ -753,7 +753,7 @@
       };
       // الطلب بيتسجل عن طريق Edge Function بتراجع الطلب قبل ما تكتبه — المفتاح العام مش بيكتب في orders خلاص
       // لو الفحص رفض الطلب أو الخدمة وقعت، الطلب بيكمل على واتساب عادي
-      fetch(SB.url + "/functions/v1/place-order", {
+      var save = fetch(SB.url + "/functions/v1/place-order", {
         method: "POST",
         headers: sbHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({
@@ -762,14 +762,30 @@
           address: payload.customer.address + (payload.customer.notes ? " — " + payload.customer.notes : ""),
           items: payload.items,
           total: Math.round(payload.total)
-        })
-      }).catch(function () {});
+        }),
+        keepalive: true   /* الطلب يكمّل حتى لو الصفحة اتحوّلت */
+      }).then(function (r) { return r.ok; }).catch(function () { return false; });
       if (CFG.apiBase) {
-        fetch(api("/orders.php"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(order) }).catch(function () {});
+        fetch(api("/orders.php"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(order), keepalive: true }).catch(function () {});
       }
-      window.open("https://wa.me/" + CFG.store.whatsapp + "?text=" + encodeURIComponent(msg), "_blank");
-      localStorage.removeItem(CART_KEY);
-      setTimeout(function () { location.href = "index.html?ordered=1"; }, 900);
+      /* واتساب لازم يتفتح هنا على طول جوه نفس ضغطة الزرار، وإلا المتصفح بيمنعه */
+      var waUrl = "https://wa.me/" + CFG.store.whatsapp + "?text=" + encodeURIComponent(msg);
+      var waWin = null;
+      try { waWin = window.open(waUrl, "_blank"); } catch (err2) { waWin = null; }
+      /* بنستنى الحفظ (بحد أقصى ٤ ثواني) قبل ما نفضّي السلة ونحوّل،
+         عشان الطلب ما يضيعش من اللوحة لو النت بطيء أو الصفحة اتحوّلت بدري */
+      var capped = new Promise(function (resolve) { setTimeout(function () { resolve("timeout"); }, 4000); });
+      Promise.race([save, capped]).then(function (ok) {
+        if (ok === true || ok === "timeout") {
+          /* اتسجل، أو لسه بيسجل وkeepalive هيكمّله */
+          try { localStorage.removeItem(CART_KEY); } catch (e) {}
+          location.href = waWin ? "index.html?ordered=1" : waUrl;
+        } else {
+          /* الحفظ فشل: السلة تفضل موجودة عشان يقدر يبعت تاني */
+          try { localStorage.setItem("regista_order_pending", "1"); } catch (e) {}
+          location.href = waWin ? "index.html?ordered=1&savefail=1" : waUrl;
+        }
+      });
     });
   }
 
@@ -859,8 +875,9 @@
       if (page === "cart") initCart();
       if (page === "policy") initPolicy();
       if (page === "sizes") initSizes();
-      var q = new URLSearchParams(location.search).get("ordered");
-      if (q === "1") toast(T("تم إنشاء الطلب — كمّل على واتساب"));
+      var params = new URLSearchParams(location.search);
+      if (params.get("savefail") === "1") toast(T("السلة لسه محفوظة — لو مش متأكد إن رسالة الواتساب اتبعتت، ابعت الطلب تاني"));
+      else if (params.get("ordered") === "1") toast(T("تم إنشاء الطلب — كمّل على واتساب"));
     }).catch(function (e) {
       console.error(e);
       toast("في مشكلة في تحميل بيانات المتجر");
