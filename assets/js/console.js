@@ -840,8 +840,11 @@
       var main = i === 0
         ? '<span style="position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.62);color:#fff;font-size:10px;line-height:1.5;text-align:center">الأساسية</span>'
         : "";
-      return '<figure class="photo-thumb" style="width:86px;height:100px">' +
-        '<img src="' + p.src + '" alt="">' + main +
+      var warn = p.warn
+        ? '<span style="position:absolute;top:0;left:0;right:0;background:#c02626;color:#fff;font-size:10px;line-height:1.6;text-align:center">مش مقروءة</span>'
+        : "";
+      return '<figure class="photo-thumb" style="width:86px;height:100px' + (p.warn ? ';border-color:#c02626' : '') + '">' +
+        '<img src="' + p.src + '" alt="">' + warn + main +
         '<button type="button" class="mini" data-rm="' + i + '" aria-label="شيل الصورة">×</button>' +
         '</figure>';
     }).join("");
@@ -897,18 +900,21 @@
             item.src = small; item.data = small;
             paintPhotos();
           }).catch(function () {
-            /* مقدرناش نصغّرها: نسيب الأصل لو مش ضخمة، وإلا نشيلها ونقول له */
-            if (raw.length > 4000000) {
+            /* مقدرناش نصغّرها (صيغة مش مدعومة زي HEIC، أو صورة ضخمة أوي):
+               بنسيبها في القايمة وعليها علامة واضحة، ونقول له اسمها */
+            item.warn = true;
+            if (raw.length > 6000000) {
               photos = photos.filter(function (x) { return x !== item; });
-              paintPhotos();
               bad.push(f.name);
             }
+            paintPhotos();
           });
         }).catch(function () { bad.push(f.name); });
       });
     });
     return chain.then(function () {
       if (bad.length) note("الصور دي مش مقروءة: " + bad.join("، ") + " — جرّب صورة تانية (JPG أو PNG).");
+      else if (photos.some(function (x) { return x.warn; })) note("فيه صورة المتصفح مش عارف يقراها — شيلها بـ × أو حوّلها JPG الأول.");
       else note("");
     });
   }
