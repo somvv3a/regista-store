@@ -1,12 +1,16 @@
 /* حركة خفيفة للرئيسية وصفحة المنتج — transform و opacity بس، وبتتوقف لو الجهاز طالب حركة أقل */
 
-/* ===== ١) الهيرو: زوم بطيء جداً على صورة المحل ===== */
-.hero-media::before{
-  content:"";position:absolute;inset:-6%;background:inherit;background-size:cover;background-position:center 38%;
-  transform:scale(1);transform-origin:center 45%;will-change:transform;
-  animation:heroZoom 28s cubic-bezier(.16,.62,.24,1) forwards;
+/* ===== ١) الهيرو: زوم بطيء جداً على صورة المحل — على الموبايل بس =====
+   على اللابتوب الصورة بقت بتتعرض بحجمها الحقيقي، فالزوم كان بيكبّرها فوق دقتها
+   (1100px بتتحط في 1400px) فبتطلع مهزوزة. الموبايل مش متأثر لأنه بيصغّرها أصلاً. */
+@media(max-width:759px){
+  .hero-media::before{
+    content:"";position:absolute;inset:-6%;background:inherit;background-size:cover;background-position:center 38%;
+    transform:scale(1);transform-origin:center 45%;will-change:transform;
+    animation:heroZoom 28s cubic-bezier(.16,.62,.24,1) forwards;
+  }
+  @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.14)}}
 }
-@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.14)}}
 
 /* لوجو R بيظهر مرة واحدة مع فتح الصفحة */
 .hero-mark{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}
