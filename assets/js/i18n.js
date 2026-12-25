@@ -368,6 +368,7 @@ Object.assign(window.I18N_DICT, {
  "طلب جديد من موقع ": "New order from ",
  "الإجمالي: ": "Total: ",
  "تم إنشاء الطلب — كمّل على واتساب": "Order created — finish it on WhatsApp",
+ "اختار المقاس": "Choose size",
  "السلة لسه محفوظة — لو مش متأكد إن رسالة الواتساب اتبعتت، ابعت الطلب تاني": "Your cart is still saved — if you are not sure the WhatsApp message went through, send the order again",
  "في مشكلة في تحميل بيانات المتجر": "There was a problem loading the shop data",
  "المنتج مش موجود": "Product not found",
