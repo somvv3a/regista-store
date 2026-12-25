@@ -22,6 +22,17 @@
 .hero-cta .btn-wa:hover{background:#fff;color:var(--ink-2);border-color:#fff}
 .hero-stats{display:none}
 
+/* الهيرو على الشاشات الكبيرة: الصورة بتتعرض بحجمها الحقيقي (1100px) بدل ما تتكبّر،
+   ومتقصوصة من ناحية الكلام اللي مش باين أصلاً، وحرفها بيدوب في الأسود بنعومة */
+@media(min-width:1101px){
+  html[dir="rtl"] .hero-media{
+    background-size:auto;
+    background-position:left top;
+    -webkit-mask-image:linear-gradient(to right,#000 0,#000 880px,rgba(0,0,0,.5) 1010px,rgba(0,0,0,0) 1100px);
+    mask-image:linear-gradient(to right,#000 0,#000 880px,rgba(0,0,0,.5) 1010px,rgba(0,0,0,0) 1100px);
+  }
+}
+
 /* شرايط الثقة: بدون صناديق */
 .features{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 26px;padding:clamp(26px,3.4vw,44px) 0;border:0}
 .feature{border:0;padding:0;display:flex;gap:11px;align-items:flex-start}
