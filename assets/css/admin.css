@@ -363,24 +363,23 @@ html[data-theme="dark"] body.console .mini{color:#e8e9ef}
 .p-card .p-actions .mini:hover{border-color:#9a9a9a;background:#fafafa}
 .p-card .p-actions .mini:active{transform:translateY(1px)}
 .p-card .p-actions .edit-btn{background:#ffffff}
-.p-card .p-actions .stock-btn.is-out{background:#fdeeee;border-color:#f0c4c4;color:#b81f1f}
-.p-card .p-actions .stock-btn.is-out:hover{background:#fbe2e2;border-color:#e0a0a0}
+.p-card .p-actions .stock-btn.is-out{background:transparent;border-color:#cfcfd4;color:#242424}
+.p-card .p-actions .stock-btn.is-out:hover{background:#f4f4f6;border-color:#a8a8b0}
 .p-card .p-actions .stock-btn.is-in{background:#eefaf3;border-color:#c8ecd8;color:#137a48}
 .p-card .p-actions .stock-btn.is-in:hover{background:#e2f6ea}
 
 html[data-theme="dark"] .p-card .p-actions .mini{background:#1b1c21;border-color:#3d3e46;color:#eceef3;box-shadow:none}
 html[data-theme="dark"] .p-card .p-actions .mini:hover{background:#23242a;border-color:#565863}
 html[data-theme="dark"] .p-card .p-actions .edit-btn{background:#1b1c21}
-html[data-theme="dark"] .p-card .p-actions .stock-btn.is-out{background:#2a1616;border-color:#6a2f2f;color:#ff9a9a}
-html[data-theme="dark"] .p-card .p-actions .stock-btn.is-out:hover{background:#331a1a}
+html[data-theme="dark"] .p-card .p-actions .stock-btn.is-out{background:transparent;border-color:#4a4b55;color:#e8e9ef}
+html[data-theme="dark"] .p-card .p-actions .stock-btn.is-out:hover{background:#22232a;border-color:#6b6d79}
 html[data-theme="dark"] .p-card .p-actions .stock-btn.is-in{background:#12251b;border-color:#2f6a48;color:#7ee2a8}
 
-/* ---------- «خلص» زرار أحمر مليان، و«تعديل» زرار ثانوي بإطار ---------- */
+/* ---------- أزرار الصف كلها شكل واحد: زرار بإطار، والحالة نفسها بتظهر في الشارة ---------- */
 .p-card .p-actions .stock-btn.is-out{
-  background:var(--red);border-color:var(--red);color:#fff;
-  box-shadow:0 2px 6px -3px rgba(221,51,51,.6);
+  background:transparent;border-color:#cfcfd4;color:#242424;box-shadow:none;
 }
-.p-card .p-actions .stock-btn.is-out:hover{background:var(--red-2);border-color:var(--red-2);color:#fff}
+.p-card .p-actions .stock-btn.is-out:hover{background:#f4f4f6;border-color:#a8a8b0;color:#242424}
 .p-card .p-actions .stock-btn.is-in{background:#eefaf3;border-color:#bfe7d2;color:#0f6c40}
 .p-card .p-actions .edit-btn{background:transparent;border-color:#cfcfd4;color:#242424}
 .p-card .p-actions .edit-btn:hover{background:#f4f4f6;border-color:#a8a8b0}
@@ -389,8 +388,8 @@ html[data-theme="dark"] .p-card .p-actions .stock-btn.is-in{background:#12251b;b
 .o-foot .mini[data-delivered]{background:var(--red);border-color:var(--red);color:#fff}
 .c-form-actions .btn{font-weight:700}
 
-html[data-theme="dark"] .p-card .p-actions .stock-btn.is-out{background:#dd3333;border-color:#dd3333;color:#fff;box-shadow:none}
-html[data-theme="dark"] .p-card .p-actions .stock-btn.is-out:hover{background:#ee4a4a;border-color:#ee4a4a}
+html[data-theme="dark"] .p-card .p-actions .stock-btn.is-out{background:transparent;border-color:#4a4b55;color:#e8e9ef;box-shadow:none}
+html[data-theme="dark"] .p-card .p-actions .stock-btn.is-out:hover{background:#22232a;border-color:#6b6d79;color:#e8e9ef}
 html[data-theme="dark"] .p-card .p-actions .stock-btn.is-in{background:#12251b;border-color:#2f6a48;color:#8fe8b4}
 html[data-theme="dark"] .p-card .p-actions .edit-btn{background:transparent;border-color:#4a4b55;color:#e8e9ef}
 html[data-theme="dark"] .p-card .p-actions .edit-btn:hover{background:#22232a;border-color:#6b6d79}
