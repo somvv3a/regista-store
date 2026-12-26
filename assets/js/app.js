@@ -422,6 +422,80 @@
     paintGrid(el("#home-offers"), CFG.products.filter(function (p) { return p.old && p.old > p.price; }).slice(0, 4));
   }
 
+  /* ---------- البحث: بيتجاهل فروق رسم الحروف ويقبل كلمات مرادفة ---------- */
+  // «أحذية» و«احذيه» و«جزمة» و«shoes» كلهم لازم يوصلوا لنفس المنتجات
+  var HARAKAT_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  function normTxt(s) {
+    return String(s == null ? "" : s).toLowerCase()
+      .replace(HARAKAT_RE, "")
+      .replace(/[أإآٱٲٳ]/g, "ا")
+      .replace(/[ىئ]/g, "ي")
+      .replace(/ؤ/g, "و")
+      .replace(/ة/g, "ه")
+      .replace(/[^\u0621-\u064Aa-z0-9\u0660-\u0669]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  // مجموعات كلمات ليها نفس المعنى في المحل — أي كلمة في المجموعة بتجيب الباقي
+  var SYN_GROUPS = [
+    ["احذيه", "حذاء", "جزمه", "جزم", "كوتشي", "شوز", "صابو", "بوت", "shoe", "shoes", "sneaker", "sneakers", "boot", "boots"],
+    ["تيشيرت", "تيشرت", "تيشيرتات", "قميص", "tshirt", "tshirts", "shirt", "shirts", "tee"],
+    ["جاكيت", "جاكيتات", "جاكت", "جواكت", "jacket", "jackets"],
+    ["بنطلون", "بناطيل", "بنطال", "شروال", "pants", "trousers", "joggers"],
+    ["ترنج", "ترنجات", "تراك", "تراكات", "طقم", "اطقم", "tracksuit", "tracksuits", "track", "sets"],
+    ["سويت", "سويتشيرت", "هودي", "sweatshirt", "sweatshirts", "hoodie"],
+    ["كره", "كورة", "ball", "football"],
+    ["شنطه", "شنط", "bag", "bags"],
+    ["اطفال", "طفل", "ولادي", "kids", "kid"],
+    ["اديداس", "adidas"],
+    ["نايك", "nike"],
+    ["بوما", "puma"],
+    ["ريبوك", "reebok"],
+    ["امبرو", "umbro"],
+    ["كابا", "kappa"],
+    ["ديادورا", "diadora"],
+    ["ميزونو", "mizuno"]
+  ];
+  var SYN = {};
+  SYN_GROUPS.forEach(function (g) {
+    var words = g.map(normTxt).filter(Boolean);
+    words.forEach(function (w) {
+      var set = SYN[w] || (SYN[w] = []);
+      words.forEach(function (x) { if (set.indexOf(x) < 0) set.push(x); });
+    });
+  });
+  // الكلمة ومعاها مرادفاتها، ومعاها نسختها من غير «ال» في الأول
+  function queryTerms(tok) {
+    var out = (SYN[tok] || [tok]).slice();
+    if (tok.length > 3 && tok.slice(0, 2) === "ال") {
+      var bare = tok.slice(2);
+      (SYN[bare] || [bare]).forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
+    }
+    return out;
+  }
+  // نص المنتج اللي البحث بيدور فيه، بيتحسب مرة واحدة
+  function searchHay(p) {
+    if (p._hay != null) return p._hay;
+    var c = CFG.categories.filter(function (x) { return x.id === p.cat; })[0] || {};
+    var parts = [p.name, p.name_en || "", c.name || "", c.name_en || "", (p.colors || []).join(" "), p.desc || "", p.details || "", p.badge || ""];
+    p._hay = normTxt(parts.join(" "));
+    return p._hay;
+  }
+  // كل كلمة في البحث لازم تتحقق، وكل كلمة بتقبل مرادفاتها
+  function matchQuery(p, q) {
+    var toks = normTxt(q).split(" ").filter(Boolean);
+    if (!toks.length) return true;
+    var hay = searchHay(p);
+    for (var i = 0; i < toks.length; i++) {
+      var terms = queryTerms(toks[i]), hit = false;
+      for (var j = 0; j < terms.length; j++) {
+        if (terms[j] && hay.indexOf(terms[j]) > -1) { hit = true; break; }
+      }
+      if (!hit) return false;
+    }
+    return true;
+  }
+
   /* ---------- المتجر ---------- */
   function initShop() {
     skeleton(el("#shop-grid"), 8);
@@ -504,8 +578,7 @@
       var list = CFG.products.filter(function (p) {
         var okCat = state.cat === "all" || p.cat === state.cat;
         if (okCat && state.sec) okCat = p.cat === "shoes" && p.sec === state.sec;
-        var q = state.q.trim();
-        var okQ = !q || (p.name + " " + catName(p.cat) + " " + (p.colors || []).join(" ") + " " + (p.desc || "")).indexOf(q) > -1;
+        var okQ = matchQuery(p, state.q);
         return okCat && okQ;
       });
       // المنتجات اللي من غير سعر تروح في الآخر، مش الأول
@@ -835,7 +908,7 @@
     { id: "tshirts", name: "تيشيرتات وأطقم أندية" },
     { id: "sets", name: "ترنجات وأطقم رياضية" },
     { id: "shorts", name: "شورتات وبناطيل" },
-    { id: "shoes", name: "احذيه" }
+    { id: "shoes", name: "أحذية" }
   ];
   function initSizes() {
     var host = el("#size-guide");
