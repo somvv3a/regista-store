@@ -481,6 +481,12 @@
     p._hay = normTxt(parts.join(" "));
     return p._hay;
   }
+  // كلمة إنجليزي أو رقم: لازم تكون كلمة كاملة (مش جوه كلمة تانية)
+  function hitTerm(hay, term) {
+    if (!term) return false;
+    if (/^[a-z0-9]+$/.test(term)) return (" " + hay + " ").indexOf(" " + term + " ") > -1;
+    return hay.indexOf(term) > -1;
+  }
   // كل كلمة في البحث لازم تتحقق، وكل كلمة بتقبل مرادفاتها
   function matchQuery(p, q) {
     var toks = normTxt(q).split(" ").filter(Boolean);
@@ -489,7 +495,7 @@
     for (var i = 0; i < toks.length; i++) {
       var terms = queryTerms(toks[i]), hit = false;
       for (var j = 0; j < terms.length; j++) {
-        if (terms[j] && hay.indexOf(terms[j]) > -1) { hit = true; break; }
+        if (hitTerm(hay, terms[j])) { hit = true; break; }
       }
       if (!hit) return false;
     }
