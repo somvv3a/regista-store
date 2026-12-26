@@ -216,6 +216,14 @@
   }
   function catName(id) { var c = CFG.categories.filter(function (x) { return x.id === id; })[0]; return c ? c.name : ""; }
 
+  /* ---------- الترتيب: اللي عليه سعر يطلع الأول ---------- */
+  // الزائر لازم يلاقي حاجة يقدر يشتريها من غير ما يدور في نص المنتجات اللي سعرها على واتساب
+  function buyRank(p) {
+    if (!(Number(p && p.price) > 0)) return 2;          // من غير سعر: آخر حاجة
+    return p.in_stock === false ? 1 : 0;                 // عليه سعر بس خلص: قبل اللي من غير سعر
+  }
+  function buyableFirst(a, b) { return buyRank(a) - buyRank(b); }
+
   /* ---------- كروت ---------- */
   function phTile(name, small, price) {
     return '<div class="ph-tile">' +
@@ -418,7 +426,7 @@
         return '<a class="cat" href="shop.html?cat=' + encodeURIComponent(c.id) + '">' + media + '<div><b>' + esc(c.name) + '</b><span>' + esc(c.note || "") + '</span></div></a>';
       }).join("");
     }
-    paintGrid(el("#home-featured"), CFG.products.filter(function (p) { return p.featured; }).slice(0, 8));
+    paintGrid(el("#home-featured"), CFG.products.filter(function (p) { return p.featured; }).sort(buyableFirst).slice(0, 8));
     paintGrid(el("#home-offers"), CFG.products.filter(function (p) { return p.old && p.old > p.price; }).slice(0, 4));
   }
 
@@ -591,7 +599,9 @@
       if (state.sort === "price-asc") list.sort(function (a, b) { return (Number(a.price) || Infinity) - (Number(b.price) || Infinity); });
       else if (state.sort === "price-desc") list.sort(function (a, b) { return (Number(b.price) || -1) - (Number(a.price) || -1); });
       else list.sort(function (a, b) {
-        // المنتجات اللي عندها صورة حقيقية الأول، وبعدها المميز
+        // الأول: اللي عليه سعر (والمتوفر قبل اللي خلص)، وبعدها اللي عندها صورة حقيقية، وبعدها المميز
+        var r = buyableFirst(a, b);
+        if (r) return r;
         var ai = a.images && a.images.length ? 0 : 1, bi = b.images && b.images.length ? 0 : 1;
         if (ai !== bi) return ai - bi;
         return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
@@ -753,7 +763,7 @@
       sc.textContent = JSON.stringify(ld);
     } catch (e) {}
     var rel = el("#pd-related");
-    if (rel) paintGrid(rel, CFG.products.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).slice(0, 4));
+    if (rel) paintGrid(rel, CFG.products.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).sort(buyableFirst).slice(0, 4));
     countView(p.id);
   }
 
