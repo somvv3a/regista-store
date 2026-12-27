@@ -47,8 +47,8 @@
 }
 /* ref.css بيمنع أي أنيميشن جوه اللوحة بـ!important — السطور دي بتسمح
    بخلفية شاشة الدخول بس، باختصاص أعلى عشان تغلب القاعدة دي */
-#login-screen #login-bg .lb-glow{animation:lb-glow-drift 84s ease-in-out infinite alternate!important}
-#login-screen #login-bg .lb-mark{animation:lb-mark-drift 112s ease-in-out infinite alternate!important}
+#login-screen #login-bg .lb-glow,#intro #login-bg .lb-glow{animation:lb-glow-drift 84s ease-in-out infinite alternate!important}
+#login-screen #login-bg .lb-mark,#intro #login-bg .lb-mark{animation:lb-mark-drift 112s ease-in-out infinite alternate!important}
 
 /* الكارت فوق الخلفية ويفضل أوضح حاجة على الشاشة */
 #login-screen>.login-card{position:relative;z-index:2}
@@ -61,7 +61,7 @@
 
 /* احترام تفضيل تقليل الحركة: نفس الخلفية، واقفة */
 @media (prefers-reduced-motion:reduce){
-  #login-screen #login-bg .lb-glow,#login-screen #login-bg .lb-mark{animation:none!important}
+  #login-screen #login-bg .lb-glow,#login-screen #login-bg .lb-mark,#intro #login-bg .lb-glow,#intro #login-bg .lb-mark{animation:none!important}
   #login-bg .lb-mark{transform:translate(-50%,-50%)}
   #login-bg .lb-glow{transform:none}
 }
@@ -71,19 +71,20 @@
    عرض المجموعة = 100vw بالظبط وبتتكرر مرتين، فاللوب بيلف من غير أي فاصل
    على أي مقاس شاشة. الصور باهتة وغامقة عشان الكارت يفضل أوضح حاجة.
    الشريطين مثبتين على حدود الشاشة (fixed) عشان يفضلوا فوق وتحت مهما كان الطول. */
-#login-screen .lb-band{
+
+.lb-band{
   position:fixed;left:0;right:0;z-index:1;
   height:clamp(56px,10vw,96px);
   overflow:hidden;pointer-events:none;
 }
-#login-screen .lb-band--top{top:0}
-#login-screen .lb-band--bottom{bottom:0}
+.lb-band--top{top:0}
+.lb-band--bottom{bottom:0}
 
-#login-screen .lb-track{
+.lb-track{
   display:flex;height:100%;width:max-content;
   transform:translate3d(0,0,0);will-change:transform;
 }
-#login-screen .lb-track i{
+.lb-track i{
   display:block;box-sizing:border-box;
   width:calc(100vw / 5);height:100%;
   background-repeat:no-repeat;background-position:center 42%;background-size:cover;
@@ -92,14 +93,14 @@
 }
 
 /* تلاشي الشريط ناحية نص الصفحة + غسلة حمراء خفيفة + تلاشي الأطراف */
-#login-screen .lb-band::before{
+.lb-band::before{
   content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:
     linear-gradient(180deg,rgba(5,5,5,.05) 0%,rgba(5,5,5,.10) 42%,rgba(5,5,5,.55) 78%,#050505 100%),
     linear-gradient(90deg,rgba(5,5,5,.94) 0%,rgba(5,5,5,0) 12%,rgba(5,5,5,0) 88%,rgba(5,5,5,.94) 100%),
     linear-gradient(180deg,rgba(206,42,37,.22) 0%,rgba(206,42,37,.04) 100%);
 }
-#login-screen .lb-band--bottom::before{
+.lb-band--bottom::before{
   background:
     linear-gradient(0deg,rgba(5,5,5,.05) 0%,rgba(5,5,5,.10) 42%,rgba(5,5,5,.55) 78%,#050505 100%),
     linear-gradient(90deg,rgba(5,5,5,.94) 0%,rgba(5,5,5,0) 12%,rgba(5,5,5,0) 88%,rgba(5,5,5,.94) 100%),
@@ -109,16 +110,32 @@
 /* حركة بطيئة جدًا وثابتة. الاتنين بيمشوا بنفس الكيفريمز (0 ← -50%) عشان
    اللوب يفضل سليم؛ الشريط اللي تحت بسرعة وتأخير مختلفين عشان ميبقوش متطابقين */
 @keyframes lb-band-l{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-#login-screen .lb-band--top .lb-track{animation:lb-band-l 96s linear infinite!important}
-#login-screen .lb-band--bottom .lb-track{animation:lb-band-l 124s linear infinite -42s!important}
+.lb-band--top .lb-track{animation:lb-band-l 96s linear infinite!important}
+.lb-band--bottom .lb-track{animation:lb-band-l 124s linear infinite -42s!important}
 
 /* موبايل: شريط أقصر شوية والصور أكبر نسبيًا */
 @media (max-width:640px){
-  #login-screen .lb-band{height:clamp(52px,14vw,68px)}
-  #login-screen .lb-track i{background-position:center 38%}
+  
+.lb-band{height:clamp(52px,14vw,68px)}
+  .lb-track i{background-position:center 38%}
 }
 
 /* تقليل الحركة: نفس الشريطين، واقفين */
 @media (prefers-reduced-motion:reduce){
-  #login-screen .lb-track{animation:none!important;transform:none}
+  .lb-track{animation:none!important;transform:none}
 }
+
+/* ===== نفس الخلفية على إنترو المتجر =====
+   الإنترو طبقة فوق الصفحة، فبيلبس نفس خلفية شاشة الدخول بالظبط:
+   نفس الوهج الأحمر، نفس علامة R، ونفس شريطي الصور — مفيش نسخة تانية من الكود.
+   الستارة البيضاء القديمة بقت غامقة بنفس شكلها، والنجوم والهازة القديمة اتشالوا
+   لأن الوهج والعلامة بيعملوا الشغل ده، والكلام بقى أبيض عشان يبان على الغامق. */
+html .intro{background:#050505}
+.intro::after{background:radial-gradient(ellipse at 50% 46%,rgba(5,5,5,0) 34%,rgba(5,5,5,.72) 78%,#050505 100%)}
+.intro-stars,.intro-haze{display:none}
+#intro #login-bg{z-index:0}
+#intro .lb-band{z-index:2}
+#intro .intro-stage{z-index:3}
+#intro .intro-shot{box-shadow:0 0 0 1px rgba(255,255,255,.18),0 22px 52px -18px rgba(0,0,0,.75),0 0 72px rgba(206,42,37,.26)}
+#intro .intro-word .w1{color:#fff}
+#intro .intro-tag{color:rgba(255,255,255,.75)}
