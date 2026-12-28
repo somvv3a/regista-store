@@ -189,6 +189,7 @@ window.I18N_DICT = {
 "تم إنشاء الطلب — كمّل على واتساب": "Order created — finish it on WhatsApp",
 "في مشكلة في تحميل بيانات المتجر": "Couldn't load the shop data",
 "المنتجات بتتحدث دلوقتي — اللي معروض آخر نسخة محفوظة عندك.": "Products are refreshing — you're seeing the last version saved on your device.",
+"الطلب بيتبعت على واتساب المحل — مفيش دفع بالكارت على الموقع، وبنأكد التوصيل معاك على واتساب.": "Your order goes to the shop on WhatsApp — no card payment on the site, and we confirm delivery with you there.",
 "الطلب بيتبعت على واتساب المحل، ومفيش دفع أونلاين — بنتفق على طريقة الدفع والتوصيل على واتساب.": "Your order goes to the shop on WhatsApp. No online payment — we agree payment and delivery there.",
 "اطلب على واتساب والمفيش دفع أونلاين": "Order on WhatsApp — no online payment",
 "مفيش منتجات هنا": "Nothing here yet",
@@ -390,6 +391,40 @@ Object.assign(window.I18N_DICT, {
  "الاكثر طلبا": "Most popular",
  "مفيش منتجات هنا": "No products here",
  "جرّب كلمة بحث تانية أو قسم مختلف.": "Try another search word or a different category."
+});
+
+/* طرق الدفع */
+Object.assign(window.I18N_DICT, {
+ "فودافون كاش": "Vodafone Cash",
+ "إنستاباي": "InstaPay",
+ "رقم فودافون كاش": "Vodafone Cash number",
+ "عنوان إنستاباي": "InstaPay address",
+ "عنوان إنستاباي (IPA)": "InstaPay address (IPA)",
+ "حوّل المبلغ": "Send",
+ "انسخ": "Copy",
+ "اتنسخ ✓": "Copied ✓",
+ "طرق الدفع": "Payment methods",
+ "بعد ما تبعت الطلب على واتساب، حوّل المبلغ بإحدى الطرق دي وابعت صورة التحويل على نفس المحادثة عشان نأكد الطلب.": "After you send the order on WhatsApp, transfer the amount with any of these and send the transfer screenshot in the same chat so we can confirm the order.",
+ "تقدر تحوّل قيمة الطلب بإحدى الطرق دي. حوّل المبلغ، وبعدها ابعت صورة التحويل على واتساب المحل عشان نأكد الطلب.": "You can pay with any of these. Send the amount, then send the transfer screenshot on the shop's WhatsApp so we can confirm the order.",
+ "المبلغ ده قيمة المنتجات بس — الشحن بيتحدد مع المندوب على واتساب.": "This amount covers the items only — delivery is agreed with the courier on WhatsApp.",
+ "تم إنشاء الطلب — كمّل الدفع": "Order placed — complete the payment",
+ "الطلب نفسه اتبعت على واتساب — كمّل عليه.": "The order itself was sent on WhatsApp — carry on there.",
+ "\n\nالدفع: ": "\n\nPayment: ",
+ "\nحوّل المبلغ وابعت صورة التحويل هنا عشان نأكد الطلب.": "\nSend the amount and the transfer screenshot here so we can confirm the order.",
+ "دي طرق الدفع اللي الزبون بيشوفها في آخر الطلب. أي طريقة تقفلها أو تسيب رقمها فاضي، مش هتظهر للزبون خالص. مفيش دفع أونلاين — الزبون بيحوّل بنفسه وبيبعت صورة التحويل على واتساب.": "These are the payment methods the customer sees at the end of an order. Any method you switch off, or leave without a number, does not appear to customers at all. There is no online payment — the customer transfers himself and sends the transfer screenshot on WhatsApp.",
+ "مفعّلة وتظهر للزبون": "Enabled and shown to customers",
+ "مفعّل ويظهر للزبون": "Enabled and shown to customers",
+ "الرقم اللي الزبون بيحوّل عليه — 11 رقم يبدأ بـ 01، زي 01012345678.": "The number the customer sends money to — 11 digits starting with 01, e.g. 01012345678.",
+ "العنوان اللي الزبون بيحوّل عليه — زي ما هو مكتوب في تطبيق البنك، وفيه @.": "The address the customer sends money to — exactly as it appears in the bank app, and it contains @.",
+ "حفظ طرق الدفع": "Save payment methods",
+ "شوف صفحة السلة ↗": "View cart page ↗",
+ "رقم فودافون كاش فاضي — اكتبه أو اقفل الطريقة.": "The Vodafone Cash number is empty — type it or switch the method off.",
+ "رقم فودافون كاش لازم يكون ١١ رقم ويبدأ بـ 01 — راجعه.": "The Vodafone Cash number must be 11 digits starting with 01 — please check it.",
+ "عنوان إنستاباي فاضي — اكتبه أو اقفل الطريقة.": "The InstaPay address is empty — type it or switch the method off.",
+ "عنوان إنستاباي لازم يكون فيه @ — زي name@instapay.": "The InstaPay address must contain @ — like name@instapay.",
+ "اتحفظت طرق الدفع ✓": "Payment methods saved ✓",
+ "مش قادر أجيب طرق الدفع دلوقتي — جرّب تحديث الصفحة.": "Cannot load the payment methods right now — try refreshing the page.",
+ "طرق الدفع ماتحفظتش — جرّب تاني.": "The payment methods were not saved — try again."
 });
 
 (function () {

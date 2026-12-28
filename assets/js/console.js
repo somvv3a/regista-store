@@ -268,6 +268,67 @@
       });
   });
 
+  /* ---------- طرق الدفع (فودافون كاش / إنستاباي) ---------- */
+  /* الأرقام بتتخزن في settings.id = payments — نفس مكان شروط المتجر.
+     الزبون بيقراها من غير تسجيل دخول، فمفيش أي رقم مكتوب في الكود. */
+  function payDigits(v) {
+    return String(v == null ? "" : v)
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); })
+      .replace(/[^\d]/g, "");
+  }
+  function loadPayMethods() {
+    return sb("/rest/v1/settings?id=eq.payments&select=data").then(function (rows) {
+      var d = (rows && rows[0] && rows[0].data) || {};
+      var vf = d.vodafone || {}, ip = d.instapay || {};
+      var von = $("#pay-vodafone-on"), vnum = $("#pay-vodafone-number");
+      var ion = $("#pay-instapay-on"), ipa = $("#pay-instapay-ipa");
+      if (von) von.checked = vf.on === true;
+      if (vnum) vnum.value = vf.number || "";
+      if (ion) ion.checked = ip.on === true;
+      if (ipa) ipa.value = ip.ipa || "";
+    }).catch(function (err) {
+      if (err && err.status === 401) { sessionLost(); return; }
+      note("مش قادر أجيب طرق الدفع دلوقتي — جرّب تحديث الصفحة.");
+    });
+  }
+  var payForm = $("#pay-form");
+  if (payForm) payForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var vfOn = $("#pay-vodafone-on").checked;
+    var vfNum = payDigits($("#pay-vodafone-number").value);
+    var ipOn = $("#pay-instapay-on").checked;
+    var ipa = String($("#pay-instapay-ipa").value || "").trim();
+    if (vfOn && !vfNum) { note("رقم فودافون كاش فاضي — اكتبه أو اقفل الطريقة."); return; }
+    if (vfOn && !/^01\d{9}$/.test(vfNum)) { note("رقم فودافون كاش لازم يكون ١١ رقم ويبدأ بـ 01 — راجعه."); return; }
+    if (ipOn && !ipa) { note("عنوان إنستاباي فاضي — اكتبه أو اقفل الطريقة."); return; }
+    if (ipOn && !/@/.test(ipa)) { note("عنوان إنستاباي لازم يكون فيه @ — زي name@instapay."); return; }
+    var payload = {
+      id: "payments",
+      data: {
+        vodafone: { on: vfOn, number: vfNum },
+        instapay: { on: ipOn, ipa: ipa },
+        updated: new Date().toISOString().slice(0, 10)
+      }
+    };
+    var btn = $("#pay-save");
+    btn.disabled = true;
+    sb("/rest/v1/settings", { method: "POST", headers: { "Prefer": "resolution=merge-duplicates,return=representation" }, body: payload })
+      .then(function () {
+        var off = [];
+        if (!vfOn || !vfNum) off.push("فودافون كاش");
+        if (!ipOn || !ipa) off.push("إنستاباي");
+        note(off.length ? "اتحفظت ✓ — " + off.join(" و ") + " مش هتظهر للزبون." : "اتحفظت طرق الدفع ✓");
+        setTimeout(function () { note(""); }, 3500);
+        btn.disabled = false;
+      })
+      .catch(function (err) {
+        if (err && err.status === 401) { btn.disabled = false; return sessionLost(); }
+        note("طرق الدفع ماتحفظتش — جرّب تاني.");
+        btn.disabled = false;
+      });
+  });
+
   /* ---------- حساب صاحب المحل: تغيير الباسورد ---------- */
   var PW_MIN = 6;
 
@@ -461,6 +522,7 @@
       if (t.getAttribute("data-tab") === "orders") loadOrders();
       if (t.getAttribute("data-tab") === "account") openAccount();
       if (t.getAttribute("data-tab") === "sizes") loadSizes();
+      if (t.getAttribute("data-tab") === "payments") loadPayMethods();
     });
   });
 

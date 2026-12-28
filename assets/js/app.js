@@ -82,7 +82,7 @@
         var so = JSON.parse(localStorage.getItem("regista_settings_override"));
         if (so) CFG.store = Object.assign({}, CFG.store, so);
       } catch (e) {}
-      return loadRemoteCatalog();
+      return Promise.all([loadRemoteCatalog(), loadPayments()]).then(function () {});
     });
   }
 
@@ -92,6 +92,82 @@
     var h = { "apikey": SB.key, "Authorization": "Bearer " + SB.key };
     if (extra) for (var k in extra) h[k] = extra[k];
     return h;
+  }
+
+  /* ---------- طرق الدفع (فودافون كاش / إنستاباي) ----------
+     الأرقام بتيجي من إعدادات المحل في لوحة التحكم (settings.id = payments).
+     مفيش رقم مكتوب في الكود، وأي طريقة مقفولة أو من غير رقم مش بتظهر للزبون خالص. */
+  var PAY = { methods: [] };
+  function digits(v) {
+    return String(v == null ? "" : v)
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); })
+      .replace(/[^\d]/g, "");
+  }
+  function payMethodsFrom(d) {
+    d = d || {};
+    var out = [];
+    var vf = d.vodafone || {}, ip = d.instapay || {};
+    var num = digits(vf.number);
+    if (vf.on === true && num) out.push({ id: "vodafone", name: "فودافون كاش", label: "رقم فودافون كاش", value: num });
+    var ipa = String(ip.ipa || "").trim();
+    if (ip.on === true && ipa) out.push({ id: "instapay", name: "إنستاباي", label: "عنوان إنستاباي", value: ipa });
+    return out;
+  }
+  function loadPayments() {
+    var got = fetch(SB.url + "/rest/v1/settings?id=eq.payments&select=data", { cache: "no-store", headers: sbHeaders() })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) { PAY.methods = payMethodsFrom(rows && rows[0] && rows[0].data); })
+      .catch(function () { PAY.methods = []; });
+    /* لو الإعدادات اتأخرت أو وقعت، المتجر بيفتح عادي من غير طرق الدفع */
+    var cap = new Promise(function (r) { setTimeout(r, 3000); });
+    return Promise.race([got, cap]);
+  }
+  function payAmount(total, unpriced) {
+    if (!(total > 0)) return T("السعر على واتساب");
+    return money(total) + (unpriced ? " + " + T("سعر على واتساب") : "");
+  }
+  function payBlockHtml(total, unpriced, opts) {
+    if (!PAY.methods.length) return "";
+    opts = opts || {};
+    var amount = payAmount(total, unpriced);
+    var cards = PAY.methods.map(function (m) {
+      return '<div class="pay-card">' +
+        '<div class="pay-head"><b>' + esc(T(m.name)) + '</b>' +
+          '<span class="pay-amount">' + esc(T("حوّل المبلغ")) + ': <b>' + esc(amount) + '</b></span></div>' +
+        '<div class="pay-value"><small>' + esc(T(m.label)) + '</small>' +
+          '<span>' + esc(m.value) + '</span>' +
+          '<button type="button" class="pay-copy" data-copy="' + esc(m.value) + '">' + esc(T("انسخ")) + '</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    return (opts.title === false ? "" : '<h3 class="pay-title">' + esc(T("طرق الدفع")) + '</h3>') +
+      '<p class="pay-lead">' + esc(T("بعد ما تبعت الطلب على واتساب، حوّل المبلغ بإحدى الطرق دي وابعت صورة التحويل على نفس المحادثة عشان نأكد الطلب.")) + '</p>' +
+      cards +
+      '<p class="pay-note">' + esc(T("المبلغ ده قيمة المنتجات بس — الشحن بيتحدد مع المندوب على واتساب.")) + '</p>';
+  }
+  function copyText(v, btn) {
+    function done() {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = T("اتنسخ ✓");
+      setTimeout(function () { btn.textContent = old; }, 1600);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = v; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(done).catch(fallback);
+        return;
+      }
+    } catch (e) {}
+    fallback();
   }
   function normImages(v) {
     var arr = [];
@@ -338,6 +414,14 @@
   /* ---------- هيدر ---------- */
   function initChrome() {
     paintCount();
+    /* زرار «انسخ» اللي جوه كروت الدفع */
+    if (!document.__payCopyBound) {
+      document.__payCopyBound = true;
+      document.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest("[data-copy]") : null;
+        if (b) copyText(b.getAttribute("data-copy"), b);
+      });
+    }
     // زرار واتساب عائم في كل صفحة
     if (!el("#wa-float") && document.body.getAttribute("data-page") !== "console") {
       var wa = document.createElement("a");
@@ -769,7 +853,7 @@
 
   /* ---------- السلة وإتمام الطلب ---------- */
   function initCart() {
-    var host = el("#cart-lines"), sum = el("#cart-summary"), empty = el("#cart-empty"), form = el("#checkout-form");
+    var host = el("#cart-lines"), sum = el("#cart-summary"), empty = el("#cart-empty"), form = el("#checkout-form"), pay = el("#pay-methods");
     function render() {
       var c = getCart();
       if (!c.length) {
@@ -777,6 +861,7 @@
         if (empty) empty.style.display = "block";
         if (sum) sum.style.display = "none";
         if (form) form.style.display = "none";
+        if (pay) { pay.innerHTML = ""; pay.hidden = true; }
         return;
       }
       if (empty) empty.style.display = "none";
@@ -803,6 +888,11 @@
       el("#sum-ship").textContent = ship ? money(ship) : T("بيتحدد مع المندوب");
       el("#sum-total").textContent = money(total + ship) + (unpriced ? " + " + T("سعر على واتساب") : "");
       window.__cartTotal = total;
+      if (pay) {
+        var payHtml = payBlockHtml(total, unpriced);
+        pay.innerHTML = payHtml;
+        pay.hidden = !payHtml;
+      }
     }
     host.addEventListener("click", function (e) {
       var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), del = e.target.closest("[data-del]");
@@ -833,7 +923,11 @@
       });
       var total = c.reduce(function (n, l) { var p = productById(l.id) || { price: l.price }; return n + (Number(p.price) || 0) * l.qty; }, 0);
       var msg = T("طلب جديد من موقع ") + (CFG.store.nameEn || CFG.store.name || "ريجستا ستور") + "\n\n" + lines.join("\n") + T("\n\nالإجمالي: ") + money(total) + (unpricedLines ? T(" + سعر على واتساب") : "") +
-        T("\n\nالاسم: ") + name + T("\nالموبايل: ") + phone + T("\nالعنوان: ") + addr + (notes ? T("\nملاحظات: ") + notes : "") + "\n\n" + location.origin + location.pathname;
+        T("\n\nالاسم: ") + name + T("\nالموبايل: ") + phone + T("\nالعنوان: ") + addr + (notes ? T("\nملاحظات: ") + notes : "") + "\n\n" + location.origin + location.pathname +
+        (PAY.methods.length
+          ? T("\n\nالدفع: ") + PAY.methods.map(function (m) { return T(m.label) + " " + m.value; }).join(" / ") +
+            T("\nحوّل المبلغ وابعت صورة التحويل هنا عشان نأكد الطلب.")
+          : "");
       var order = { id: "ORD-" + Date.now().toString().slice(-6), ts: new Date().toISOString(), items: c, total: total, customer: { name: name, phone: phone, address: addr, notes: notes }, status: "new" };
       try { var o = JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; o.unshift(order); localStorage.setItem(ORDERS_KEY, JSON.stringify(o)); } catch (err) {}
       // إرسال الطلب للباك-إند (Netlify Blobs) — لو وقع، الطلب بيكمل على واتساب عادي
@@ -874,11 +968,11 @@
         if (ok === true || ok === "timeout") {
           /* اتسجل، أو لسه بيسجل وkeepalive هيكمّله */
           try { localStorage.removeItem(CART_KEY); } catch (e) {}
-          location.href = waWin ? "index.html?ordered=1" : waUrl;
+          location.href = waWin ? "index.html?ordered=1&total=" + Math.round(total) : waUrl;
         } else {
           /* الحفظ فشل: السلة تفضل موجودة عشان يقدر يبعت تاني */
           try { localStorage.setItem("regista_order_pending", "1"); } catch (e) {}
-          location.href = waWin ? "index.html?ordered=1&savefail=1" : waUrl;
+          location.href = waWin ? "index.html?ordered=1&savefail=1&total=" + Math.round(total) : waUrl;
         }
       });
     });
@@ -959,6 +1053,33 @@
       .catch(function () { paint({}, ""); });
   }
 
+  /* ---------- بعد إنشاء الطلب: ورقة طرق الدفع ---------- */
+  function initOrderedPay(total) {
+    var html = payBlockHtml(total, 0, { title: false });
+    if (!html) return;
+    var wrap = document.createElement("div");
+    wrap.className = "pay-sheet-wrap";
+    wrap.innerHTML = '<div class="pay-sheet" role="dialog" aria-modal="true" aria-label="' + esc(T("طرق الدفع")) + '">' +
+      '<button type="button" class="pay-sheet-x" aria-label="' + esc(T("إغلاق")) + '" data-pay-close>&times;</button>' +
+      '<h2>' + esc(T("تم إنشاء الطلب — كمّل الدفع")) + '</h2>' +
+      '<div class="pay-block">' + html + '</div>' +
+      '<p class="hint" style="margin-top:10px">' + esc(T("الطلب نفسه اتبعت على واتساب — كمّل عليه.")) + '</p>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    function close() {
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      try {
+        var u = new URL(location.href);
+        u.searchParams.delete("ordered"); u.searchParams.delete("savefail"); u.searchParams.delete("total");
+        history.replaceState(null, "", u.pathname + (u.search ? u.search : "") + u.hash);
+      } catch (e) {}
+    }
+    wrap.addEventListener("click", function (e) {
+      if (e.target === wrap || (e.target.closest && e.target.closest("[data-pay-close]"))) close();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }
+
   /* ---------- تشغيل ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     loadData().then(function () {
@@ -971,6 +1092,7 @@
       if (page === "policy") initPolicy();
       if (page === "sizes") initSizes();
       var params = new URLSearchParams(location.search);
+      if (params.get("ordered") === "1") initOrderedPay(Number(params.get("total")) || 0);
       if (params.get("savefail") === "1") toast(T("السلة لسه محفوظة — لو مش متأكد إن رسالة الواتساب اتبعتت، ابعت الطلب تاني"));
       else if (params.get("ordered") === "1") toast(T("تم إنشاء الطلب — كمّل على واتساب"));
     }).catch(function (e) {
