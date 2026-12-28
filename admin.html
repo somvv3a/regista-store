@@ -109,6 +109,7 @@
       <button class="c-tab" data-tab="add">+ منتج جديد</button>
       <button class="c-tab" data-tab="policy">الاستبدال والتوصيل</button>
       <button class="c-tab" data-tab="sizes">دليل المقاسات</button>
+      <button class="c-tab" data-tab="payments">طرق الدفع</button>
       <button class="c-tab" data-tab="account">الحساب</button>
     </nav>
 
@@ -220,6 +221,25 @@
         <div class="c-form-actions">
           <button class="btn btn-primary" type="submit" id="sizes-save">حفظ المقاسات</button>
           <a class="btn btn-ghost" href="/sizes.html" target="_blank" rel="noopener noreferrer">شوف الصفحة ↗</a>
+        </div>
+      </form>
+    </section>
+    <section id="tab-payments" class="c-panel" hidden>
+      <p class="c-hint">دي طرق الدفع اللي الزبون بيشوفها في آخر الطلب. أي طريقة تقفلها أو تسيب رقمها فاضي، مش هتظهر للزبون خالص. مفيش دفع أونلاين — الزبون بيحوّل بنفسه وبيبعت صورة التحويل على واتساب.</p>
+      <form id="pay-form" class="c-form">
+        <div class="size-edit">
+          <h4>فودافون كاش</h4>
+          <label class="c-check"><input type="checkbox" id="pay-vodafone-on"> مفعّلة وتظهر للزبون</label>
+          <div class="field"><label>رقم فودافون كاش</label><input id="pay-vodafone-number" type="text" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"><small class="c-hint">الرقم اللي الزبون بيحوّل عليه — 11 رقم يبدأ بـ 01، زي 01012345678.</small></div>
+        </div>
+        <div class="size-edit">
+          <h4>إنستاباي</h4>
+          <label class="c-check"><input type="checkbox" id="pay-instapay-on"> مفعّل ويظهر للزبون</label>
+          <div class="field"><label>عنوان إنستاباي (IPA)</label><input id="pay-instapay-ipa" type="text" dir="ltr" placeholder="name@instapay"><small class="c-hint">العنوان اللي الزبون بيحوّل عليه — زي ما هو مكتوب في تطبيق البنك، وفيه @.</small></div>
+        </div>
+        <div class="c-form-actions">
+          <button class="btn btn-primary" type="submit" id="pay-save">حفظ طرق الدفع</button>
+          <a class="btn btn-ghost" href="/cart.html" target="_blank" rel="noopener noreferrer">صفحة السلة ↗</a>
         </div>
       </form>
     </section>
