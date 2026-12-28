@@ -127,31 +127,70 @@
     if (!(total > 0)) return T("السعر على واتساب");
     return money(total) + (unpriced ? " + " + T("سعر على واتساب") : "");
   }
+  /* علامة كل طريقة: شكل بسيط بلون البراند، مش شعار متطابق */
+  var PAY_MARKS = {
+    vodafone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7.2 12 17l6-9.8"/></svg>',
+    instapay: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 9.2h12.2M13.4 5.6l3.6 3.6-3.6 3.6M19.6 14.8H7.4M10.6 11.2 7 14.8l3.6 3.6"/></svg>'
+  };
+  function payValueHtml(v) {
+    var s = esc(v);
+    var at = s.lastIndexOf("@");
+    if (at > 0 && at < s.length - 1) return s.slice(0, at + 1) + "<wbr>" + s.slice(at + 1);
+    return s;
+  }
+  function payCardHtml(m, amount) {
+    var copyLbl = T("انسخ");
+    var amountText = !/[0-9]/.test(amount);
+    return '<article class="pay-card pay-card--' + esc(m.id) + '">' +
+        '<div class="pay-card-head">' +
+          '<span class="pay-mark" aria-hidden="true">' + (PAY_MARKS[m.id] || "") + '</span>' +
+          '<b class="pay-name">' + esc(T(m.name)) + '</b>' +
+        '</div>' +
+        '<div class="pay-amount' + (amountText ? " pay-amount--text" : "") + '">' +
+          '<span class="pay-amount-lbl">' + esc(T("المبلغ المطلوب")) + '</span>' +
+          '<span class="pay-amount-val">' + esc(amount) + '</span>' +
+        '</div>' +
+        '<div class="pay-dest">' +
+          '<small>' + esc(T(m.label)) + '</small>' +
+          '<div class="pay-field">' +
+            '<span class="pay-dest-val">' + payValueHtml(m.value) + '</span>' +
+            '<button type="button" class="pay-copy" data-copy="' + esc(m.value) + '" aria-label="' + esc(copyLbl) + '">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.6A2.1 2.1 0 0 0 12.9 3.5H6.6A2.1 2.1 0 0 0 4.5 5.6v6.3A2.1 2.1 0 0 0 6.6 14"/></svg>' +
+              '<span class="pay-copy-txt" aria-live="polite">' + esc(copyLbl) + '</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
   function payBlockHtml(total, unpriced, opts) {
     if (!PAY.methods.length) return "";
     opts = opts || {};
     var amount = payAmount(total, unpriced);
-    var cards = PAY.methods.map(function (m) {
-      return '<div class="pay-card">' +
-        '<div class="pay-head"><b>' + esc(T(m.name)) + '</b>' +
-          '<span class="pay-amount">' + esc(T("حوّل المبلغ")) + ': <b>' + esc(amount) + '</b></span></div>' +
-        '<div class="pay-value"><small>' + esc(T(m.label)) + '</small>' +
-          '<span>' + esc(m.value) + '</span>' +
-          '<button type="button" class="pay-copy" data-copy="' + esc(m.value) + '">' + esc(T("انسخ")) + '</button>' +
-        '</div>' +
-      '</div>';
-    }).join("");
-    return (opts.title === false ? "" : '<h3 class="pay-title">' + esc(T("طرق الدفع")) + '</h3>') +
-      '<p class="pay-lead">' + esc(T("بعد ما تبعت الطلب على واتساب، حوّل المبلغ بإحدى الطرق دي وابعت صورة التحويل على نفس المحادثة عشان نأكد الطلب.")) + '</p>' +
-      cards +
+    var head = opts.title === false ? "" :
+      '<div class="pay-top"><h3 class="pay-title">' + esc(T("طرق الدفع")) + '</h3>' +
+      '<span class="pay-badge">' + esc(T("تحويل يدوي")) + '</span></div>';
+    var steps = '<ol class="pay-steps">' +
+        '<li>' + esc(T("اختار الطريقة")) + '</li>' +
+        '<li>' + esc(T("حوّل المبلغ")) + '</li>' +
+        '<li>' + esc(T("ابعت صورة التحويل على واتساب")) + '</li>' +
+      '</ol>';
+    return head +
+      '<p class="pay-lead">' + esc(T("التحويل بيتم من تطبيق المحفظة أو البنك، والمحل بيأكد الطلب بنفسه بعد ما توصله صورة التحويل.")) + '</p>' +
+      steps +
+      '<div class="pay-cards">' + PAY.methods.map(function (m) { return payCardHtml(m, amount); }).join("") + '</div>' +
       '<p class="pay-note">' + esc(T("المبلغ ده قيمة المنتجات بس — الشحن بيتحدد مع المندوب على واتساب.")) + '</p>';
   }
   function copyText(v, btn) {
     function done() {
       if (!btn) return;
-      var old = btn.textContent;
-      btn.textContent = T("اتنسخ ✓");
-      setTimeout(function () { btn.textContent = old; }, 1600);
+      var lbl = btn.querySelector(".pay-copy-txt");
+      btn.setAttribute("data-copied", "1");
+      if (lbl) lbl.textContent = T("اتنسخ ✓");
+      clearTimeout(btn.__payT);
+      btn.__payT = setTimeout(function () {
+        btn.removeAttribute("data-copied");
+        if (lbl) lbl.textContent = T("انسخ");
+      }, 1800);
     }
     function fallback() {
       var ta = document.createElement("textarea");
