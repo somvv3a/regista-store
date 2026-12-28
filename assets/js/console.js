@@ -299,10 +299,10 @@
     var vfNum = payDigits($("#pay-vodafone-number").value);
     var ipOn = $("#pay-instapay-on").checked;
     var ipa = String($("#pay-instapay-ipa").value || "").trim();
-    if (vfOn && !vfNum) { note("رقم فودافون كاش فاضي — اكتبه أو اقفل الطريقة."); return; }
-    if (vfOn && !/^01\d{9}$/.test(vfNum)) { note("رقم فودافون كاش لازم يكون ١١ رقم ويبدأ بـ 01 — راجعه."); return; }
-    if (ipOn && !ipa) { note("عنوان إنستاباي فاضي — اكتبه أو اقفل الطريقة."); return; }
-    if (ipOn && !/@/.test(ipa)) { note("عنوان إنستاباي لازم يكون فيه @ — زي name@instapay."); return; }
+    /* من غير رقم، الطريقة بتختفي من المتجر لوحدها — فمش بنمنع الحفظ.
+       بس لو فيه رقم مكتوب لازم يكون شكله صح، عشان الفلوس متتحولش غلط. */
+    if (vfOn && vfNum && !/^01\d{9}$/.test(vfNum)) { note("رقم فودافون كاش لازم يكون ١١ رقم ويبدأ بـ 01 — راجعه."); return; }
+    if (ipOn && ipa && !/@/.test(ipa)) { note("عنوان إنستاباي لازم يكون فيه @ — زي name@instapay."); return; }
     var payload = {
       id: "payments",
       data: {
