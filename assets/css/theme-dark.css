@@ -129,3 +129,10 @@ html[data-theme="dark"] select option{background:#16181a;color:#f4efe4}
   background-size:12px 8px!important;
 }
 [dir="ltr"] .c-form select{background-position:right 14px center!important}
+
+/* ===== طرق الدفع في الوضع الداكن ===== */
+html[data-theme="dark"] .pay-card--vodafone{--pb:#ff4a4a;--pb-2:#c62222;--pb-wash:#2b1416;--pb-line:#4a2325;--pb-ink:#ff9c9c}
+html[data-theme="dark"] .pay-card--instapay{--pb:#9a6bff;--pb-2:#5f2fd6;--pb-wash:#1d1730;--pb-line:#352a55;--pb-ink:#c3a9ff}
+html[data-theme="dark"] .pay-block,html[data-theme="dark"] .pay-card{box-shadow:none}
+html[data-theme="dark"] .pay-badge,html[data-theme="dark"] .pay-steps li::before{background:#f4e7c5;color:#0c0e0b}
+html[data-theme="dark"] .pay-copy[data-copied]{color:#0c0e0b}
