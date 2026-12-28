@@ -287,12 +287,42 @@
       if (vnum) vnum.value = vf.number || "";
       if (ion) ion.checked = ip.on === true;
       if (ipa) ipa.value = ip.ipa || "";
+      payState();
     }).catch(function (err) {
       if (err && err.status === 401) { sessionLost(); return; }
       note("مش قادر أجيب طرق الدفع دلوقتي — جرّب تحديث الصفحة.");
     });
   }
+  /* معاينة حية: كل كارت بيقول للصاحب الزبون هيشوف إيه بالظبط */
+  function payState() {
+    var cards = document.querySelectorAll("[data-pay-card]");
+    if (!cards.length) return;
+    var map = {
+      vodafone: { on: $("#pay-vodafone-on"), val: payDigits(($("#pay-vodafone-number") || {}).value), label: "رقم فودافون كاش" },
+      instapay: { on: $("#pay-instapay-on"), val: String((($("#pay-instapay-ipa") || {}).value) || "").trim(), label: "عنوان إنستاباي" }
+    };
+    Array.prototype.forEach.call(cards, function (card) {
+      var r = map[card.getAttribute("data-pay-card")];
+      if (!r || !r.on) return;
+      var live = r.on.checked && !!r.val;
+      card.setAttribute("data-live", live ? "1" : "0");
+      var chip = card.querySelector("[data-pay-chip]");
+      var txt = card.querySelector("[data-pay-see-txt]");
+      if (chip) chip.textContent = live ? "ظاهرة للزبون" : "مقفولة";
+      var sw = card.querySelector(".pay-switch-txt");
+      if (sw) sw.textContent = r.on.checked ? "مفعّلة" : "مقفولة";
+      if (txt) {
+        txt.textContent = live
+          ? "الزبون هيشوف المبلغ و" + r.label + " " + r.val + " وزرار نسخ."
+          : (r.on.checked ? "الرقم فاضي، فمش هتظهر للزبون." : "مش هتظهر للزبون.");
+      }
+    });
+  }
   var payForm = $("#pay-form");
+  if (payForm) {
+    payForm.addEventListener("input", payState);
+    payForm.addEventListener("change", payState);
+  }
   if (payForm) payForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var vfOn = $("#pay-vodafone-on").checked;
@@ -321,6 +351,7 @@
         note(off.length ? "اتحفظت ✓ — " + off.join(" و ") + " مش هتظهر للزبون." : "اتحفظت طرق الدفع ✓");
         setTimeout(function () { note(""); }, 3500);
         btn.disabled = false;
+        payState();
       })
       .catch(function (err) {
         if (err && err.status === 401) { btn.disabled = false; return sessionLost(); }
